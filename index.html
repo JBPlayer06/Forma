@@ -103,7 +103,7 @@ a{color:var(--blue); text-decoration:none}
 /* Positions-Anker fuer die Schimmer-Kanten der kleinen Knoepfe (Build 8) */
 #settingsBtn,.x-btn,.fp-plus,.confirm-btn,.checkcircle-btn,.xsquare-btn,.wstat button,.rem-btn,.circle-btn{position:relative}
 /* Struktur-Regel: volle Stufe ist der Standard (Karten + App-Logo-Knoepfe) */
-.daycard::after, .tcard::after, .wrow::after, .lbtn::after, .ntc-btn::after, .ringcard::after, .pline::after,
+.daycard::after, .tcard::after, .wcard::after, #weekHead::after, .lbtn::after, .ntc-btn::after, .ringcard::after, .pline::after,
 #settingsBtn::after, #progToggle::after, .x-btn::after, .fp-plus::after, .confirm-btn::after,
 .checkcircle-btn::after, .xsquare-btn::after, .wstat button::after, .rem-btn::after, .ub-remove::after, .circle-btn::after{
   content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
@@ -128,7 +128,7 @@ a{color:var(--blue); text-decoration:none}
     rgba(255,255,255,0) 0%, rgba(255,255,255,.015) 45%,
     rgba(255,255,255,.07) 72%, rgba(255,255,255,.17) 100%)}
 /* Heller Modus: kein weisser Schimmer auf hellem Grund */
-html[data-theme="light"] :is(.daycard,.tcard,.wrow,.lbtn,.ntc-btn,.ringcard,.pline,#settingsBtn,#progToggle,.x-btn,.fp-plus,.confirm-btn,.checkcircle-btn,.xsquare-btn,.wstat button,.rem-btn,.ub-remove,.circle-btn)::after{content:none}
+html[data-theme="light"] :is(.daycard,.tcard,.wcard,#weekHead,.lbtn,.ntc-btn,.ringcard,.pline,#settingsBtn,#progToggle,.x-btn,.fp-plus,.confirm-btn,.checkcircle-btn,.xsquare-btn,.wstat button,.rem-btn,.ub-remove,.circle-btn)::after{content:none}
 @keyframes flipAway{from{transform:rotateY(0) scale(1); opacity:1}
   to{transform:rotateY(-90deg) scale(0.96); opacity:0.9}}
 @keyframes flipIn{from{transform:rotateY(90deg) scale(0.96); opacity:0.9}
@@ -148,32 +148,44 @@ html[data-theme="light"] .daycard.poster{background-image:none}
   overflow-wrap:anywhere}
 .pc-cat{font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase}
 .pc-act{flex:none; display:flex; align-items:center; gap:8px}
-/* 08-01 (JB): X wieder als volles rotes Quadrat mit weissem Zeichen wie vor
-   dem Poster-Umbau, nicht getoent. Die uebrigen Knoepfe ziehen mit auf 42px. */
+/* Build 18 (JB 09.08.): X als voller roter KREIS mit weissem Zeichen — gleiche
+   satte Farbgebung wie der gruene Knopf am Zieh-Regler unten, nur rot und rund.
+   Alle Knoepfe der Kachel messen 44 px, genau wie die App-Knoepfe im Dock. */
 .pc-act .circle-btn,.pc-act .checkcircle-btn{width:44px; height:44px}
-.pc-act .xsquare-btn{width:44px; height:44px; border-radius:13px;
+.pc-act .xsquare-btn{width:44px; height:44px; border-radius:50%;
   background:var(--red); color:#FFFFFF; box-shadow:none}
 .pc-badge{flex:none; background:var(--bg3); border-radius:6px; padding:5px 9px;
   font-size:12px; font-weight:700; color:var(--l2)}
-/* ===== Wochen- und Phasen-Karten oberhalb der Kachel (Build 17, JB 08.08.) =====
-   Design 34 aus dem Katalog «Kachel unten»: statt des Build-16-Streifens zwei
-   Karten im Feed-Stil von Entwurf 24 — OHNE Sektionstitel darueber (JB):
-   (1) Aktivitaetskarte: Wochenring links, «X von 7 Tagen» + erledigte
-       Tageskuerzel rechts. (2) Phasen-Karte: oranger Riegel buendig an der
-       linken Innenkante, rechts die Zeitspanne. Beide im Karten-Grau mit
-       Schimmer-Kante (.tcard), wie die Trainingskachel. */
-#phbar{flex:none; display:flex; flex-direction:column; gap:10px}
+/* ===== Aktivitaetskarte oberhalb der Kachel (Build 18, JB 09.08.) =====
+   Entwurf 1 aus dem Apple-Katalog: EINE Karte statt zwei. Kopfzeile mit Wert
+   und Chevron, darunter die Woche als Tagesreihe (wie die Fitness-App), dann
+   eine halbtransparente Haarlinie auf Texthoehe und die Phase als normale
+   Listenzeile mit oranger Symbolkachel. Der orange Riegel, der frueher links
+   aus der Karte lief, ist raus — so etwas gibt es in iOS nicht. */
+#phbar{flex:none; display:flex; flex-direction:column}
 .tcard{position:relative; border-radius:var(--r-card); background:var(--card); overflow:hidden}
-.actcard{display:flex; flex-direction:row; align-items:center; gap:16px; padding:14px 16px}
-.act-txt{flex:1; min-width:0}
-.act-big{font-size:19px; font-weight:800; letter-spacing:-0.02em}
-.act-sub{font-size:12.5px; font-weight:600; color:var(--l2); margin-top:3px}
-.phcard2{display:flex; flex-direction:row; align-items:center; gap:12px; padding:13px 14px}
-.phcard2 .phb-span{margin-left:auto}
-.phb-tab{align-self:center; margin-left:-14px; height:28px; display:flex; align-items:center;
-  padding:0 14px; border-radius:0 8px 8px 0; background:var(--orange); color:#000000;
-  font-size:10.5px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap}
-.phb-span{padding-left:1px; font-size:12px; font-weight:600; color:var(--l2); white-space:nowrap}
+.arow{display:flex; flex-direction:row; align-items:center; gap:12px; padding:0 16px; min-height:46px}
+.arow.tall{min-height:50px}
+.rtitle{font-size:16px; font-weight:600; letter-spacing:-0.3px}
+.rval{font-size:16px; font-weight:400; color:var(--l2); letter-spacing:-0.2px}
+.rval.sm{font-size:15px}
+.aspring{flex:1}
+.sepline{height:0.5px; background:rgba(84,84,88,0.65); margin-left:16px}
+html[data-theme="light"] .sepline{background:rgba(60,60,67,0.29)}
+.chevron{flex:none; display:flex; align-items:center; color:var(--l3)}
+.iconsq{width:30px; height:30px; border-radius:8px; flex:none; display:flex;
+  align-items:center; justify-content:center}
+/* Tagesreihe: Kuerzel oben, Zustand als Kreis darunter */
+.wdays{display:flex; flex-direction:row; justify-content:space-between; padding:2px 14px 14px}
+.wday{display:flex; flex-direction:column; align-items:center; gap:6px; width:38px}
+.wday i{font-style:normal; font-size:11px; font-weight:600; color:var(--l2)}
+.wday i.now{color:var(--blue); font-weight:800}
+.wday .dot{width:29px; height:29px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center}
+.wday .dot.done{background:var(--green); color:#FFFFFF}
+.wday .dot.skip{background:var(--red); color:#FFFFFF}
+.wday .dot.now{box-shadow:inset 0 0 0 2.5px var(--blue)}
+.wday .dot.open{box-shadow:inset 0 0 0 2.5px rgba(48,209,88,0.3)}
 /* Frueherer Sektionstitel «Heute» zwischen Phasen-Karte und Kachel: der Text ist
    raus (JB 09.08.), die Hoehe von 26px bleibt als Abstandhalter erhalten. */
 #todaySect{height:26px; margin:14px 0 10px}
@@ -282,25 +294,55 @@ html[data-theme="light"] .wheel-selbar{background:rgba(0,0,0,0.06)}
 .confirm-btn{color:#FFFFFF}
 
 /* ============ Woche ============ */
-#weekList{position:relative; flex:1; min-height:0; display:flex; flex-direction:column; gap:8px; overflow-y:auto;
-  padding:6px 6px 4px 0}
-.wrow{flex:1; min-height:58px; background:var(--card); border-radius:var(--r-card);
+/* Build 18 (JB 09.08.): kein Schiebebalken mehr — die angehobene Kachel wird
+   um 2 % vergroessert und ragte seitlich hinaus, was einen waagrechten
+   Scrollbalken erzeugte. Links etwas Innenabstand plus negativer Aussenrand
+   schafft Platz fuer den Ueberstand (Position bleibt gleich), overflow-x
+   clippt den Rest, und die Balken selbst sind ausgeblendet. */
+#weekList{position:relative; flex:1; min-height:0; display:flex; flex-direction:column; gap:10px;
+  overflow-y:auto; overflow-x:clip; scrollbar-width:none; -ms-overflow-style:none;
+  padding:6px 6px 4px 6px; margin-left:-6px}
+#weekList::-webkit-scrollbar{display:none; width:0; height:0}
+/* Build 19 (JB 09.08.): Entwurf 1 «Gruppierte Liste» — alle sieben Tage in EINER
+   Karte, dazwischen Haarlinien auf Texthoehe eingerueckt. Die Zeile selbst hat
+   keinen eigenen Grund und keinen Radius mehr; beides bekommt sie erst beim
+   Anheben zurueck (.wrow.dragging), damit die schwebende Karte wieder wie eine
+   Karte aussieht. */
+#weekHead{flex:none; background:var(--card); border-radius:var(--r-card); position:relative;
+  padding:14px 16px; margin-bottom:12px}
+#weekHead .wh-top{display:flex; flex-direction:row; align-items:flex-end; gap:8px}
+#weekHead .wh-big{font-size:34px; font-weight:700; letter-spacing:-0.04em; line-height:1}
+#weekHead .wh-cap{font-size:15px; font-weight:500; color:var(--l2); padding-bottom:3px}
+#weekHead .wh-bar{display:flex; flex-direction:row; gap:5px; height:8px; margin-top:12px}
+#weekHead .wh-bar i{flex:1; border-radius:4px; background:rgba(255,255,255,0.12)}
+#weekHead .wh-bar i.on{background:var(--green)}
+#weekHead .wh-bar i.now{background:var(--blue)}
+#weekHead .wh-bar i.miss{background:var(--red)}
+.wcard{position:relative; background:var(--card); border-radius:var(--r-card); overflow:hidden}
+.wsep{height:0.5px; background:rgba(84,84,88,0.65); margin-left:68px}
+html[data-theme="light"] .wsep{background:rgba(60,60,67,0.29)}
+.wrow{flex:none; min-height:62px;
   display:flex; align-items:center; gap:12px; padding:10px 14px; position:relative;
   transition:transform .2s ease, opacity .2s ease, box-shadow .2s ease;
-  /* touch-action:none — die Zeile besitzt ihre Geste komplett. Mit pan-y
-     übernimmt iOS vertikale Bewegungen als (Gummiband-)Scroll und bricht
-     den Drag per pointercancel ab; genau das war das «Hängen» (JB 07-12).
-     Muss die Liste je scrollen, übernimmt das der Auto-Scroll am Rand. */
-  touch-action:none}
-.wrow.today-row{box-shadow:inset 0 0 0 1.5px var(--blue)}
-.wrow.dragging{opacity:1; z-index:30; box-shadow:0 10px 26px rgba(0,0,0,.55);
+  /* Build 18 (JB 09.08.): pan-y statt none — Wischen scrollt jetzt normal die
+     ganze Liste. Erst ein Halten von 1 Sekunde uebergibt die Geste an den
+     Drag; ab da faengt touchmove das native Scrollen per preventDefault ab
+     (deshalb bricht der Drag trotzdem nicht mehr ab wie 07-12). */
+  touch-action:pan-y}
+/* Heute wird nicht mehr gerahmt und nicht mehr beschriftet — allein das
+   Tageskuerzel vorne faerbt sich blau (JB 09.08.) */
+.wrow.today-row .wd b{color:var(--blue)}
+.wrow.dragging{opacity:1; z-index:30; background:var(--card); border-radius:12px;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);
   transition:box-shadow .2s ease; will-change:transform} /* keine Transform-Transition: Karte klebt ruckelfrei am Finger, voll deckend (JB 07-11) */
 .wrow.droptarget{box-shadow:inset 0 0 0 3px var(--l1), 0 0 18px rgba(255,255,255,0.30)}
 /* Einfüge-Strich: bleibt im DOM und GLEITET per Transform zur jeweiligen
    Lücke (statt hart zu springen); ein-/ausblenden über Opacity (JB 07-12) */
-.insert-line{position:absolute; left:8px; right:8px; top:0; height:5px; border-radius:3px;
+/* Build 18: duenner (3px) und exakt mittig in der Luecke, damit oben und unten
+   eine schwarze Lücke bleibt und der Strich nicht an einer Kachel klebt. */
+.insert-line{position:absolute; left:8px; right:8px; top:0; height:3px; border-radius:2px;
   background:var(--l1); z-index:25; pointer-events:none; opacity:0;
-  box-shadow:0 0 12px rgba(255,255,255,0.5), 0 0 0 1px rgba(0,0,0,0.3);
+  box-shadow:0 0 8px rgba(255,255,255,0.35);
   transition:transform .18s ease, opacity .15s ease}
 .insert-line.show{opacity:1}
 .insert-line.jump{transition:opacity .15s ease} /* Position setzen ohne Gleiten */
@@ -323,8 +365,13 @@ html[data-theme="light"] .wheel-selbar{background:rgba(0,0,0,0.06)}
 .wstat button{display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
 .wstat button:active{transform:scale(0.94)}
 .wstat button.st-done{width:44px; height:44px; border-radius:50%; background:var(--green); color:#FFFFFF}
-.wstat button.st-skip{width:44px; height:44px; border-radius:11px; background:var(--red)}
+.wstat button.st-skip{width:44px; height:44px; border-radius:50%; background:var(--red)}
 .wstat button.st-skip{color:#FFFFFF}
+/* Build 19: offene Tage bekommen ebenfalls einen Kreis — leer bei festen
+   Trainings, mit Fragezeichen bei noch ungewaehlten Wahltagen (JB 09.08.) */
+.wstat .st-open{width:44px; height:44px; border-radius:50%; flex:none; display:flex;
+  align-items:center; justify-content:center; box-shadow:inset 0 0 0 2px var(--l3);
+  font-size:19px; font-weight:600; color:var(--l2)}
 .stackbadge{position:absolute; top:-6px; right:10px; background:var(--bg3); color:var(--l1);
   border:1px solid var(--l3); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700}
 /* Rotes Badge an der Wochen-Zeile: offene Wahltag-Bewertung */
@@ -339,8 +386,42 @@ html[data-theme="light"] .wheel-selbar{background:rgba(0,0,0,0.06)}
 #undoBar .msg{color:var(--l2); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 #undoBar button{color:var(--blue); font-size:13px; font-weight:700; flex:none}
 
-/* ============ Fortschritt ============ */
-#view-progress .pwrap{flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; overflow-y:auto}
+/* ============ Fortschritt (Build 19) ============ */
+/* Segment-Umschalter im iOS-Stil */
+.pseg{flex:none; display:flex; flex-direction:row; background:rgba(118,118,128,0.24);
+  border-radius:9px; padding:2px; margin-bottom:2px}
+.pseg button{flex:1; text-align:center; padding:7px 0; border-radius:7px;
+  font-size:13px; font-weight:600; color:var(--l1); transition:background .2s ease}
+.pseg button.on{background:#636366; box-shadow:0 1px 3px rgba(0,0,0,0.35)}
+html[data-theme="light"] .pseg{background:rgba(118,118,128,0.12)}
+html[data-theme="light"] .pseg button.on{background:#FFFFFF}
+/* Balkendiagramm: eine Saeule je Zeitabschnitt, gestapelt nach Bereich */
+.pchart{padding:16px 16px 12px}
+.pc-bars{display:flex; flex-direction:row; align-items:flex-end; gap:8px; height:132px; margin-top:14px}
+.pc-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;
+  height:100%; justify-content:flex-end; min-width:0}
+.pc-stack{width:100%; display:flex; flex-direction:column-reverse; border-radius:5px; overflow:hidden}
+.pc-stack i{display:block; width:100%}
+.pc-empty{width:100%; height:5px; border-radius:3px; background:rgba(255,255,255,0.10)}
+.pc-lab{font-size:10.5px; font-weight:600; color:var(--l2); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.pc-lab.now{color:var(--blue)}
+/* Bereiche-Liste */
+.parea{display:flex; flex-direction:row; align-items:center; gap:12px; padding:0 16px;
+  min-height:52px; width:100%}
+.parea .nm{flex:1; text-align:left; font-size:16px; font-weight:400; letter-spacing:-0.3px}
+/* Summenkarte */
+.ptot{padding:18px 16px}
+.ptot-bar{display:flex; flex-direction:row; height:22px; border-radius:11px; overflow:hidden;
+  background:rgba(255,255,255,0.10); margin-top:14px}
+.ptot-bar i{display:block; height:100%}
+.ptot-leg{display:flex; flex-direction:row; flex-wrap:wrap; gap:16px; margin-top:12px}
+.ptot-leg span{display:flex; flex-direction:row; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:500; color:var(--l2)}
+.ptot-leg i{width:9px; height:9px; border-radius:2px; display:block}
+#view-progress .pwrap{flex:1; min-height:0; display:flex; flex-direction:column; gap:12px;
+  overflow-y:auto; overflow-x:clip; scrollbar-width:none}
+#view-progress .pwrap::-webkit-scrollbar{display:none}
 .ringcard{flex:none; background:var(--bg2); border-radius:var(--r-card); padding:14px;
   display:flex; align-items:center; justify-content:center; position:relative}
 /* Ring-Ansicht ohne Scrollen (JB 07-11): die Ring-Kachel füllt den Rest
@@ -791,6 +872,8 @@ html[data-theme="light"] .alert .arow button + button{box-shadow:-0.5px 0 0 rgba
 
   <section id="view-week" class="view">
     <div class="vsub" id="weekRange" style="display:none"></div>
+    <!-- Build 19: Kopfkarte aus Entwurf 4 (Wochenstand als Kennzahl + Balken) -->
+    <div id="weekHead"></div>
     <div id="weekList"></div>
     <div id="undoBar" class="hidden">
       <span class="msg" id="undoMsg"></span>
@@ -800,9 +883,13 @@ html[data-theme="light"] .alert .arow button + button{box-shadow:-0.5px 0 0 rgba
 
   <section id="view-progress" class="view">
     <div class="vsub" id="progRange" style="display:none"></div>
+    <!-- Build 19: Entwurf 4 (Segment-Umschalter + Balkendiagramm), darunter die
+         Bereiche-Liste aus Entwurf 3 und die Summenkarte aus Entwurf 5. -->
     <div class="pwrap">
-      <div class="ringcard"><svg id="ringSvg" width="240" height="240" viewBox="0 0 240 240"></svg><div class="pbars" id="progBars" style="display:none"></div><button id="progToggle" aria-label="Ansicht wechseln"></button></div>
-      <div class="plines" id="progLines"></div>
+      <div class="pseg" id="progSeg"></div>
+      <div class="tcard" id="progChart"></div>
+      <div class="tcard" id="progAreas"></div>
+      <div class="tcard" id="progTotal"></div>
     </div>
   </section>
 
@@ -858,6 +945,7 @@ function svgStroke(kind, size, strokeW){
     x:     '<path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5"/>',
     back:  '<path d="M8.6 4.6 L4.6 8.6 L8.6 12.6 M4.6 8.6 H14.4 A4.8 4.8 0 0 1 14.4 18.2 H9"/>',
     plus:  '<path d="M12 5.2 V18.8 M5.2 12 H18.8"/>',
+    chevR: '<path d="M9.5 5.2 L16.3 12 L9.5 18.8"/>',
     filter:'<path d="M4.6 6.6 H19.4 M7.6 12 H16.4 M10.6 17.4 H13.4"/>',
     rings: '<g transform="rotate(-90 12 12)"><circle cx="12" cy="12" r="9.4" stroke-dasharray="49 10"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="23.2 12"/><circle cx="12" cy="12" r="1.9" stroke-dasharray="3.35 8.6"/></g>'
   };
@@ -1254,29 +1342,56 @@ function weekRingSvg(px){
 /* Streifen oberhalb der Kachel neu zeichnen. Wird bei jedem showToday()
    mitgezogen, damit Phase, Zeitspanne und Wochentage immer stimmen. */
 function renderPhaseBar(){
-  /* Build 17 (JB 08.08.): Statt des Build-16-Streifens zwei Karten im Stil
-     von Entwurf 24 / Design 34 \u2014 Aktivitaetskarte (Wochenring + Text) und
-     Phasen-Karte (oranger Riegel + Zeitspanne), ohne Sektionstitel. */
+  /* Build 18 (JB 09.08.): Entwurf 1 \u00ABAktivitaetskarte\u00BB aus dem Apple-Katalog.
+     Eine Karte, zwei Abschnitte: oben die Woche mit Wert und Tagesreihe,
+     darunter die Phase als Listenzeile. Ein Tipp auf den oberen Teil fuehrt
+     in die Wochen-Ansicht, einer auf die Phasenzeile in die Einstellungen
+     (dort wohnt der Plan-Editor) \u2014 daher die Chevrons. */
   const bar = document.getElementById('phbar');
   if (!bar) return;
   const info = currentPhaseInfo();
   const wb = weekBattery();
   const tab = (info.num ? 'Phase ' + info.num + ' \u00B7 ' : '') + info.label;
-  const doneNames = DAY_SHORT.filter((d, i) => wb.days[i]);
-  const sub = doneNames.length ? doneNames.join(' \u00B7 ') + ' erledigt' : 'Noch kein Training erledigt';
+  const ti = todayIdx();
+
+  /* Zustand je Wochentag: erledigt, ausgelassen, heute oder noch offen */
+  const days = week.days.map((d, i) => {
+    if (d.units.some(u => u.status === 'done')) return 'done';
+    if (d.units.length && d.units.every(u => u.status === 'skip')) return 'skip';
+    return i === ti ? 'now' : 'open';
+  });
+  const strip = DAY_SHORT.map((n, i) => {
+    const s = days[i];
+    const inner = s === 'done' ? svgStroke('check', 13, 3.2)
+      : s === 'skip' ? svgStroke('x', 11, 3.2) : '';
+    return '<div class="wday"><i class="' + (i === ti ? 'now' : '') + '">' + n + '</i>' +
+      '<span class="dot ' + s + '">' + inner + '</span></div>';
+  }).join('');
+
+  const chev = '<span class="chevron">' + svgStroke('chevR', 15, 2.6) + '</span>';
   bar.innerHTML =
-    '<div class="tcard actcard">' +
-      '<span class="phb-ring">' + weekRingSvg(68) +
-        '<b><span>' + wb.done + '</span><i>von ' + wb.total + '</i></b></span>' +
-      '<div class="act-txt">' +
-        '<div class="act-big">' + wb.done + ' von ' + wb.total + ' Tagen</div>' +
-        '<div class="act-sub">' + sub + '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="tcard phcard2">' +
-      '<span class="phb-tab">' + tab + '</span>' +
-      '<span class="phb-span">' + (info.span || '&nbsp;') + '</span>' +
+    '<div class="tcard">' +
+      '<button class="arow" id="phWeek" style="width:100%">' +
+        '<span class="rtitle">Diese Woche</span><span class="aspring"></span>' +
+        '<span class="rval">' + wb.done + ' von ' + wb.total + '</span>' + chev +
+      '</button>' +
+      '<div class="wdays">' + strip + '</div>' +
+      '<div class="sepline"></div>' +
+      '<button class="arow tall" id="phPhase" style="width:100%">' +
+        '<span class="iconsq" style="background:var(--orange)">' +
+          '<span class="ico ' + (CATS[currentPhase()].icoCls) + '" style="width:19px;height:19px;background:#000"></span>' +
+        '</span>' +
+        '<span class="rtitle">' + tab + '</span><span class="aspring"></span>' +
+        '<span class="rval sm">' + (info.span || '') + '</span>' + chev +
+      '</button>' +
     '</div>';
+  /* Symbol der Phase nachtraegen (Maske braucht die Icon-Quelle) */
+  const psym = bar.querySelector('#phPhase .ico');
+  if (psym) psym.style.setProperty('--src', 'url(' + ICONS[TR[currentPhase() === 'kraft' ? 'strength' : 'run'].icon] + ')');
+  const wBtn = bar.querySelector('#phWeek');
+  if (wBtn) wBtn.onclick = () => switchTab('week');
+  const pBtn = bar.querySelector('#phPhase');
+  if (pBtn) pBtn.onclick = () => openSettings();
   updateTopTitle();
 }
 
@@ -1470,7 +1585,9 @@ function buildDayCard(dayIdx){
 function buildSlideDone(unit){
   const wrap = document.createElement('div'); wrap.className = 'slidedone';
   const knob = document.createElement('div'); knob.className = 'knob';
-  knob.innerHTML = svgStroke('check', 20, 4.2);
+  /* Pfeil nach rechts, nicht Haken: der Knopf zeigt die Richtung an, in die
+     gezogen wird (JB 09.08.). */
+  knob.innerHTML = svgStroke('chevR', 20, 3.8);
   knob.setAttribute('role','button');
   knob.setAttribute('aria-label','Zum Abschliessen ziehen');
   const label = document.createElement('span'); label.className = 'sl-label';
@@ -1716,12 +1833,36 @@ function renderWeekView(){
      verwaiste, verschobene Kachel zurück */
   if (weekDrag.cancel) weekDrag.cancel();
   const mon = mondayOf(today()), sun = dateOfDay(6);
-  document.getElementById('weekRange').textContent =
-    fmtDate(mon) + ' – ' + fmtDate(sun) + ' · ' + (week.phase === 'kraft' ? 'Kraft-Phase' : 'Cardio-Phase');
-  weekList.innerHTML = '';
-  for (let i = 0; i < 7; i++){
-    weekList.appendChild(buildWeekRow(i));
+  /* Build 19 (JB 09.08.): nur noch der Zeitraum, die Phase steht schon auf
+     dem Heute-Tab und muss hier nicht wiederholt werden. */
+  document.getElementById('weekRange').textContent = fmtDate(mon) + ' bis ' + fmtDate(sun);
+
+  /* Kopfkarte (Entwurf 4): Wochenstand als Kennzahl plus Sieben-Segment-Balken */
+  const head = document.getElementById('weekHead');
+  if (head){
+    const wb = weekBattery();
+    const ti = todayIdx();
+    let segs = '';
+    for (let i = 0; i < 7; i++){
+      const d = week.days[i];
+      const done = d.units.some(u => u.status === 'done');
+      const miss = !done && d.units.length && d.units.every(u => u.status === 'skip');
+      segs += '<i class="' + (done ? 'on' : miss ? 'miss' : i === ti ? 'now' : '') + '"></i>';
+    }
+    head.innerHTML =
+      '<div class="wh-top"><span class="wh-big">' + wb.done + '</span>' +
+      '<span class="wh-cap">von ' + wb.total + ' Tagen erledigt</span></div>' +
+      '<div class="wh-bar">' + segs + '</div>';
   }
+
+  /* Zeilen in EINE Karte, dazwischen Haarlinien (Entwurf 1) */
+  weekList.innerHTML = '';
+  const card = document.createElement('div'); card.className = 'wcard';
+  for (let i = 0; i < 7; i++){
+    card.appendChild(buildWeekRow(i));
+    if (i < 6){ const s = document.createElement('div'); s.className = 'wsep'; card.appendChild(s); }
+  }
+  weekList.appendChild(card);
   updateUndoBar();
 }
 function buildWeekRow(i){
@@ -1817,6 +1958,13 @@ function buildWeekRow(i){
       sb.setAttribute('aria-label', unit.status === 'done' ? 'Erledigt' : 'Nicht gemacht');
     }
     st.appendChild(sb);
+  } else {
+    /* Build 19 (JB 09.08.): auch offene Tage bekommen einen Kreis — leer bei
+       einem feststehenden Training, mit Fragezeichen bei einem Wahltag, der
+       noch keine Wahl hat. Vorher stand das Fragezeichen frei in der Zeile. */
+    const o = document.createElement('span'); o.className = 'st-open';
+    o.textContent = unitTraining(unit) ? '' : '?';
+    st.appendChild(o);
   }
   row.appendChild(st);
 
@@ -1899,7 +2047,10 @@ function attachDrag(row, fromIdx){
   const unit = frontUnit(fromIdx);
   if (!unit) return;
 
-  const HOLD_MS = 180, HYST = 6;
+  /* Build 18 (JB 09.08.): 1 Sekunde halten, dann hebt die Kachel ab. Wer
+     vorher wischt, scrollt einfach die Liste — das Verschieben passiert nie
+     mehr aus Versehen. MOVE_TOL ist die Wackeltoleranz waehrend des Haltens. */
+  const HOLD_MS = 1000, HYST = 6, MOVE_TOL = 10;
   let pid = null, pending = false, dragging = false;
   let startX = 0, startY = 0, lastY = 0, baseY = 0, baseScroll = 0;
   let holdTimer = null, rafId = 0, liftEl = null;
@@ -1967,7 +2118,7 @@ function attachDrag(row, fromIdx){
       line.classList.remove('show'); lineShown = false;
     } else {
       if (outlined){ outlined.classList.remove('droptarget'); outlined = null; }
-      const y = gapYs[Math.min(t.gap, gapYs.length - 1)] - 2.5;
+      const y = gapYs[Math.min(t.gap, gapYs.length - 1)] - 1.5; /* halbe Strichhoehe → mittig */
       if (!lineShown){
         /* frisch einblenden: erst positionieren (ohne Gleiten), dann zeigen */
         line.classList.add('jump');
@@ -1986,6 +2137,8 @@ function attachDrag(row, fromIdx){
     pending = false; clearHold();
     dragging = true; dragMoved = true;
     weekDrag.active = true; weekDrag.cancel = cancelDrag;
+    /* Ab jetzt gehoert die Geste dem Drag: kein natives Scrollen mehr */
+    row.style.touchAction = 'none';
     listR = weekList.getBoundingClientRect();
     baseY = lastY; baseScroll = weekList.scrollTop; /* Re-Baseline: kein Sprung beim Anheben */
     const d = week.days[fromIdx];
@@ -2043,6 +2196,7 @@ function attachDrag(row, fromIdx){
   }
   function finishDrag(cancelled){
     dragging = false;
+    row.style.touchAction = ''; /* Scrollen wieder freigeben (Build 18) */
     cancelAnimationFrame(rafId);
     weekDrag.owner = null; weekDrag.active = false; weekDrag.cancel = null;
     const line = weekList.querySelector('.insert-line');
@@ -2085,10 +2239,9 @@ function attachDrag(row, fromIdx){
     if (dragging || !pending) return;
     if (e.buttons !== undefined && e.buttons === 0){ abortPending(); return; } /* verwaist (Maus) */
     const dx = e.clientX - startX, dy = e.clientY - startY;
-    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)){ abortPending(); return; }
-    /* Maus/Stift aktiviert direkt über Bewegung; Touch läuft über touchmove,
-       wo natives Scrollen im richtigen Moment abgefangen werden kann */
-    if (e.pointerType !== 'touch' && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) activate();
+    /* Build 18: jede nennenswerte Bewegung vor Ablauf der Sekunde bricht ab —
+       die Geste gehoert dann dem Scrollen, nicht dem Verschieben. */
+    if (Math.abs(dx) > MOVE_TOL || Math.abs(dy) > MOVE_TOL) abortPending();
   });
   /* Touch: solange die Geste uns gehört, natives Scrollen unterbinden —
      sonst reisst iOS den Drag mit pointercancel ab («Hängen») */
@@ -2101,11 +2254,9 @@ function attachDrag(row, fromIdx){
     if (!pending) return;
     const t0 = e.touches[0]; if (!t0) return;
     const dx = t0.clientX - startX, dy = t0.clientY - startY;
-    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)){ abortPending(); return; }
-    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){
-      if (e.cancelable){ e.preventDefault(); activate(); }
-      else abortPending(); /* Scrollen war schneller: sauber loslassen */
-    }
+    /* Build 18: waehrend der Haltesekunde nichts abfangen — iOS scrollt
+       normal weiter, sobald der Finger sich bewegt. */
+    if (Math.abs(dx) > MOVE_TOL || Math.abs(dy) > MOVE_TOL) abortPending();
   }, { passive: false });
   row.addEventListener('pointerleave', e => {
     if (e.pointerId === pid && pending && !dragging) abortPending();
@@ -2346,156 +2497,176 @@ function renderRangePicker(){
   rangeWrap.appendChild(box);
 }
 
-function renderProgress(){
-  const mon = mondayOf(today()), sun = dateOfDay(6);
-  document.getElementById('progRange').textContent = progRange
-    ? progRange.label
-    : 'Diese Woche · ' + fmtDate(mon) + ' – ' + fmtDate(sun);
-  const p = progRange ? calcProgressRange() : calcProgress();
+/* ===== Fortschritt, Build 19 (JB 09.08.) =====
+   Aufbau nach JBs Wahl: Segment-Umschalter und Balkendiagramm aus Entwurf 4,
+   darunter die Bereiche-Liste aus Entwurf 3 (ohne Ueberschrift) und zuunterst
+   die Summenkarte aus Entwurf 5. Ringe und der Ring/Balken-Umschalter sind
+   damit raus. Der Filter-Knopf neben der Tab-Bar bleibt: der Umschalter setzt
+   die Stufe, der Knopf waehlt welche und wie viele Zeitraeume. */
+const PORDER = RING_ORDER.map(rd => rd.cat);
 
-  /* Ansicht laut prefs: Ring (Standard) oder Balken; Knopf-Icon zeigt
-     jeweils die ALTERNATIVE Ansicht an (wie beim Theme-Switch-Muster). */
-  const view = prefs.progView === 'bars' ? 'bars' : 'ring';
-  const tgl = document.getElementById('progToggle');
-  tgl.innerHTML = '';
-  if (view === 'ring') tgl.appendChild(ico('chart.bar.fill'));
-  else tgl.innerHTML = svgStroke('rings', 20, 2.2);
-  tgl.setAttribute('aria-label', view === 'ring' ? 'Als Balken anzeigen' : 'Als Ringe anzeigen');
-
-  const svg = document.getElementById('ringSvg');
-  const bars = document.getElementById('progBars');
-  document.querySelector('#view-progress .pwrap').classList.toggle('bars-mode', view === 'bars');
-  svg.style.display = view === 'ring' ? '' : 'none';
-  bars.style.display = view === 'bars' ? '' : 'none';
-  svg.innerHTML = '';
-  bars.innerHTML = '';
-
-  if (view === 'bars'){
-    /* Balken-Ansicht im Apple-Stil: feine gepunktete Referenzlinien mit
-       Prozent-Skala, schlanke Säulen mit runder Kappe auf einer festen
-       Grundlinie, Wert über der Säule, Label und Zähler darunter.
-       Bei 0 Prozent steht «0 %» — nie ein Strich (JB 07-05). */
-    const chart = document.createElement('div'); chart.className = 'abar-chart';
-    [100, 75, 50, 25].forEach(gp => {
-      const g = document.createElement('div'); g.className = 'abar-grid';
-      g.style.bottom = gp + '%';
-      const gl = document.createElement('span'); gl.className = 'abar-glabel';
-      gl.textContent = gp + ' %';
-      g.appendChild(gl);
-      chart.appendChild(g);
-    });
-    const baseLine = document.createElement('div'); baseLine.className = 'abar-base';
-    chart.appendChild(baseLine);
-    const rowEl = document.createElement('div'); rowEl.className = 'abar-row';
-    const foot = document.createElement('div'); foot.className = 'abar-foot';
-    RING_ORDER.forEach(rd => {
-      const cat = CATS[rd.cat], data = p[rd.cat];
-      const pct = data.total ? Math.round(100 * data.done / data.total) : 0;
-      const colWrap = document.createElement('div'); colWrap.className = 'abar-col';
-      const bar = document.createElement('div'); bar.className = 'abar-bar';
-      bar.style.background = cat.color;
-      bar.style.height = pct + '%';
-      colWrap.appendChild(bar);
-      const pv = document.createElement('div'); pv.className = 'abar-pct';
-      pv.style.color = cat.color;
-      pv.style.bottom = 'calc(' + pct + '% + 6px)';
-      pv.textContent = pct + ' %';
-      colWrap.appendChild(pv);
-      rowEl.appendChild(colWrap);
-      const f = document.createElement('div'); f.className = 'abar-fcol';
-      const cap = document.createElement('div'); cap.className = 'pb-cap';
-      cap.textContent = rd.cap;
-      const cnt = document.createElement('div'); cnt.className = 'pb-cnt';
-      cnt.textContent = data.done + ' von ' + data.total;
-      f.appendChild(cap); f.appendChild(cnt);
-      foot.appendChild(f);
-    });
-    chart.appendChild(rowEl);
-    bars.appendChild(chart);
-    bars.appendChild(foot);
-  } else {
-  const NS = 'http://www.w3.org/2000/svg';
-  RING_ORDER.forEach(rd => {
-    const col = cssCol(rd.colVar);
-    const circ = 2 * Math.PI * rd.r;
-    const data = p[rd.cat];
-    const pct = data.total ? data.done / data.total : 0;
-
-    const track = document.createElementNS(NS, 'circle');
-    track.setAttribute('cx','120'); track.setAttribute('cy','120'); track.setAttribute('r', rd.r);
-    track.setAttribute('fill','none'); track.setAttribute('stroke', col);
-    track.setAttribute('stroke-width','18'); track.setAttribute('opacity','0.18');
-    svg.appendChild(track);
-
-    if (pct > 0){
-      const arc = document.createElementNS(NS, 'circle');
-      arc.setAttribute('cx','120'); arc.setAttribute('cy','120'); arc.setAttribute('r', rd.r);
-      arc.setAttribute('fill','none'); arc.setAttribute('stroke', col);
-      arc.setAttribute('stroke-width','18'); arc.setAttribute('stroke-linecap','round');
-      arc.setAttribute('stroke-dasharray', (circ * pct) + ' ' + circ);
-      arc.setAttribute('transform','rotate(-90 120 120)');
-      arc.style.transition = 'stroke-dasharray .25s ease';
-      svg.appendChild(arc);
-    }
-
-    /* Startpunkt-Symbol: satter Farbpunkt mit dunkler Glyphe */
-    const capC = document.createElementNS(NS, 'circle');
-    capC.setAttribute('cx','120'); capC.setAttribute('cy', String(120 - rd.r));
-    capC.setAttribute('r','9'); capC.setAttribute('fill', col);
-    svg.appendChild(capC);
-    const gl = document.createElementNS(NS, 'image');
-    const href = ICONS[RING_ICON[rd.cat]];
-    gl.setAttribute('href', href);
-    gl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', href);
-    gl.setAttribute('x','114'); gl.setAttribute('y', String(120 - rd.r - 6));
-    gl.setAttribute('width','12'); gl.setAttribute('height','12');
-    gl.setAttribute('style','filter:brightness(0)');
-    svg.appendChild(gl);
-  });
+function progUnit(){ return progRange ? progRange.unit : 'week'; }
+function progKeyList(){ return progRange ? progRange.keys.slice() : [mondayOf(today()).getTime()]; }
+function periodSpan(unit, key){
+  if (unit === 'week'){
+    const a = new Date(+key), b = new Date(+key); b.setDate(b.getDate() + 6); return [a, b];
   }
-
-  const lines = document.getElementById('progLines');
-  lines.innerHTML = '';
-  RING_ORDER.forEach(rd => {
-    const cat = CATS[rd.cat], data = p[rd.cat];
-    const el = document.createElement('div'); el.className = 'pline';
-    const top = document.createElement('div'); top.className = 'pl-top';
-    const cl = document.createElement('span'); cl.className = 'pl-cat'; cl.style.color = cat.color; cl.textContent = cat.label;
-    top.appendChild(cl);
-    const cnt = document.createElement('span'); cnt.className = 'pl-count';
-    cnt.textContent = data.total ? (data.done + ' von ' + data.total + ' Einheiten') : '';
-    top.appendChild(cnt);
-    el.appendChild(top);
-    if (data.total){
-      const pct = Math.round(100 * data.done / data.total);
-      const pv = document.createElement('div'); pv.className = 'pl-pct'; pv.textContent = pct + ' %';
-      el.appendChild(pv);
-      const bar = document.createElement('div'); bar.className = 'pl-bar';
-      /* 07-31: weniger, dafuer breitere Segmente und flache Farbe — gleiche
-         Bauart wie die Wochen-Batterie auf der Heute-Kachel. */
-      const SEGS = 10, lit = litSegs(SEGS, pct);
-      for (let s = 0; s < SEGS; s++){
-        const seg = document.createElement('div'); seg.className = 'pl-seg';
-        seg.style.background = s < lit ? cat.color : batteryTrack(cat.color);
-        bar.appendChild(seg);
-      }
-      el.appendChild(bar);
-    } else {
-      const none = document.createElement('div'); none.className = 'pl-none';
-      none.textContent = progRange
-        ? 'Im gewählten Zeitraum keine Einheiten in diesem Bereich'
-        : 'Diese Woche noch keine Einheiten in diesem Bereich';
-      el.appendChild(none);
-    }
-    lines.appendChild(el);
+  if (unit === 'month'){
+    const p = String(key).split('-');
+    return [new Date(+p[0], +p[1]-1, 1), new Date(+p[0], +p[1], 0)];
+  }
+  const y = +key; return [new Date(y, 0, 1), new Date(y, 11, 31)];
+}
+/* Kopfzeile: immer eine Datumsspanne, nie «Diese Woche» (JB 09.08.) */
+function progSpanText(){
+  const u = progUnit(); let from = null, to = null;
+  progKeyList().forEach(k => {
+    const s = periodSpan(u, k);
+    if (!from || s[0] < from) from = s[0];
+    if (!to || s[1] > to) to = s[1];
   });
+  if (!from) return '';
+  const cur = today().getFullYear();
+  const yr = (from.getFullYear() !== cur || to.getFullYear() !== cur) ? ' ' + to.getFullYear() : '';
+  if (from.getFullYear() === to.getFullYear() && from.getMonth() === to.getMonth())
+    return from.getDate() + '. bis ' + to.getDate() + '. ' + MONTH_NAMES[to.getMonth()] + yr;
+  return from.getDate() + '. ' + MONTH_NAMES[from.getMonth()] + ' bis ' +
+         to.getDate() + '. ' + MONTH_NAMES[to.getMonth()] + yr;
+}
+/* Saeulen des Diagramms. Eine gewaehlte Periode wird unterteilt (Woche → Tage,
+   Monat → Kalenderwochen, Jahr → Monate); sind mehrere Perioden gewaehlt, wird
+   jede Periode zu einer Saeule. */
+function progBuckets(){
+  const u = progUnit(), keys = progKeyList();
+  const cols = [];
+  const mk = (a, b, label, now) => cols.push({ from:a, to:b, label:label, now:!!now, parts:{}, total:0 });
+  if (keys.length > 1){
+    keys.forEach(k => {
+      const s = periodSpan(u, k);
+      const lab = u === 'week' ? (s[0].getDate() + '.' + (s[0].getMonth()+1) + '.')
+                : u === 'month' ? MONTH_NAMES[s[0].getMonth()].slice(0,3)
+                : String(s[0].getFullYear());
+      mk(s[0], s[1], lab, false);
+    });
+  } else {
+    const s = periodSpan(u, keys[0]);
+    if (u === 'week'){
+      const t = today();
+      for (let i = 0; i < 7; i++){
+        const d = new Date(s[0]); d.setDate(s[0].getDate() + i);
+        mk(d, d, DAY_SHORT[i],
+           d.getFullYear() === t.getFullYear() && d.getMonth() === t.getMonth() && d.getDate() === t.getDate());
+      }
+    } else if (u === 'month'){
+      let cur = mondayOf(s[0]);
+      while (cur <= s[1]){
+        const e = new Date(cur); e.setDate(e.getDate() + 6);
+        const wk = weekKeyOf(cur).split('-W')[1];
+        mk(new Date(cur), e, 'KW ' + wk, false);
+        cur = new Date(cur); cur.setDate(cur.getDate() + 7);
+      }
+    } else {
+      const y = s[0].getFullYear();
+      for (let m = 0; m < 12; m++)
+        mk(new Date(y, m, 1), new Date(y, m+1, 0), MONTH_NAMES[m].slice(0,3), false);
+    }
+  }
+  Object.keys(hist).forEach(k => {
+    const d = isoFromKey(k);
+    const c = cols.find(x => d >= x.from && d <= x.to);
+    if (!c) return;
+    hist[k].forEach(e => {
+      if (!TR[e.t] || e.s !== 'done') return;
+      const cat = TR[e.t].cat;
+      c.parts[cat] = (c.parts[cat] || 0) + 1;
+      c.total++;
+    });
+  });
+  let max = 1;
+  cols.forEach(c => { if (c.total > max) max = c.total; });
+  return { cols:cols, max:max };
+}
+function setProgUnit(u){
+  if (u === 'week'){ progRange = null; }
+  else if (u === 'month'){
+    const k = monthKeyOf(today());
+    progRange = { unit:'month', keys:[k], label:rangeSummaryLabel('month', [k]) };
+  } else {
+    const k = String(today().getFullYear());
+    progRange = { unit:'year', keys:[k], label:rangeSummaryLabel('year', [k]) };
+  }
+  renderProgress();
 }
 
-document.getElementById('progToggle').onclick = () => {
-  prefs.progView = prefs.progView === 'bars' ? 'ring' : 'bars';
-  saveJSON(K.prefs, prefs);
-  renderProgress();
-};
+function renderProgress(){
+  document.getElementById('progRange').textContent = progSpanText();
+  const p = progRange ? calcProgressRange() : calcProgress();
+  const u = progUnit();
+  const chevHtml = '<span class="chevron">' + svgStroke('chevR', 15, 2.6) + '</span>';
+
+  /* --- Segment-Umschalter --- */
+  const seg = document.getElementById('progSeg');
+  seg.innerHTML = [['week','Woche'],['month','Monat'],['year','Jahr']]
+    .map(x => '<button data-u="' + x[0] + '" class="' + (u === x[0] ? 'on' : '') + '">' + x[1] + '</button>')
+    .join('');
+  seg.querySelectorAll('button').forEach(b => { b.onclick = () => setProgUnit(b.dataset.u); });
+
+  /* --- Balkendiagramm --- */
+  const bk = progBuckets();
+  /* Bei vielen Saeulen (Jahr = 12 Monate) ruecken sie enger zusammen und die
+     Beschriftung wird kleiner, sonst wird «Aug» zu «A…» beschnitten. */
+  const narrow = bk.cols.length > 8;
+  const capTxt = 'Einheiten je ' + (u === 'week' ? 'Tag' : u === 'month' ? 'Woche' : 'Monat');
+  const bars = bk.cols.map(c => {
+    const h = Math.round(c.total / bk.max * 100);
+    const stack = c.total
+      ? '<div class="pc-stack" style="height:' + h + '%">' + PORDER.map(cat => {
+          const n = c.parts[cat] || 0;
+          return n ? '<i style="height:' + (n / c.total * 100) + '%;background:' + CATS[cat].color + '"></i>' : '';
+        }).join('') + '</div>'
+      : '<div class="pc-empty"></div>';
+    return '<div class="pc-col">' + stack +
+      '<span class="pc-lab' + (c.now ? ' now' : '') + '"' +
+      (narrow ? ' style="font-size:9.5px"' : '') + '>' + c.label + '</span></div>';
+  }).join('');
+  document.getElementById('progChart').innerHTML =
+    '<div class="pchart"><div style="font-size:11px;font-weight:700;letter-spacing:0.06em;' +
+      'text-transform:uppercase;color:var(--l2)">' + capTxt + '</div>' +
+    '<div class="pc-bars"' + (narrow ? ' style="gap:4px"' : '') + '>' + bars + '</div></div>';
+
+  /* --- Bereiche (Entwurf 3, ohne Ueberschrift) --- */
+  const areas = document.getElementById('progAreas');
+  areas.innerHTML = PORDER.map((cat, i) => {
+    const d = p[cat], pct = d.total ? Math.round(100 * d.done / d.total) : 0;
+    return '<button class="parea" data-cat="' + cat + '">' +
+        '<span class="iconsq" style="background:' + CATS[cat].color + '">' +
+          '<span class="ico" data-pico="' + cat + '" style="width:18px;height:18px;background:#000"></span></span>' +
+        '<span class="nm">' + CATS[cat].label + '</span>' +
+        '<span class="rval">' + pct + ' %</span>' + chevHtml + '</button>' +
+      (i < 2 ? '<div class="sepline" style="margin-left:58px"></div>' : '');
+  }).join('');
+  areas.querySelectorAll('[data-pico]').forEach(el => {
+    el.style.setProperty('--src', 'url(' + ICONS[RING_ICON[el.dataset.pico]] + ')');
+  });
+  areas.querySelectorAll('.parea').forEach(b => { b.onclick = () => switchTab('week'); });
+
+  /* --- Summenkarte (Entwurf 5) --- */
+  let tDone = 0, tAll = 0;
+  PORDER.forEach(c => { tDone += p[c].done; tAll += p[c].total; });
+  const width = c => (tAll ? p[c].done / tAll * 100 : 0);
+  document.getElementById('progTotal').innerHTML =
+    '<div class="ptot">' +
+      '<div style="display:flex;flex-direction:row;align-items:flex-end;gap:8px">' +
+        '<span style="font-size:34px;font-weight:700;letter-spacing:-0.04em;line-height:1">' + tDone + '</span>' +
+        '<span style="font-size:15px;font-weight:500;color:var(--l2);padding-bottom:4px">von ' +
+          tAll + ' Einheiten</span></div>' +
+      '<div class="ptot-bar">' + PORDER.map(c =>
+        p[c].done ? '<i style="width:' + width(c) + '%;background:' + CATS[c].color + '"></i>' : '').join('') +
+      '</div>' +
+      '<div class="ptot-leg">' + PORDER.map(c =>
+        '<span><i style="background:' + CATS[c].color + '"></i>' + CATS[c].label + ' ' + p[c].done + '</span>').join('') +
+      '</div></div>';
+}
 
 /* =====================================================================
    TABS
