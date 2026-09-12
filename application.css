@@ -1,0 +1,148 @@
+:root{--bg:oklch(11% .006 265);--bg2:oklch(23% .009 265);--bg3:oklch(28% .01 265);--card:var(--bg2);--l1:oklch(97% .003 265);--l2:oklch(73% .012 265);--l3:oklch(35% .01 265);--blue:oklch(73% .15 252);--green:oklch(79% .2 149);--orange:oklch(79% .17 67);--red:oklch(74% .17 25);--on-accent:oklch(17% .014 150);--r-card:24px;--edge:20px;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color-scheme:dark}
+html[data-theme=light]{--bg:oklch(96% .005 265);--bg2:oklch(99% .002 265);--bg3:oklch(92% .009 265);--card:var(--bg2);--l1:oklch(22% .01 265);--l2:oklch(47% .015 265);--l3:oklch(85% .01 265);--green:oklch(46% .14 149);--orange:oklch(49% .13 60);--blue:oklch(48% .19 255);--red:oklch(49% .18 25);--on-accent:oklch(99% .002 150);color-scheme:light}
+button,a,select{touch-action:manipulation}button,select,input,textarea{font:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.45;cursor:default}h1,h2,h3,p{margin:0}svg{display:block;flex:none}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#topbar{padding:calc(var(--sat) + 16px) var(--edge) 18px;gap:16px;width:100%;max-width:480px;margin-inline:auto;align-items:center}#topTitle{min-width:0}#topTitleTxt{font-size:34px;font-weight:720;letter-spacing:-1.2px;line-height:1.15;margin-top:4px}#topSub{font-size:12px;line-height:1.5;font-weight:500;margin:0;color:var(--l2)}#settingsBtn{margin-left:auto;width:44px;height:44px}
+#main{padding-bottom:162px;width:100%;max-width:480px;margin-inline:auto}#main .view{padding:0 var(--edge) 12px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}#main .view::-webkit-scrollbar{display:none}#main .view.active{display:flex}
+/* The navigation geometry deliberately matches the original Forma CSS. */
+#tabbar{height:59.5px;width:292px;max-width:calc(100vw - 103.5px);left:max(16px,calc(50% - 224px));bottom:19.75px;padding:5px;gap:4px}
+#plusFab{height:59.5px;width:59.5px;right:max(16px,calc(50% - 224px));bottom:19.75px}#tabbar .tab{min-height:44px}.tab-indicator{transition:transform .23s ease-out,width .23s ease-out}#tabbar .tab .ico{width:25px;height:25px}
+#appDock{position:fixed;left:50%;transform:translateX(-50%);bottom:89.25px;width:100%;max-width:480px;padding:0 var(--edge);height:66px;display:flex;justify-content:space-between;gap:4px;margin:0;z-index:45;background:var(--bg)}#appDock::before{content:'';position:absolute;left:0;right:0;top:-10px;height:11px;background:linear-gradient(transparent,var(--bg));pointer-events:none}.app-jump{display:flex;flex:1;min-width:44px;min-height:66px;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--l2);font-size:10px;font-weight:550}.app-jump .lbtn{width:44px;height:44px;border-radius:13px}.app-jump img{width:44px;height:44px;display:block;border-radius:13px}.app-jump:active{transform:scale(.96)}
+.days-strip{display:flex;gap:2px;flex:none;padding-bottom:3px}.day-pill{flex:1;min-width:44px;min-height:64px;padding:8px 0;border-radius:21px;color:var(--l2);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.day-number{height:25px;width:25px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--l1)}.day-pill.done .day-number{color:var(--green)}.day-pill.selected{background:var(--l1);color:var(--bg)}.day-pill.selected .day-number{color:var(--bg)}
+#view-today .week-link{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;flex:none}.week-link h2{font-size:18px;font-weight:650;letter-spacing:-.4px}.week-link button{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--blue);font-size:13px}.week-link button span{font-size:23px;font-weight:400}
+#stage{position:relative;perspective:none;margin:0;flex:1 0 auto;min-height:268px;display:flex}.training-card{width:100%;display:flex;flex-direction:column;padding:22px;border-radius:24px;background:var(--card);min-height:268px}.training-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--l2)}.training-status{display:flex;align-items:center;gap:5px}.training-status.done{color:var(--green)}.training-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:1;padding:22px 0;min-height:136px}.training-copy{min-width:0}.training-copy h2{font-size:34px;line-height:1.1;letter-spacing:-1.1px;font-weight:680;overflow-wrap:anywhere}.training-copy p{margin-top:8px;font-size:13px;color:var(--l2);line-height:1.45}.sport-symbol{display:flex;align-items:center;justify-content:center;flex:none;width:86px;height:86px;border-radius:50%;background:color-mix(in oklch,var(--category) 12%,transparent)}.sport-symbol .ico{width:54px;height:54px;background:var(--category)}.training-actions{display:flex;gap:9px;align-items:stretch}.primary-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:15px;padding:10px 12px;background:var(--green);color:var(--on-accent);font-size:14px;line-height:1.35;font-weight:650;flex:1}.skip-action{display:flex;align-items:center;justify-content:center;width:50px;min-height:50px;border-radius:15px;background:var(--bg3);color:var(--l2);flex:none}.secondary-action{min-height:46px;border-radius:13px;padding:10px 14px;background:var(--bg3);color:var(--blue);font-size:14px;font-weight:550}.training-actions .secondary-action{flex:1}.training-extras{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.training-extras button{color:var(--blue);font-size:12px;min-height:44px;flex:1;text-align:center}.training-rest{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}.training-rest .ico{width:56px;height:56px;background:var(--blue)}.training-rest h2{font-size:28px;letter-spacing:-.7px}.training-rest p{font-size:14px;line-height:1.5;color:var(--l2);max-width:26ch}
+#phbar{flex:none;margin:16px 0 0;display:block}.phase-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px;border-radius:24px;background:var(--card);text-align:left}.phase-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:color-mix(in oklch,var(--orange) 12%,transparent);color:var(--orange)}.phase-copy{flex:1;min-width:0}.phase-copy strong{display:block;font-size:14px;font-weight:550}.phase-copy small{display:block;font-size:11px;color:var(--l2);margin-top:3px}.phase-row>svg{color:var(--l2)}
+#todayReminder{flex:none;margin-top:26px;min-height:52px;padding:0 2px 2px;border:0;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--l2)}.reminder-symbol{color:var(--orange)}.reminder-line>span:nth-child(2){flex:1;line-height:1.5}.reminder-line button{min-height:44px;color:var(--blue);font-size:12px;font-weight:600}.reminder-line:empty{display:none!important}
+/* Kacheln behalten die Build-8-Schimmerkante; #weekHead ist keine Karte mehr. */
+#weekHead::after{content:none!important}.primary-action,.skip-action,.secondary-action,.sport-symbol,.day-pill.selected{position:relative}.primary-action::after,.skip-action::after,.secondary-action::after,.sport-symbol::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,transparent 0%,oklch(97% .003 265 / .02) 45%,oklch(97% .003 265 / .10) 72%,oklch(97% .003 265 / .24));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}html[data-theme=light] :is(.primary-action,.skip-action,.secondary-action,.sport-symbol)::after{background:linear-gradient(180deg,oklch(99% .003 265 / .6),transparent);opacity:.6}
+#view-week{gap:12px}#weekHead{padding:0;border:0;border-radius:0;background:none;flex:none;margin:0}#weekList{flex:1;min-height:336px;overflow:visible;padding:0;position:relative;display:flex}#weekList .wcard{flex:1;min-width:0;display:grid;grid-template-rows:repeat(7,minmax(48px,1fr));background:var(--card);padding:0 14px;border-radius:24px;overflow:visible}#weekList .wrow{display:flex;align-items:center;gap:10px;min-height:0;flex:none;padding:0;box-shadow:none;background:transparent;border-radius:0;position:relative}.wrow+.wrow{border-top:1px solid var(--l3)}#weekList .wd{width:30px;flex:none;text-align:center;display:flex;flex-direction:column;gap:3px}#weekList .wd strong{font-size:13px;font-weight:600}#weekList .wd small{font-size:10px;color:var(--l2)}#weekList .today-row .wd strong{color:var(--blue)}.week-icon{width:27px;flex:none}.week-icon .ico{height:27px;width:27px}.week-info{flex:1;min-width:0;min-height:44px;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:4px 0;gap:3px}.week-info strong{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.week-info small{font-size:11px;line-height:1.35;color:var(--l2)}#weekList .wstat{width:44px;flex:none;margin:0}.week-status-button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none!important;border-radius:50%}.status-mark{width:28px;height:28px;border-radius:50%;border:1px solid var(--l3);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--l2)}.status-mark.done{background:var(--green-tint);color:var(--green);border-color:transparent}.status-mark.skip{background:var(--bg3);border-color:transparent}.status-mark.choice{color:var(--orange);border-color:color-mix(in oklch,var(--orange) 50%,transparent)}#weekList .wrow.dragging,#weekList .wrow.lift-clone{background:var(--card);border-radius:16px;box-shadow:0 10px 30px oklch(5% .005 265 / .5)}#weekList .wrow.droptarget{outline:2px solid var(--blue);outline-offset:-2px;border-radius:14px}#undoBar{flex:none;min-height:48px;margin:0;font-size:12px;gap:6px}#undoBar button{min-width:74px;min-height:44px}
+#view-progress .pwrap{display:flex;flex-direction:column;gap:16px;padding:0;overflow:visible}.pseg{display:flex;flex:none;min-height:44px;background:var(--bg3);border-radius:13px;padding:3px;gap:3px;margin:0}.pseg button{min-height:38px;flex:1;font-size:13px;color:var(--l2);border-radius:10px}.pseg button.on{background:var(--card);color:var(--l1);font-weight:600}.activity-panel,.area-panel{background:var(--card);border-radius:24px;padding:16px}.progress-eyebrow{font-size:12px;line-height:1.5;color:var(--l2)}.progress-heading{display:flex;align-items:center;gap:14px;margin-top:5px}.progress-heading strong{font-size:52px;line-height:1;letter-spacing:-2px;font-weight:650}.progress-heading span{font-size:16px;font-weight:550;line-height:1.4}.progress-status{display:flex;margin:14px 0 16px;padding:9px 0;border-block:1px solid var(--l3)}.progress-status>div{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px;padding-right:14px}.progress-status>div+div{border-left:1px solid var(--l3);padding-left:14px;padding-right:0}.progress-status dt{font-size:11px;color:var(--l2)}.progress-status dd{font-size:17px;font-weight:600;margin:0;font-variant-numeric:tabular-nums}.chart-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.chart-heading h3,.area-panel h2{font-size:15px;font-weight:600;letter-spacing:-.2px}.chart-heading>span{font-size:11px;color:var(--l2)}.chart-plot{position:relative;display:flex;height:100px;gap:12px;padding:0 0 22px 18px}.chart-grid{position:absolute;left:18px;right:0;top:0;bottom:22px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.chart-grid>div{height:1px;background:var(--l3);position:relative}.chart-grid span{position:absolute;left:-17px;top:-7px;font-size:9px;color:var(--l2)}.chart-col{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;position:relative}.chart-bar{width:100%;max-width:28px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden;background:var(--bg3);min-height:2px}.chart-bar i{display:block;background:var(--category);width:100%;min-height:2px}.chart-label{position:absolute;bottom:-21px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--l2);white-space:nowrap}.chart-col.now .chart-label{color:var(--blue)}.area-panel h2{margin-bottom:5px}.area-row{display:flex;gap:12px;align-items:center;padding:12px 0;min-height:58px}.area-row .ico{width:24px;height:24px;background:var(--category)}.area-detail{flex:1;min-width:0}.area-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.area-label h3{font-size:13px;font-weight:550}.area-label>span{font-size:12px;color:var(--l2);font-variant-numeric:tabular-nums;white-space:nowrap}.area-label strong{font-size:14px;font-weight:600;color:var(--l1)}.area-track{height:5px;border-radius:3px;margin-top:9px;background:color-mix(in oklch,var(--category) 15%,var(--card));overflow:hidden}.area-track>i{display:block;height:100%;background:var(--category);border-radius:inherit}.area-caption,.chart-empty{font-size:11px;line-height:1.5;color:var(--l2);margin-top:9px}.chart-empty{margin-top:12px}
+#trainingDialog{padding:0;border:0;background:var(--card);color:var(--l1);width:calc(100% - 24px);max-width:420px;max-height:calc(100dvh - 60px);margin:auto;border-radius:28px;overflow:auto;box-shadow:0 20px 80px oklch(5% .005 265 / .5)}#trainingDialog::backdrop{background:oklch(5% .008 265 / .66);backdrop-filter:blur(5px)}.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 8px}.dialog-header h2{font-size:23px;letter-spacing:-.6px;line-height:1.2}.dialog-body{padding:10px 20px 24px}.dialog-caption{color:var(--l2);font-size:13px;line-height:1.5;margin-bottom:14px}.dialog-unit{padding:16px 0;border-top:1px solid var(--l3)}.dialog-unit:first-of-type{border:0}.dialog-unit-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.dialog-unit-head .ico{width:32px;height:32px}.dialog-unit-head h3{font-size:19px;line-height:1.3;overflow-wrap:anywhere}.dialog-unit-head p{font-size:12px;color:var(--l2);margin-top:4px}.dialog-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.dialog-tools button{flex:1;min-height:44px;color:var(--blue);font-size:12px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 20px}.choice-option{display:flex;align-items:center;gap:8px;min-height:54px;border:1px solid var(--l3);border-radius:13px;padding:10px;font-size:13px}.choice-option .ico{width:22px;height:22px}.choice-option[aria-pressed=true]{border-color:var(--blue);background:var(--blue-tint)}.dialog-buttons{display:flex;gap:8px;flex-wrap:wrap}.dialog-buttons>button{flex:1}.dialog-buttons>.primary-action{flex-basis:100%}.dialog-select{display:block;min-height:46px;width:100%;background:var(--bg3);color:var(--l1);border:1px solid var(--l3);border-radius:12px;padding:10px;font-size:15px;margin:8px 0 16px}.native-wheel{display:block;width:100%;padding:8px;color:var(--l1);background:var(--bg3);border:1px solid var(--l3);border-radius:14px;font-size:18px;min-height:160px}.native-wheel option{padding:8px}.sheet .switch{min-height:44px}.sheet .switch::after{top:9px}.sheet .set-row.tappable{min-height:48px}#fullpage .fp-head,#fullpage .fp-body{padding-left:max(20px,calc(50vw - 220px));padding-right:max(20px,calc(50vw - 220px))}
+#statusToast{position:fixed;bottom:170px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:440px;z-index:90;display:flex;align-items:center;gap:8px;background:var(--l1);color:var(--bg);padding:4px 8px 4px 14px;border-radius:17px;font-size:12px;box-shadow:0 6px 26px oklch(5% .005 265 / .3)}#statusToast>span{flex:1}#statusToast button{min-height:44px;color:inherit;font-size:12px;font-weight:650}#dismissToast{min-width:44px;font-size:20px!important}#storageError{position:fixed;z-index:300;left:10px;right:10px;top:10px;background:var(--red);color:var(--on-accent);padding:14px;border-radius:16px;font-size:14px}.settings-intro{font-size:13px;line-height:1.55;color:var(--l2);margin:0 2px 15px}.settings-intro a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:360px){:root{--edge:16px}#topTitleTxt{font-size:31px}.training-card{padding:18px}.training-copy h2{font-size:29px}.sport-symbol{width:64px;height:64px}.sport-symbol .ico{width:42px;height:42px}#weekList .wcard{padding:0 10px}#weekList .wrow{gap:7px}.week-info strong{font-size:13px}.chart-plot{gap:8px}.area-row{gap:9px}}
+@media(max-width:340px){.days-strip{margin-inline:-10px;gap:0}#weekList .wd{width:25px}.week-icon,.week-icon .ico{width:24px}.week-info small{font-size:10px}.pseg button{min-height:44px}}
+@media(max-height:740px){#topbar{padding-top:calc(var(--sat) + 8px);padding-bottom:12px}#topTitleTxt{font-size:30px}#view-week{gap:8px}#view-week .day-pill{min-height:54px;gap:3px;padding:5px 0}#weekList{min-height:308px}#weekList .wcard{grid-template-rows:repeat(7,minmax(44px,1fr))}.week-info strong{font-size:13px}.week-info small{font-size:10px}#stage,.training-card{min-height:248px}.training-heading{min-height:116px;padding-block:16px}#todayReminder{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(prefers-reduced-transparency:reduce){#tabbar,#plusFab{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2)}#trainingDialog::backdrop{backdrop-filter:none}}
+
+/* Closed surfaces must not extend the page or remain reachable by keyboard. */
+#fullpage:not(.show),.sheet:not(.show){visibility:hidden}
+#fullpage.show,.sheet.show{visibility:visible}
+.chart-scroll{overflow-x:auto;padding-top:7px;padding-bottom:3px;scrollbar-width:thin}
+
+.training-copy h2.long-title{font-size:24px;line-height:1.18;letter-spacing:-.6px}.sub-row,.cal-day:not(.pad){min-height:44px}
+
+/* Refinement: content fits above the unchanged app dock and navigation. */
+#main{container:app-content / size}
+#main .view{padding-bottom:8px}
+#view-today .week-link{margin:4px 0 8px}
+.week-link button{line-height:1;gap:6px}
+.week-link button svg{align-self:center}
+#stage{flex:1 0 auto;min-height:206px}
+.training-card{min-height:206px;padding:18px}
+.training-heading{min-height:90px;padding:14px 0}
+.training-copy h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#phbar{margin-top:12px}
+.phase-row{min-height:56px;padding:10px 14px;border-radius:20px}
+#todayReminder{margin-top:16px;min-height:44px;padding:0 2px}
+.training-actions{width:100%}
+.training-actions>.primary-action{width:auto;min-width:0;flex:1 1 0}
+.training-actions>.skip-action{flex:0 0 50px}
+/* Keep a single status outline; the legacy gloss drew a second outer circle. */
+#weekList .wstat button::after{content:none}
+/* 51 by 31 visual switch, inside a 51 by 44 touch target. */
+.sheet .switch,.sheet .switch.on,html[data-theme=light] .sheet .switch{
+  flex:0 0 51px;width:51px;min-width:51px;max-width:51px;height:44px;min-height:44px;
+  padding:0;background:transparent;border:0;border-radius:16px;box-shadow:none;
+}
+.sheet .switch::before{content:'';position:absolute;inset:auto;top:6.5px;left:0;width:51px;height:31px;border-radius:16px;background:var(--l3);transition:background .2s ease-out}
+.sheet .switch.on::before{background:var(--green)}
+.sheet .switch::after{top:8.5px;left:2px;width:27px;height:27px;transform:none}
+.sheet .switch.on::after{transform:translateX(20px)}
+.plan-picker-body{padding-top:6px}
+.plan-options{background:var(--bg3);border-radius:20px;overflow:hidden}
+.plan-option{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:12px 16px;text-align:left}
+.plan-option+.plan-option{border-top:.5px solid var(--l3)}
+.plan-option>.ico{width:25px;height:25px}
+.plan-option-name{flex:1;font-size:16px;font-weight:500}
+.plan-option-check{display:flex;width:22px;justify-content:center;color:var(--blue);visibility:hidden}
+.plan-option[aria-pressed=true] .plan-option-check{visibility:visible}
+.plan-option[aria-pressed=true]{background:var(--blue-tint)}
+.plan-option:active{background:var(--blue-tint)}
+.plan-option:focus-visible{outline-offset:-3px}
+#view-progress .pwrap{flex:1;min-height:0;gap:12px}
+#progChart{display:flex;flex:1 0 210px;flex-direction:column;min-height:210px;padding:14px}
+.progress-heading{margin-top:4px;gap:12px}
+.progress-heading strong{font-size:48px}
+.chart-heading{margin-top:14px;margin-bottom:6px;flex:none}
+#progChart .chart-scroll{display:flex;flex-direction:column;flex:1;min-height:86px}
+#progChart .chart-plot{flex:1;height:auto;min-height:76px}
+#progAreas{flex:none;padding:12px 14px}
+.area-panel h2{margin-bottom:2px}
+.area-row{min-height:48px;padding:9px 0}
+.area-track{margin-top:7px}
+@container app-content (max-height:530px){
+  #main .view{padding-bottom:6px}
+  #view-today .day-pill{min-height:44px;padding:3px 0;gap:2px}
+  #view-today .week-link{margin:3px 0 5px}
+  #stage,.training-card{min-height:168px}
+  .training-card{padding:14px 16px}
+  .training-heading{min-height:60px;padding:8px 0;gap:12px}
+  .training-copy h2{font-size:28px}
+  .training-copy h2.long-title{font-size:21px}
+  .training-copy p{font-size:12px;margin-top:4px}
+  .sport-symbol{width:60px;height:60px}
+  .sport-symbol .ico{width:40px;height:40px}
+  .training-actions>.primary-action,.training-actions>.skip-action{min-height:44px}
+  .training-actions>.skip-action{flex-basis:44px;width:44px}
+  #phbar{margin-top:8px}
+  .phase-row{min-height:48px;padding:7px 12px;border-radius:18px}
+  #todayReminder{margin-top:10px;min-height:44px}
+  .training-extras{margin-top:3px}
+  #view-progress .pwrap{gap:10px}
+  #progChart{padding:12px;flex-basis:182px;min-height:182px}
+  .progress-heading strong{font-size:44px}
+  .progress-heading span{font-size:15px}
+  .chart-heading{margin-top:8px;margin-bottom:5px}
+  #progChart .chart-scroll{min-height:74px}
+  #progChart .chart-plot{min-height:64px}
+  .area-row{min-height:42px;padding:7px 0}
+  .area-track{margin-top:6px}
+}
+@container app-content (max-height:420px){
+  #stage,.training-card{min-height:150px}
+  .training-card{padding:12px 14px}
+  .training-heading{min-height:56px;padding:6px 0}
+  .training-topline{font-size:11px}
+  .sport-symbol{width:52px;height:52px}
+  .sport-symbol .ico{width:34px;height:34px}
+  .phase-row{min-height:44px}
+  #todayReminder{margin-top:8px}
+  #view-progress .pwrap{gap:8px}
+  #progChart{min-height:170px;flex-basis:170px;padding:10px 12px}
+  .progress-heading strong{font-size:40px}
+  .chart-heading{margin-top:6px}
+  #progChart .chart-scroll{min-height:68px}
+  #progChart .chart-plot{min-height:58px}
+  .area-row{min-height:38px;padding:5px 0}
+}
+
+
+/* Build 12 (JB 12.09.2026) — Schimmer wieder auf allen Kacheln. Gradient exakt wie die
+   volle Stufe in foundation.css: 1px Lichtlinie am Rand, unten am hellsten, oben keine.
+   Die Maske stanzt die Mitte aus, pointer-events:none laesst Taps und Drags unberuehrt. */
+.training-card,.phase-row,.activity-panel,.area-panel{position:relative}
+.training-card::after,.phase-row::after,.activity-panel::after,.area-panel::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.03) 45%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.30) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+  pointer-events:none;z-index:6}
+/* Leichte Stufe fuer den Zeitraum-Umschalter, wie beim urspruenglichen #progToggle. */
+.pseg{position:relative}
+.pseg::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.015) 45%,rgba(255,255,255,.07) 72%,rgba(255,255,255,.17) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+  pointer-events:none;z-index:6}
+/* Heller Modus: kein weisser Schimmer auf hellem Grund, wie im Original. */
+html[data-theme=light] :is(.training-card,.phase-row,.activity-panel,.area-panel,.pseg)::after{content:none}

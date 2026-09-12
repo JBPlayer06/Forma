@@ -1,0 +1,169 @@
+{
+  "app": "Forma",
+  "version": 1,
+  "plan": {
+    "kraft": {
+      "periods": [
+        {
+          "from": 12,
+          "to": 2
+        },
+        {
+          "from": 6,
+          "to": 8
+        }
+      ],
+      "days": [
+        "hiit",
+        "choice:tue",
+        "yoga",
+        "strength",
+        "yoga",
+        "choice:wknd",
+        null
+      ]
+    },
+    "cardio": {
+      "periods": [
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "days": [
+        "run",
+        "choice:tue",
+        "yoga",
+        "run",
+        "yoga",
+        "strength",
+        "strength"
+      ]
+    }
+  },
+  "week": {
+    "key": "2026-W36",
+    "phase": "cardio",
+    "moves": [],
+    "days": [
+      {
+        "units": [
+          {
+            "id": "u1",
+            "kind": "fixed",
+            "training": "run",
+            "status": "done"
+          }
+        ],
+        "cycle": 0
+      },
+      {
+        "units": [
+          {
+            "id": "u2",
+            "kind": "choice",
+            "chosen": null,
+            "status": null
+          }
+        ],
+        "cycle": 0
+      },
+      {
+        "units": [
+          {
+            "id": "u3",
+            "kind": "fixed",
+            "training": "yoga",
+            "status": "skip"
+          }
+        ],
+        "cycle": 0
+      },
+      {
+        "units": [
+          {
+            "id": "u4",
+            "kind": "fixed",
+            "training": "run",
+            "status": "done"
+          },
+          {
+            "id": "u5",
+            "kind": "fixed",
+            "training": "hiit",
+            "status": "done"
+          }
+        ],
+        "cycle": 0
+      },
+      {
+        "units": [],
+        "cycle": 0
+      },
+      {
+        "units": [
+          {
+            "id": "u6",
+            "kind": "fixed",
+            "training": "strength",
+            "status": null
+          }
+        ],
+        "cycle": 0
+      },
+      {
+        "units": [
+          {
+            "id": "u7",
+            "kind": "fixed",
+            "training": "strength",
+            "status": null,
+            "title": "Kraft und kontrollierte Ganzkörperbewegung für einen langen Trainingstag"
+          },
+          {
+            "id": "u8",
+            "kind": "fixed",
+            "training": "yoga",
+            "status": null
+          }
+        ],
+        "cycle": 0
+      }
+    ]
+  },
+  "prefs": {
+    "theme": "dark",
+    "autoCompletePast": false
+  },
+  "lib": {
+    "cardio": [],
+    "kraft": [
+      {
+        "typ": "uebung",
+        "name": "Testübung",
+        "tipps": [
+          "Langsam bewegen."
+        ]
+      }
+    ],
+    "flex": []
+  },
+  "hist": {
+    "2026-08-20": [
+      {
+        "t": "run",
+        "s": "done"
+      }
+    ],
+    "2025-12-31": [
+      {
+        "t": "yoga",
+        "s": "done"
+      }
+    ]
+  }
+}

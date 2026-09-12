@@ -1,0 +1,806 @@
+
+/* ============ Design-Tokens (Spec Abschnitt 14) ============ */
+:root{
+  /* Grau-/Schwarztöne aus dem Apple-Fitness-Screenshot gesampelt (JB 07-11) */
+  --bg:#000000; --bg2:#242426; --bg3:#38383A;
+  --card:#26262A; /* Build 8: Trainingskarten im Tab-Bar-Grau (Bar-Ton rgba(46,46,50,.82) ueber Schwarz gerechnet). Bewusst deckend, damit die gezogene Wochen-Karte voll deckend bleibt (JB-Fix 07-11) */
+  --l1:#FFFFFF; --l2:#8E8E93; --l3:#48484A;
+  --blue:#0A84FF; --green:#30D158; --orange:#FF9F0A; --red:#FF453A;
+  --green-tint:rgba(48,209,88,0.16); --red-tint:rgba(255,69,58,0.13);
+  --orange-tint:rgba(255,159,10,0.16); --blue-tint:rgba(10,132,255,0.16);
+  --r-btn:12px; --r-card:16px; --r-sheet:22px;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#F2F2F7; --bg2:#FFFFFF; --bg3:#E5E5EA;
+  --card:#FFFFFF; /* Build 8: im Light Mode bleiben die Karten weiss, kein Schimmer */
+  --l1:#000000; --l2:#6C6C70; --l3:#C7C7CC;
+  --green-tint:rgba(48,209,88,0.20); --red-tint:rgba(255,69,58,0.15);
+  --orange-tint:rgba(255,159,10,0.20); --blue-tint:rgba(10,132,255,0.20);
+}
+:root{--sat:env(safe-area-inset-top, 0px); --sab:env(safe-area-inset-bottom, 0px)}
+html.inframe{--sat:59px; --sab:34px} /* Handy-Vorschau im iPhone-Rahmen */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--l1); font-family:var(--font);
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+  -webkit-user-select:none; user-select:none; -webkit-text-size-adjust:100%;
+  -webkit-touch-callout:none; /* kein iOS-Kontextmenü beim Drag-Halten */
+  overscroll-behavior:none; /* kein Pull-to-Refresh/Gummiband im Browser-Tab */
+}
+button{font-family:var(--font); border:none; background:none; color:var(--l1); cursor:pointer}
+a{color:var(--blue); text-decoration:none}
+
+/* ============ Icons ============ */
+.ico{display:inline-block; flex:none;
+  -webkit-mask:var(--src) center/contain no-repeat; mask:var(--src) center/contain no-repeat;
+  background:var(--l1)}
+.ic-green{background:var(--green)} .ic-orange{background:var(--orange)}
+.ic-blue{background:var(--blue)} .ic-red{background:var(--red)} .ic-dim{background:var(--l2)}
+
+/* ============ Obere Leiste ============ */
+#topbar{
+  flex:none; display:flex; align-items:center; gap:10px;
+  padding:calc(var(--sat) + 8px) 16px 8px;
+}
+.lbtn{
+  position:relative; /* Build 8: Anker fuer die Schimmer-Kante (::after) */
+  width:44px; height:44px; border-radius:12px; overflow:hidden; background:transparent;
+  display:flex; align-items:center; justify-content:center; padding:0;
+  transition:transform .2s ease; flex:none;
+}
+.lbtn:active{transform:scale(1.05)}
+.applogo{width:100%; height:100%; display:block; object-fit:cover; transform:scale(1.04)}
+#settingsBtn{margin-left:auto; width:44px; height:44px; border-radius:50%;
+  background:var(--bg2); color:var(--l2); display:flex; align-items:center; justify-content:center;
+  transition:background .2s ease; flex:none}
+#settingsBtn:active{background:var(--bg3)}
+#settingsBtn svg{display:block}
+
+/* ============ Views / Layout ============ */
+#main{flex:1; min-height:0; display:flex; flex-direction:column;
+  padding-bottom:79.25px} /* 59.5px Bar + 19.75px Bar-Abstand: Inhalt endet an der Bar-Oberkante */
+.view{display:none; flex:1; min-height:0; flex-direction:column; padding:4px 16px 12px}
+.view.active{display:flex}
+.vtitle{font-size:30px; font-weight:700; letter-spacing:-0.5px; line-height:1.15}
+.vsub{color:var(--l2); font-size:14px; font-weight:500; margin:2px 0 12px}
+
+/* ============ Heute: Kachel + Auto-Flip ============ */
+#stage{flex:1; min-height:0; position:relative; perspective:1100px; margin-top:4px}
+.daycard{
+  position:absolute; inset:0; background:var(--card); border-radius:var(--r-card);
+  display:flex; flex-direction:column; padding:20px;
+  will-change:transform; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  overflow:hidden; transform-origin:50% 50%;
+}
+/* Build 8 — Schimmer-Kante (Liquid Glass, wie Tab-Bar) auf Trainingskarten und
+   App-Logo-Knoepfen: 1px feine Lichtlinie dem Rand entlang, unten am hellsten,
+   seitlich auslaufend, oben keine. Gradient als Rahmen, die Maske stanzt die
+   Mitte aus. pointer-events:none, damit Taps/Drags unbeeinflusst bleiben. */
+/* Positions-Anker fuer die Schimmer-Kanten der kleinen Knoepfe (Build 8) */
+#settingsBtn,.x-btn,.fp-plus,.confirm-btn,.checkcircle-btn,.xsquare-btn,.wstat button,.rem-btn,.circle-btn{position:relative}
+/* Struktur-Regel: volle Stufe ist der Standard (Karten + App-Logo-Knoepfe) */
+.daycard::after, .tcard::after, .wcard::after, #weekHead::after, .lbtn::after, .ntc-btn::after, .pline::after,
+#settingsBtn::after, #progToggle::after, .x-btn::after, .fp-plus::after, .confirm-btn::after,
+.checkcircle-btn::after, .xsquare-btn::after, .wstat button::after, .rem-btn::after, .ub-remove::after, .circle-btn::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,.03) 45%,
+    rgba(255,255,255,.12) 72%, rgba(255,255,255,.30) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask-composite:exclude;
+  pointer-events:none; z-index:6}
+/* Mittlere Stufe: alle X-Knoepfe (JB: etwas staerker als die leichte Stufe) */
+.x-btn::after, .xsquare-btn::after, .wstat button.st-skip::after, .rem-btn.no::after, .ub-remove::after{
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,.02) 45%,
+    rgba(255,255,255,.10) 72%, rgba(255,255,255,.24) 100%)}
+/* Leichte Stufe: Einstellungen-Zahnrad, Fortschritt-Umschalter, Haken-Knoepfe, Plus in der
+   Bibliothek, Zurueck-Kreis der Tageskachel (Build 10: einheitlich mit den anderen Knoepfen) */
+#settingsBtn::after, #progToggle::after, .confirm-btn::after, .checkcircle-btn::after,
+.wstat button.st-done::after, .rem-btn.yes::after, .fp-plus::after, .circle-btn::after{
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,.015) 45%,
+    rgba(255,255,255,.07) 72%, rgba(255,255,255,.17) 100%)}
+/* Heller Modus: kein weisser Schimmer auf hellem Grund */
+html[data-theme="light"] :is(.daycard,.tcard,.wcard,#weekHead,.lbtn,.ntc-btn,.pline,#settingsBtn,.x-btn,.fp-plus,.confirm-btn,.checkcircle-btn,.xsquare-btn,.wstat button,.rem-btn,.ub-remove,.circle-btn)::after{content:none}
+@keyframes flipAway{from{transform:rotateY(0) scale(1); opacity:1}
+  to{transform:rotateY(-90deg) scale(0.96); opacity:0.9}}
+@keyframes flipIn{from{transform:rotateY(90deg) scale(0.96); opacity:0.9}
+  to{transform:rotateY(0) scale(1); opacity:1}}
+/* ===== Poster-Kachel (JB 07-31, Variante 30 «Poster-Diagonale») =====
+   Titel gross oben links, Ring unten rechts angeschnitten, App-Knoepfe unten
+   links, Status-Knoepfe oben rechts, dazwischen die Phasen-Karte mit Batterie.
+   Gilt nur fuer die normale Trainingskachel; Ruhetag und Rad-Auswahl behalten
+   ihr zentriertes Layout (JB-Entscheid). */
+.daycard.poster{padding:0; /* position bleibt absolute/inset:0 wie bei .daycard */
+  justify-content:flex-start; /* Build 17: Kopf sitzt wieder OBEN (Design 34, Katalog «Kachel unten») */
+  background-image:radial-gradient(220px 200px at 100% 100%, rgba(10,132,255,0.10), transparent 70%)}
+html[data-theme="light"] .daycard.poster{background-image:none}
+.pc-head{position:relative; z-index:4; display:flex; align-items:flex-start; gap:10px; padding:16px 14px 0 18px}
+.pc-txt{min-width:0; flex:1}
+.pc-name{font-size:34px; line-height:1.05; font-weight:800; letter-spacing:-0.035em; margin:0 0 6px;
+  overflow-wrap:anywhere}
+.pc-cat{font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase}
+.pc-act{flex:none; display:flex; align-items:center; gap:8px}
+/* Build 18 (JB 09.08.): X als voller roter KREIS mit weissem Zeichen — gleiche
+   satte Farbgebung wie der gruene Knopf am Zieh-Regler unten, nur rot und rund.
+   Alle Knoepfe der Kachel messen 44 px, genau wie die App-Knoepfe im Dock. */
+.pc-act .circle-btn,.pc-act .checkcircle-btn{width:44px; height:44px}
+.pc-act .xsquare-btn{width:44px; height:44px; border-radius:50%;
+  background:var(--red); color:#FFFFFF; box-shadow:none}
+.pc-badge{flex:none; background:var(--bg3); border-radius:6px; padding:5px 9px;
+  font-size:12px; font-weight:700; color:var(--l2)}
+/* ===== Aktivitaetskarte oberhalb der Kachel (Build 18, JB 09.08.) =====
+   Entwurf 1 aus dem Apple-Katalog: EINE Karte statt zwei. Kopfzeile mit Wert
+   und Chevron, darunter die Woche als Tagesreihe (wie die Fitness-App), dann
+   eine halbtransparente Haarlinie auf Texthoehe und die Phase als normale
+   Listenzeile mit oranger Symbolkachel. Der orange Riegel, der frueher links
+   aus der Karte lief, ist raus — so etwas gibt es in iOS nicht. */
+#phbar{flex:none; display:flex; flex-direction:column}
+.tcard{position:relative; border-radius:var(--r-card); background:var(--card); overflow:hidden}
+.arow{display:flex; flex-direction:row; align-items:center; gap:12px; padding:0 16px; min-height:46px}
+.arow.tall{min-height:50px}
+.rtitle{font-size:16px; font-weight:600; letter-spacing:-0.3px}
+.rval{font-size:16px; font-weight:400; color:var(--l2); letter-spacing:-0.2px}
+.rval.sm{font-size:15px}
+.aspring{flex:1}
+.sepline{height:0.5px; background:rgba(84,84,88,0.65); margin-left:16px}
+html[data-theme="light"] .sepline{background:rgba(60,60,67,0.29)}
+.chevron{flex:none; display:flex; align-items:center; color:var(--l3)}
+.iconsq{width:30px; height:30px; border-radius:8px; flex:none; display:flex;
+  align-items:center; justify-content:center}
+/* JB 30.08.: Aktivitaetskarte (oberer Block auf Heute) insgesamt groesser —
+   hoehere Zeilen, groessere Schrift, Symbole und Tagesreihe. Bewusst auf
+   #phbar begrenzt: .arow, .rval und .iconsq stecken auch in den Alerts und
+   im Fortschritt-Tab, die unveraendert bleiben sollen. */
+#phbar .arow{min-height:54px}
+#phbar .arow.tall{min-height:60px}
+#phbar .rtitle{font-size:17.5px}
+#phbar .rval{font-size:17px}
+#phbar .rval.sm{font-size:16px}
+#phbar .iconsq{width:34px; height:34px; border-radius:9px}
+/* Tagesreihe: Kuerzel oben, Zustand als Kreis darunter */
+.wdays{display:flex; flex-direction:row; justify-content:space-between; padding:4px 16px 16px}
+.wday{display:flex; flex-direction:column; align-items:center; gap:7px; width:42px}
+.wday i{font-style:normal; font-size:12.5px; font-weight:600; color:var(--l2)}
+.wday i.now{color:var(--blue); font-weight:800}
+.wday .dot{width:34px; height:34px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center}
+.wday .dot.done{background:var(--green); color:#FFFFFF}
+.wday .dot.skip{background:var(--red); color:#FFFFFF}
+.wday .dot.now{box-shadow:inset 0 0 0 2.5px var(--blue)}
+.wday .dot.open{box-shadow:inset 0 0 0 2.5px rgba(48,209,88,0.3)}
+/* Frueherer Sektionstitel «Heute» zwischen Phasen-Karte und Kachel: der Text ist
+   raus (JB 09.08.), die Hoehe von 26px bleibt als Abstandhalter erhalten. */
+#todaySect{height:26px; margin:14px 0 10px}
+/* App-Dock zwischen «Heute»-Titel und Kachel: linksbuendig, GOWOD zuerst (JB) */
+#appDock{flex:none; display:flex; flex-direction:row; gap:10px; margin:0 0 12px}
+/* Topbar-Titelblock (Build 17) */
+#topTitle{min-width:0}
+.phb-ring{position:relative; flex:none; width:68px; height:68px; font-size:68px}
+.phb-ring svg{display:block; width:100%; height:100%}
+.phb-ring .wr-bg{stroke:rgba(48,209,88,0.26)}
+.phb-ring .wr-fg{stroke:var(--green)}
+.phb-ring b{position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; line-height:1; font-weight:800}
+.phb-ring b span{font-size:0.33em; letter-spacing:-0.02em; color:var(--l1)}
+.phb-ring b i{font-style:normal; margin-top:0.03em; font-size:0.14em; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.05em; color:var(--l2)}
+/* Angeschnittener Ring: Build 17 rechts, unterhalb des Kopfs, ueber dem
+   Zieh-Regler (Design 34). Masse relativ zur Kachelbreite. */
+.pc-ring{position:absolute; right:-17%; bottom:64px; width:66%; z-index:1}
+.pc-ring .dc-ringwrap{width:100%}
+.pc-ring .dc-icobtn{width:44%}
+/* Zieh-Regler «Zum Abschliessen ziehen» am Kachelfuss (Build 17, Design 34).
+   Ziehen bis ans Ende setzt das Training auf erledigt; das automatische
+   Erledigen vergangener Tage (autoResolvePast) bleibt unveraendert. */
+.slidedone{position:absolute; left:14px; right:14px; bottom:14px; height:56px; z-index:4;
+  border-radius:28px; background:rgba(255,255,255,0.06); display:flex; align-items:center;
+  padding:5px; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)}
+html[data-theme="light"] .slidedone{background:rgba(0,0,0,0.06); box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06)}
+.slidedone .knob{width:46px; height:46px; border-radius:50%; background:var(--green); color:#FFFFFF;
+  flex:none; display:flex; align-items:center; justify-content:center; touch-action:none;
+  will-change:transform; z-index:2}
+.slidedone .knob.snapback{transition:transform .25s ease}
+.slidedone .sl-label{position:absolute; left:56px; right:20px; text-align:center;
+  font-size:13.5px; font-weight:700; color:var(--l2); pointer-events:none;
+  transition:opacity .2s ease}
+
+.dc-head{display:flex; align-items:flex-start; gap:10px}
+.dc-day{font-size:26px; font-weight:700; letter-spacing:-0.4px}
+.dc-date{color:var(--l2); font-size:14px; font-weight:500; margin-top:2px}
+.dc-badge{margin-left:auto; flex:none; background:var(--bg3); border-radius:6px;
+  padding:4px 9px; font-size:12px; font-weight:700; color:var(--l2)}
+.dc-mid{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px}
+.dc-icobtn{width:47%; aspect-ratio:1/1; border-radius:50%; background:var(--bg3);
+  display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.dc-icobtn:active{transform:scale(1.05)}
+.dc-icobtn .ico{width:58%; height:58%}
+.dc-name{font-size:37px; font-weight:700; letter-spacing:-0.5px}
+.dc-cat{font-size:13.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em}
+/* Deko-Aktivitätsringe um den Trainings-Kreis (Füllstand je Trainingsart) */
+.dc-ringwrap{position:relative; width:min(78vw, 268px); aspect-ratio:1/1; flex:none;
+  display:flex; align-items:center; justify-content:center}
+.dc-ringwrap svg{position:absolute; inset:0; width:100%; height:100%}
+/* Schnell-Umschalter auf der Kachel: Gegenteil-Aktion als Knopf
+   (.plus-btn in der Kachel-Ecke ist seit 07-30 raus, ersetzt durch #plusFab) */
+.checkcircle-btn{width:48px; height:48px; border-radius:50%; background:var(--green); color:#FFFFFF;
+  flex:none; display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.checkcircle-btn:active{transform:scale(0.95)}
+.dc-captitle{font-size:11px; font-weight:600; color:var(--l2); letter-spacing:0.04em; text-transform:uppercase}
+.dc-status{display:flex; align-items:center; gap:8px; background:var(--bg3);
+  border-radius:var(--r-btn); padding:9px 14px; font-size:14px; font-weight:600}
+.dc-status .ico{width:18px; height:18px}
+.ntc-btn{position:relative; width:48px; height:48px; border-radius:14px; overflow:hidden; padding:0; flex:none; /* Build 8: relative fuer Schimmer-::after; Klasse gilt auch fuer den GOWOD-Knopf */
+  display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.ntc-btn:active{transform:scale(1.05)}
+.dc-foot{flex:none; display:flex; align-items:center; gap:10px; margin-top:14px; min-height:48px}
+.foot-spacer{flex:1}
+.circle-btn{width:46px; height:46px; border-radius:50%; background:var(--l2); color:var(--bg3);
+  flex:none; display:flex; align-items:center; justify-content:center; transition:background .2s ease}
+.circle-btn:active{background:var(--l1)}
+/* Rotes X-Quadrat: einziger Abhak-Knopf rechts unten in der Kachel
+   (Erledigt passiert automatisch über autoResolvePast) */
+.xsquare-btn{width:48px; height:48px; border-radius:14px; background:var(--red); flex:none;
+  display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.xsquare-btn:active{transform:scale(0.95)}
+.xsquare-btn{color:#FFFFFF}
+.undo-btn{display:inline-flex; align-items:center; gap:7px; background:var(--bg3);
+  border-radius:var(--r-btn); padding:10px 14px; font-size:13px; font-weight:600; color:var(--l1);
+  transition:background .2s ease}
+.undo-btn:active{background:var(--l3)}
+.undo-btn .ico{width:16px; height:16px; background:var(--l2)}
+
+/* ============ Rad-Picker (C3) · Optik wie Stufe-1-Demo, nur grösser ============ */
+.wheel-wrap{position:relative; width:min(320px,90%)}
+.wheel{position:relative; height:220px; overflow-y:scroll;
+  scroll-snap-type:y mandatory; scrollbar-width:none; border-radius:12px;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+  mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.wheel-selbar{position:absolute; left:0; right:0; top:50%; height:44px; transform:translateY(-50%);
+  background:rgba(255,255,255,0.08); border-radius:11px; z-index:0; pointer-events:none}
+html[data-theme="light"] .wheel-selbar{background:rgba(0,0,0,0.06)}
+.wheel::-webkit-scrollbar{display:none}
+.wheel.manual{overflow:hidden; scroll-snap-type:none; touch-action:none; cursor:grab}
+.wheel .pad{height:88px}
+.wheel .wi{position:relative; z-index:1; height:44px; scroll-snap-align:center; display:flex;
+  align-items:center; justify-content:center; gap:9px; font-size:19px; font-weight:500;
+  color:var(--l2); opacity:.55; transition:color .2s ease, opacity .2s ease}
+.wheel .wi.mid{font-size:20px; font-weight:600; opacity:1}
+.wheel .wi .ico{width:22px; height:22px; opacity:.45; transition:opacity .2s ease}
+.wheel .wi.mid .ico{opacity:1}
+.wheel .wi.mid{color:var(--l1)}
+.wheel-picked{font-size:13px; font-weight:500; color:var(--l2); text-align:center; min-height:16px}
+.wheel-picked b{color:var(--l1); font-weight:700}
+.confirm-btn{margin-top:6px; width:48px; height:48px; border-radius:50%; background:var(--blue);
+  flex:none; display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.confirm-btn:active{transform:scale(0.95)}
+.confirm-btn{color:#FFFFFF}
+
+/* ============ Woche ============ */
+/* Build 18 (JB 09.08.): kein Schiebebalken mehr — die angehobene Kachel wird
+   um 2 % vergroessert und ragte seitlich hinaus, was einen waagrechten
+   Scrollbalken erzeugte. Links etwas Innenabstand plus negativer Aussenrand
+   schafft Platz fuer den Ueberstand (Position bleibt gleich), overflow-x
+   clippt den Rest, und die Balken selbst sind ausgeblendet. */
+#weekList{position:relative; flex:1; min-height:0; display:flex; flex-direction:column; gap:10px;
+  overflow-y:auto; overflow-x:clip; scrollbar-width:none; -ms-overflow-style:none;
+  padding:6px 6px 4px 6px; margin-left:-6px}
+#weekList::-webkit-scrollbar{display:none; width:0; height:0}
+/* Build 19 (JB 09.08.): Entwurf 1 «Gruppierte Liste» — alle sieben Tage in EINER
+   Karte, dazwischen Haarlinien auf Texthoehe eingerueckt. Die Zeile selbst hat
+   keinen eigenen Grund und keinen Radius mehr; beides bekommt sie erst beim
+   Anheben zurueck (.wrow.dragging), damit die schwebende Karte wieder wie eine
+   Karte aussieht. */
+#weekHead{flex:none; background:var(--card); border-radius:var(--r-card); position:relative;
+  padding:14px 16px; margin-bottom:12px}
+#weekHead .wh-top{display:flex; flex-direction:row; align-items:flex-end; gap:8px}
+#weekHead .wh-big{font-size:34px; font-weight:700; letter-spacing:-0.04em; line-height:1}
+#weekHead .wh-cap{font-size:15px; font-weight:500; color:var(--l2); padding-bottom:3px}
+#weekHead .wh-bar{display:flex; flex-direction:row; gap:5px; height:8px; margin-top:12px}
+#weekHead .wh-bar i{flex:1; border-radius:4px; background:rgba(255,255,255,0.12)}
+#weekHead .wh-bar i.on{background:var(--green)}
+#weekHead .wh-bar i.now{background:var(--blue)}
+#weekHead .wh-bar i.miss{background:var(--red)}
+.wcard{position:relative; background:var(--card); border-radius:var(--r-card); overflow:hidden}
+.wsep{height:0.5px; background:rgba(84,84,88,0.65); margin-left:68px}
+html[data-theme="light"] .wsep{background:rgba(60,60,67,0.29)}
+.wrow{flex:none; min-height:72px; /* JB 30.08.: hoeher, damit die 44px-Knoepfe oben und unten Luft haben */
+  display:flex; align-items:center; gap:12px; padding:14px 14px; position:relative;
+  transition:transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+  /* Build 18 (JB 09.08.): pan-y statt none — Wischen scrollt jetzt normal die
+     ganze Liste. Erst ein Halten von 1 Sekunde uebergibt die Geste an den
+     Drag; ab da faengt touchmove das native Scrollen per preventDefault ab
+     (deshalb bricht der Drag trotzdem nicht mehr ab wie 07-12). */
+  touch-action:pan-y}
+/* Heute wird nicht mehr gerahmt und nicht mehr beschriftet — allein das
+   Tageskuerzel vorne faerbt sich blau (JB 09.08.) */
+.wrow.today-row .wd b{color:var(--blue)}
+.wrow.dragging{opacity:1; z-index:30; background:var(--card); border-radius:12px;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);
+  transition:box-shadow .2s ease; will-change:transform} /* keine Transform-Transition: Karte klebt ruckelfrei am Finger, voll deckend (JB 07-11) */
+.wrow.droptarget{box-shadow:inset 0 0 0 3px var(--l1), 0 0 18px rgba(255,255,255,0.30)}
+/* Einfüge-Strich: bleibt im DOM und GLEITET per Transform zur jeweiligen
+   Lücke (statt hart zu springen); ein-/ausblenden über Opacity (JB 07-12) */
+/* Build 18: duenner (3px) und exakt mittig in der Luecke, damit oben und unten
+   eine schwarze Lücke bleibt und der Strich nicht an einer Kachel klebt. */
+.insert-line{position:absolute; left:8px; right:8px; top:0; height:3px; border-radius:2px;
+  background:var(--l1); z-index:25; pointer-events:none; opacity:0;
+  box-shadow:0 0 8px rgba(255,255,255,0.35);
+  transition:transform .18s ease, opacity .15s ease}
+.insert-line.show{opacity:1}
+.insert-line.jump{transition:opacity .15s ease} /* Position setzen ohne Gleiten */
+.wrow.rest{opacity:.55}
+.wd{flex:none; width:44px; display:flex; flex-direction:column; align-items:flex-start}
+.wd b{font-size:15px; font-weight:700}
+.wd span{font-size:11px; color:var(--l2); font-weight:500}
+.wrow .ico.tr{width:30px; height:30px}
+/* Icon eines festen, noch offenen Tages ist tippbar und öffnet die
+   Trainings-Umwahl (Build 10). Knopf minim grösser als das Icon (Tap-
+   Ziel), negative Ränder halten das Zeilen-Layout unverändert. */
+.wico-btn{flex:none; width:44px; height:44px; margin:-4px; padding:0; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.wico-btn:active{transform:scale(1.08)}
+.wico-btn .ico.tr{width:30px; height:30px}
+.winfo{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.winfo b{font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.winfo span{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em}
+.wstat{flex:none; display:flex; align-items:center; gap:8px}
+.wstat button{display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.wstat button:active{transform:scale(0.94)}
+.wstat button.st-done{width:44px; height:44px; border-radius:50%; background:var(--green); color:#FFFFFF}
+.wstat button.st-skip{width:44px; height:44px; border-radius:50%; background:var(--red)}
+.wstat button.st-skip{color:#FFFFFF}
+/* Build 19: offene Tage bekommen ebenfalls einen Kreis — leer bei festen
+   Trainings, mit Fragezeichen bei noch ungewaehlten Wahltagen (JB 09.08.) */
+.wstat .st-open{width:44px; height:44px; border-radius:50%; flex:none; display:flex;
+  align-items:center; justify-content:center; box-shadow:inset 0 0 0 2px var(--l3);
+  font-size:19px; font-weight:600; color:var(--l2)}
+.stackbadge{position:absolute; top:-6px; right:10px; background:var(--bg3); color:var(--l1);
+  border:1px solid var(--l3); border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700}
+/* Rotes Badge an der Wochen-Zeile: offene Wahltag-Bewertung */
+.openbadge{position:absolute; top:-5px; right:-5px; min-width:17px; height:17px; border-radius:9px;
+  background:var(--red); color:#FFFFFF; font-size:11px; font-weight:700; display:flex;
+  align-items:center; justify-content:center; padding:0 4px; z-index:2}
+.openbadge.shift{right:42px}
+.rest-label{color:var(--l2); font-size:15px; font-weight:600}
+#undoBar{flex:none; display:flex; align-items:center; gap:10px; background:var(--bg2);
+  border-radius:var(--r-btn); padding:10px 14px; margin:8px 6px 0 0; font-size:13px; font-weight:600}
+#undoBar.hidden{display:none}
+#undoBar .msg{color:var(--l2); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#undoBar button{color:var(--blue); font-size:13px; font-weight:700; flex:none}
+
+/* ============ Fortschritt (Build 19) ============ */
+/* Segment-Umschalter im iOS-Stil */
+.pseg{flex:none; display:flex; flex-direction:row; background:rgba(118,118,128,0.24);
+  border-radius:9px; padding:2px; margin-bottom:2px}
+.pseg button{flex:1; text-align:center; padding:7px 0; border-radius:7px;
+  font-size:13px; font-weight:600; color:var(--l1); transition:background .2s ease}
+.pseg button.on{background:#636366; box-shadow:0 1px 3px rgba(0,0,0,0.35)}
+html[data-theme="light"] .pseg{background:rgba(118,118,128,0.12)}
+html[data-theme="light"] .pseg button.on{background:#FFFFFF}
+/* Balkendiagramm: eine Saeule je Zeitabschnitt, gestapelt nach Bereich */
+.pchart{padding:16px 16px 12px}
+.pc-bars{display:flex; flex-direction:row; align-items:flex-end; gap:8px; height:132px; margin-top:14px}
+.pc-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:7px;
+  height:100%; justify-content:flex-end; min-width:0}
+.pc-stack{width:100%; display:flex; flex-direction:column-reverse; border-radius:5px; overflow:hidden}
+.pc-stack i{display:block; width:100%}
+.pc-empty{width:100%; height:5px; border-radius:3px; background:rgba(255,255,255,0.10)}
+.pc-lab{font-size:10.5px; font-weight:600; color:var(--l2); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.pc-lab.now{color:var(--blue)}
+/* Bereiche-Liste */
+.parea{display:flex; flex-direction:row; align-items:center; gap:12px; padding:0 16px;
+  min-height:52px; width:100%}
+.parea .nm{flex:1; text-align:left; font-size:16px; font-weight:400; letter-spacing:-0.3px}
+/* Summenkarte */
+.ptot{padding:18px 16px}
+.ptot-bar{display:flex; flex-direction:row; height:22px; border-radius:11px; overflow:hidden;
+  background:rgba(255,255,255,0.10); margin-top:14px}
+.ptot-bar i{display:block; height:100%}
+.ptot-leg{display:flex; flex-direction:row; flex-wrap:wrap; gap:16px; margin-top:12px}
+.ptot-leg span{display:flex; flex-direction:row; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:500; color:var(--l2)}
+.ptot-leg i{width:9px; height:9px; border-radius:2px; display:block}
+#view-progress .pwrap{flex:1; min-height:0; display:flex; flex-direction:column; gap:12px;
+  overflow-y:auto; overflow-x:clip; scrollbar-width:none}
+#view-progress .pwrap::-webkit-scrollbar{display:none}
+#progBars{display:flex; flex-direction:column; width:100%; min-height:0}
+.abar-chart{position:relative; flex:1; min-height:0; margin:44px 8px 0 4px}
+.abar-grid{position:absolute; left:0; right:46px; height:0; border-top:1px dotted var(--l3)}
+.abar-glabel{position:absolute; right:-46px; top:-7px; width:42px; font-size:10px; font-weight:600; color:var(--l2)}
+.abar-base{position:absolute; left:0; right:46px; bottom:0; height:0; border-top:1.5px solid var(--l3)}
+.abar-row{position:absolute; left:0; right:46px; top:0; bottom:0; display:flex;
+  justify-content:space-around; align-items:flex-end}
+.abar-col{position:relative; width:48px; height:100%}
+.abar-bar{position:absolute; left:0; right:0; bottom:0; border-radius:8px 8px 2px 2px;
+  transition:height .25s ease}
+.abar-pct{position:absolute; left:-12px; right:-12px; text-align:center; font-size:15px;
+  font-weight:700; transition:bottom .25s ease}
+.abar-foot{flex:none; display:flex; justify-content:space-around; margin:10px 46px 4px 4px}
+.abar-fcol{width:72px; display:flex; flex-direction:column; gap:2px; align-items:center; text-align:center}
+.pb-cnt{font-size:11px; font-weight:500; color:var(--l2); white-space:nowrap}
+.pcol{width:56px; display:flex; flex-direction:column; align-items:center; gap:8px; min-height:0}
+.pb-pct{font-size:16px; font-weight:700; letter-spacing:-0.2px}
+.pb-track{flex:1; width:100%; min-height:0; border-radius:14px; position:relative; overflow:hidden}
+.pb-fill{position:absolute; left:0; right:0; bottom:0; border-radius:14px; transition:height .25s ease}
+.pb-cap{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--l2)}
+.plines{display:flex; flex-direction:column; gap:10px}
+.pline{background:var(--bg2); border-radius:var(--r-card); padding:12px 16px; position:relative} /* Build 9: relative fuer Schimmer */
+.pl-top{display:flex; align-items:baseline; gap:8px}
+.pl-cat{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em}
+.pl-count{margin-left:auto; font-size:13px; color:var(--l2); font-weight:600}
+.pl-pct{font-size:22px; font-weight:700; letter-spacing:-0.4px; margin:2px 0 7px}
+/* Batterie im Fortschritt: seit 07-31 gleiche Optik wie die Wochen-Batterie auf
+   der Heute-Kachel (eckige Segmente, 5px Abstand, flache Farbe statt Verlauf). */
+.pl-bar{display:flex; gap:5px; height:16px}
+.pl-seg{flex:1; border-radius:3px; transition:background .25s ease}
+.pl-none{color:var(--l2); font-size:13px; font-weight:500; margin-top:4px}
+
+/* ============ Tab-Bar (Liquid-Glass-Pille) ============ */
+#tabbar{flex:none; position:fixed; left:16px; z-index:50;
+  bottom:19.75px; /* JB-Feintuning 18.07.: erst −5px von unten, dann +1.25px oben und unten wieder dazu (Oberkante 79.25px ueber Rand). Bewusst ohne safe-area-Formel (lieferte auf dem Geraet falsche Werte) */
+  width:292px; max-width:calc(100vw - 103.5px); margin:0; /* JB 07-30 (Variante A): Bar unveraendert gross, aber links am Content-Rand statt zentriert; rechts daneben der Plus-Knopf (#plusFab). max-width laesst der Kapsel auf schmalen Geraeten 12px Luft zum Plus (16+59.5+16+12) */
+  display:flex; align-items:stretch; gap:4px;
+  height:59.5px; padding:5px;
+  border-radius:999px; background:rgba(46,46,50,0.82); /* Build 7: helleres Referenz-Grau statt rgba(20,20,20,.9) */
+  -webkit-backdrop-filter:saturate(170%) blur(22px); backdrop-filter:saturate(170%) blur(22px);
+  box-shadow:0 10px 28px rgba(0,0,0,0.38); /* alte 0.5px-Rundum-Kante ersetzt durch Schimmer unten (::before) */
+  touch-action:pan-y}
+/* Build 7 — Schimmer-Kante (Liquid Glass) wie in der iOS-26-Referenz: 1px feine
+   Lichtlinie dem Rand entlang, unten am hellsten, seitlich auslaufend, oben keine.
+   Gradient als Rahmen; die Maske stanzt die Mitte aus, nur der Rand bleibt. */
+#tabbar::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,.03) 45%,
+    rgba(255,255,255,.12) 72%, rgba(255,255,255,.30) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask-composite:exclude;
+  pointer-events:none; z-index:2}
+html[data-theme="light"] #tabbar::before{content:none} /* weisser Schimmer auf hellem Glas unsichtbar; Light behaelt seine dunkle Haarlinie */
+html[data-theme="light"] #tabbar{background:rgba(255,255,255,0.85);
+  box-shadow:0 8px 24px rgba(0,0,0,0.18), inset 0 0 0 0.5px rgba(0,0,0,0.06)}
+.tab{position:relative; z-index:1; flex:1 1 0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2px; padding:3px 6px;
+  border-radius:999px; color:var(--l1); font-size:10px; font-weight:500; letter-spacing:.01em} /* Build 7: Referenz-Typo, inaktiv weiss statt grau */
+.tab .ico{width:25px; height:25px; background:var(--l1)}
+.tab.act{color:var(--blue)}
+.tab.act .ico{background:var(--blue)}
+/* Zähler-Badge am Woche-Tab (wie WhatsApp) */
+.tab-badge{position:absolute; top:0; left:50%; margin-left:3px; min-width:17px; height:17px;
+  border-radius:9px; background:var(--red); color:#FFFFFF; font-size:11px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; padding:0 4px; z-index:2}
+.tab-badge[hidden]{display:none}
+.tab-indicator{position:absolute; top:2.5px; bottom:2.5px; left:0; width:0; z-index:0; /* 2.5px Abstand zum Bar-Rand (halbiert), JS expandiert horizontal um denselben Wert */
+  border-radius:999px; background:rgba(255,255,255,0.13); pointer-events:none; /* Build 7: Referenz-Ton */
+  box-shadow:inset 0 -.5px 0 rgba(255,255,255,.08); /* Build 7: Mini-Lichtkante unten, passend zum Bar-Schimmer */
+  transform:translateX(0);
+  transition:transform .25s ease, width .25s ease}
+html[data-theme="light"] .tab-indicator{background:rgba(0,0,0,0.06); box-shadow:none}
+#tabbar.no-anim .tab-indicator{transition:none}
+#tabbar.is-dragging .tab-indicator{transition:none}
+
+/* Plus-Knopf neben der Bar (JB 07-30, Variante A): ersetzt den frueheren Plus
+   in der Kachel-Ecke. Gleiches Glas-Material, gleiche Hoehe und Unterkante wie
+   die Bar, damit beide als Set lesen; Funktion unveraendert (Zusatz-Training). */
+#plusFab{position:fixed; right:16px; bottom:19.75px; z-index:50;
+  width:59.5px; height:59.5px; border-radius:50%; color:var(--blue);
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(46,46,50,0.82);
+  -webkit-backdrop-filter:saturate(170%) blur(22px); backdrop-filter:saturate(170%) blur(22px);
+  box-shadow:0 10px 28px rgba(0,0,0,0.38);
+  transition:transform .2s ease}
+#plusFab:active{transform:scale(0.94)}
+#plusFab[hidden]{display:none}
+#plusFab .ico{width:26px; height:26px; background:var(--blue)} /* Kalender-Rolle (08-01) */
+#plusFab::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,.03) 45%,
+    rgba(255,255,255,.12) 72%, rgba(255,255,255,.30) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask-composite:exclude;
+  pointer-events:none; z-index:2}
+html[data-theme="light"] #plusFab::before{content:none}
+html[data-theme="light"] #plusFab{background:rgba(255,255,255,0.85);
+  box-shadow:0 8px 24px rgba(0,0,0,0.18), inset 0 0 0 0.5px rgba(0,0,0,0.06)}
+
+/* ============ Kalender (JB 08-01) ============
+   Monatsraster im iOS-Stil: Wochentagskopf, sechs Zeilen, pro Tag ein Punkt in
+   der Kategoriefarbe, wenn trainiert wurde. Umschalter Monat/Woche als
+   Segmented Control, Monatswechsel per Pfeil oder Wischen. */
+.cal-seg{display:flex; gap:2px; padding:2px; background:var(--bg2); border-radius:9px; margin:2px 0 14px}
+.cal-seg button{flex:1; padding:7px 0; border-radius:7px; font-size:13px; font-weight:600; color:var(--l1)}
+.cal-seg button.on{background:var(--bg3); font-weight:700}
+html[data-theme="light"] .cal-seg{background:rgba(0,0,0,0.05)}
+html[data-theme="light"] .cal-seg button.on{background:#FFFFFF; box-shadow:0 1px 3px rgba(0,0,0,0.12)}
+.cal-nav{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.cal-title{font-size:20px; font-weight:700; letter-spacing:-0.3px; flex:1; min-width:0}
+.cal-arrow{width:44px; height:44px; flex:none; border-radius:50%; background:var(--bg2); color:var(--blue);
+  display:flex; align-items:center; justify-content:center; transition:background .2s ease}
+.cal-arrow:active{background:var(--bg3)}
+.cal-arrow[disabled]{color:var(--l3)}
+.cal-wd{display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:6px}
+.cal-wd span{text-align:center; font-size:11px; font-weight:700; letter-spacing:0.04em;
+  text-transform:uppercase; color:var(--l2)}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:2px 0; touch-action:pan-y}
+.cal-day{aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:5px; border-radius:12px; transition:background .2s ease}
+.cal-day.pad{opacity:0}
+.cal-day b{font-size:15px; font-weight:600; color:var(--l1); line-height:1}
+.cal-day.out b{color:var(--l3)}
+.cal-day.today{background:rgba(10,132,255,0.16)}
+.cal-day.today b{color:var(--blue); font-weight:800}
+.cal-day.sel{background:var(--bg3)}
+.cal-dot{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.10)}
+html[data-theme="light"] .cal-dot{background:rgba(0,0,0,0.10)}
+.cal-dot.multi{width:16px; height:7px; border-radius:999px}
+.cal-legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07)}
+html[data-theme="light"] .cal-legend{box-shadow:inset 0 1px 0 rgba(0,0,0,0.08)}
+.cal-legend div{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:var(--l2)}
+.cal-legend i{width:8px; height:8px; border-radius:50%; flex:none}
+/* Wochenansicht: sieben Zeilen statt Raster */
+.cal-week{display:flex; flex-direction:column; gap:8px}
+.cal-wrow{display:flex; align-items:center; gap:12px; background:var(--bg2); border-radius:14px; padding:11px 14px}
+.cal-wrow.today{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.cal-wd2{flex:none; width:42px}
+.cal-wd2 b{display:block; font-size:14px; font-weight:700}
+.cal-wd2 span{font-size:11px; color:var(--l2); font-weight:500}
+.cal-wmain{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.cal-wmain b{font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cal-wmain span{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--l2)}
+.cal-wnone{font-size:14px; font-weight:500; color:var(--l2)}
+.cal-wst{flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center}
+.cal-wst.done{background:var(--green); color:#FFFFFF}
+.cal-wst.skip{background:var(--red); color:#FFFFFF; border-radius:9px}
+/* Tagesdetail im Bottom-Sheet */
+.cd-row{display:flex; align-items:center; gap:12px; padding:12px 0;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,0.07)}
+html[data-theme="light"] .cd-row{box-shadow:inset 0 -1px 0 rgba(0,0,0,0.08)}
+.cd-row:last-child{box-shadow:none}
+.cd-row .ico.tr{width:30px; height:30px; flex:none}
+.cd-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.cd-main b{font-size:16px; font-weight:700}
+.cd-main span{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em}
+.cd-stat{flex:none; font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px}
+.cd-stat.done{background:rgba(48,209,88,0.16); color:var(--green)}
+.cd-stat.skip{background:rgba(255,69,58,0.14); color:var(--red)}
+
+/* ============ Vollbild-Fenster (Bibliothek) ============ */
+#fullpage{position:fixed; inset:0; z-index:70; background:var(--bg);
+  display:flex; flex-direction:column;
+  transform:translateX(102%); transition:transform .25s ease}
+#fullpage.show{transform:translateX(0)}
+.fp-head{flex:none; display:flex; align-items:center; gap:12px;
+  padding:calc(var(--sat) + 10px) 16px 10px}
+.fp-title{font-size:22px; font-weight:700; letter-spacing:-0.3px; flex:1; min-width:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fp-body{flex:1; min-height:0; overflow-y:auto; padding:4px 16px calc(var(--sab) + 18px)}
+.x-btn{flex:none; width:44px; height:44px; border-radius:50%; background:#000000;
+  display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.x-btn:active{transform:scale(1.05)}
+.x-btn{color:#FFFFFF}
+html[data-theme="dark"] .x-btn{box-shadow:inset 0 0 0 1px var(--bg3)}
+.fp-plus{flex:none; width:44px; height:44px; border-radius:50%; background:var(--blue);
+  color:#FFFFFF;
+  display:flex; align-items:center; justify-content:center; transition:transform .2s ease}
+.fp-plus:active{transform:scale(1.05)}
+
+/* ============ Sheet (Einstellungen) ============ */
+#overlay{position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:80; opacity:0;
+  transition:opacity .25s ease; pointer-events:none}
+#overlay.show{opacity:1; pointer-events:auto}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:90; background:var(--bg2);
+  border-radius:var(--r-sheet) var(--r-sheet) 0 0;
+  height:calc(100dvh - var(--sat) - 8px); max-height:none;
+  display:flex; flex-direction:column;
+  transform:translateY(105%); transition:transform .25s ease}
+.sheet.show{transform:translateY(0)}
+.sh-grab{flex:none; width:38px; height:5px; border-radius:3px; background:var(--l3); margin:8px auto 2px}
+.sh-head{flex:none; display:flex; align-items:center; gap:12px; padding:8px 18px 12px}
+.sh-title{font-size:20px; font-weight:700; letter-spacing:-0.3px; flex:1; min-width:0}
+.sh-body{flex:1; min-height:0; overflow-y:auto; padding:0 18px calc(var(--sab) + 18px)}
+
+/* ============ Listen / Formulare ============ */
+.li-row{display:flex; align-items:center; gap:11px; background:var(--bg2);
+  border-radius:var(--r-btn); padding:13px 14px; margin-bottom:8px}
+.sheet .li-row{background:var(--bg3)}
+.li-row.tappable:active{background:var(--bg3)}
+.sheet .li-row.tappable:active{background:var(--l3)}
+.li-main{flex:1; min-width:0}
+.li-main b{display:block; font-size:15px; font-weight:600; line-height:1.3}
+.li-main span{font-size:12.5px; color:var(--l2); font-weight:500}
+.li-chev{flex:none; width:8px; height:8px; border-right:2px solid var(--l2); border-bottom:2px solid var(--l2);
+  transform:rotate(-45deg); transition:transform .2s ease}
+.li-chev.open{transform:rotate(45deg)}
+.own-badge{flex:none; border:1px solid var(--l3); border-radius:6px; padding:2px 7px;
+  font-size:10px; font-weight:700; color:var(--l2); text-transform:uppercase; letter-spacing:0.04em}
+.sublist{margin:-2px 0 8px; padding-left:14px; display:none}
+.sublist.open{display:block}
+.sub-row{display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:10px;
+  background:var(--bg2); margin-bottom:6px}
+.sub-row:active{background:var(--bg3)}
+.sub-row b{font-size:15px; font-weight:700; color:var(--l1); flex:1; min-width:0}
+.sub-row .li-chev{transform:rotate(-45deg)}
+.detail-name{font-size:28px; font-weight:800; letter-spacing:-0.5px; line-height:1.15;
+  color:var(--l1); margin:4px 0 18px}
+.d-cap{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;
+  color:var(--l2); margin:20px 4px 8px}
+.d-card{background:var(--bg2); border-radius:var(--r-card); padding:14px 16px}
+.d-text{font-size:15px; line-height:1.55; font-weight:400}
+.d-tip{display:flex; gap:9px; font-size:14.5px; line-height:1.55; padding:10px 0}
+.d-tip + .d-tip{border-top:0.5px solid var(--l3)}
+.d-tip:first-child{padding-top:0}
+.d-tip:last-child{padding-bottom:0}
+.d-tip::before{content:''; flex:none; width:6px; height:6px; border-radius:50%;
+  background:var(--blue); margin-top:7px}
+.d-src{display:inline-block; font-size:14px; font-weight:600; word-break:break-all}
+/* Bibliothek: fette weisse Titel, klar erkennbarer Beginn jedes Trainings/jeder Übung */
+.lib-training .li-main b{font-size:17px; font-weight:800; color:var(--l1); letter-spacing:-0.3px}
+.lib-training .li-main span{font-size:13px}
+.sub-num{flex:none; width:24px; height:24px; border-radius:50%; background:var(--bg3);
+  color:var(--l1); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center}
+.form-field{margin-bottom:12px}
+.form-field label{display:block; font-size:11px; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.04em; color:var(--l2); margin-bottom:5px}
+.form-field input,.form-field textarea{width:100%; background:var(--bg2); border:none;
+  border-radius:var(--r-btn); color:var(--l1); font-family:var(--font); font-size:15px;
+  padding:11px 13px; -webkit-user-select:text; user-select:text}
+.sheet .form-field input,.sheet .form-field textarea{background:var(--bg3)}
+.form-field textarea{min-height:72px; resize:vertical; line-height:1.45}
+.form-field input:focus,.form-field textarea:focus{outline:1.5px solid var(--blue)}
+.seg2{display:flex; background:var(--bg2); border-radius:10px; padding:3px; gap:2px; margin-bottom:14px}
+.seg2 button{flex:1; padding:9px 4px; border-radius:8px; font-size:13px; font-weight:600; color:var(--l1)}
+.seg2 button.act{background:var(--blue); color:#FFFFFF}
+.primary-btn{width:100%; background:var(--blue); color:#FFFFFF; border-radius:var(--r-btn);
+  padding:14px; font-size:16px; font-weight:700; margin-top:6px}
+.primary-btn:active{opacity:.85}
+.ghost-btn{width:100%; background:var(--bg2); color:var(--l1); border-radius:var(--r-btn);
+  padding:13px; font-size:14px; font-weight:600; margin-top:8px}
+.sheet .ghost-btn{background:var(--bg3)}
+.uebung-block{border:1px solid var(--l3); border-radius:var(--r-btn); padding:12px; margin-bottom:10px; position:relative}
+.ub-remove{position:absolute; top:8px; right:8px; width:26px; height:26px; border-radius:50%;
+  background:var(--bg2); display:flex; align-items:center; justify-content:center}
+.ub-remove{color:var(--red)}
+.form-error{color:var(--red); font-size:13px; font-weight:600; margin:6px 0}
+
+/* Einstellungen */
+.set-cap{font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;
+  color:var(--l2); margin:18px 0 7px}
+.set-group{background:var(--bg3); border-radius:var(--r-card); overflow:hidden; margin-bottom:4px}
+.set-row{display:flex; align-items:center; gap:11px; padding:13px 15px; min-height:48px}
+.set-row + .set-row{border-top:0.5px solid var(--l3)}
+.set-row.tappable:active{background:var(--l3)}
+.set-row .lab{flex:1; min-width:0; font-size:15px; font-weight:500}
+.set-row .val{display:flex; align-items:center; gap:7px; color:var(--l2); font-size:14px; font-weight:500}
+.set-row .val .ico{width:19px; height:19px}
+.set-row .li-chev{margin-left:2px}
+.set-row.destructive .lab{color:var(--red); font-weight:600}
+.switch{position:relative; flex:none; width:50px; height:30px; border-radius:16px; background:var(--bg);
+  transition:background .25s ease}
+html[data-theme="light"] .switch{background:var(--l3)}
+.switch.on{background:var(--green)}
+.switch::after{content:''; position:absolute; top:2px; left:2px; width:26px; height:26px;
+  border-radius:50%; background:#FFFFFF; transition:transform .25s ease; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch.on::after{transform:translateX(20px)}
+.warnbox{background:var(--bg3); border:1px solid var(--red); border-radius:var(--r-btn);
+  color:var(--red); font-size:13px; font-weight:600; padding:10px 12px; margin:8px 0; line-height:1.4}
+.periodrow-wheels{display:flex; gap:12px; margin:10px 0}
+.periodrow-wheels .wheel-wrap{flex:1; width:auto}
+.periodrow-wheels .wheel{height:176px}
+.periodrow-wheels .pad{height:66px}
+.pw-cap{text-align:center; font-size:11px; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.04em; color:var(--l2); margin-bottom:5px}
+
+/* ============ Erinnerung: zentrierter Dialog, nicht wegklickbar ============ */
+#remWrap, #swapWrap, #rangeWrap{position:fixed; inset:0; z-index:95; display:none; align-items:center;
+  justify-content:center; background:rgba(0,0,0,.6); padding:24px}
+#remWrap.show, #swapWrap.show, #rangeWrap.show{display:flex}
+/* Zeitraum-Waehler Fortschritt (JB 08-02): schwebendes Fenster im A5-Stil des
+   Wahltage-Dialogs, nur groesser und linksbuendig. Einheit als Segmented
+   Control, darunter die vorhandenen Zeitraeume mit Haken (Mehrfachwahl). */
+.rangebox{background:var(--bg2); border-radius:var(--r-card); width:min(380px, 100%);
+  max-height:80dvh; display:flex; flex-direction:column; padding:20px 16px 16px;
+  animation:dlgIn .22s ease}
+.rangebox h3{font-size:18px; font-weight:700; text-align:center}
+.rg-cap{font-size:11px; font-weight:600; color:var(--l2); letter-spacing:0.04em;
+  text-transform:uppercase; margin-top:4px; text-align:center}
+.rangebox .cal-seg{margin:14px 0 12px}
+.rg-list{flex:1; min-height:0; overflow-y:auto; scrollbar-width:none;
+  border-radius:12px; background:var(--bg); padding:2px 0}
+.rg-list::-webkit-scrollbar{display:none}
+html[data-theme="light"] .rg-list{background:rgba(0,0,0,0.04)}
+.rg-row{display:flex; align-items:center; gap:12px; padding:13px 14px;
+  box-shadow:inset 0 -0.5px 0 rgba(255,255,255,0.08)}
+html[data-theme="light"] .rg-row{box-shadow:inset 0 -0.5px 0 rgba(0,0,0,0.10)}
+.rg-row:last-child{box-shadow:none}
+.rg-row .lab{flex:1; min-width:0; font-size:15px; font-weight:600; color:var(--l1); text-align:left}
+.rg-row .sub{font-size:12px; font-weight:600; color:var(--l2); margin-left:6px}
+.rg-check{width:24px; height:24px; flex:none; border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px var(--l3); color:transparent;
+  display:flex; align-items:center; justify-content:center;
+  transition:background .15s ease, color .15s ease, box-shadow .15s ease}
+.rg-row.on .rg-check{background:var(--blue); box-shadow:none; color:#FFFFFF}
+.rg-none{padding:18px 14px; font-size:13.5px; color:var(--l2); text-align:center}
+.rg-acts{flex:none; display:flex; align-items:center; gap:12px; margin-top:14px}
+.rg-reset{flex:1; text-align:left; font-size:14px; font-weight:600; color:var(--blue); padding:8px 2px}
+.rg-reset[disabled]{color:var(--l3)}
+.rangebox .confirm-btn{margin-top:0}
+/* Wahltage- und Umwahl-Dialog im A5-Layout (Design-Katalog 07-19, Build 10):
+   Titel, Datums-Caption, grosses Trainings-Icon in der Mitte, Pills,
+   Aktionen zentriert darunter. Mehrere offene Tage kommen nacheinander
+   dran (Zähler in der Caption), der Erklärsatz ist gestrichen. */
+.rembox{background:var(--bg2); border-radius:var(--r-card); width:min(340px, 100%);
+  max-height:86dvh; overflow-y:auto; scrollbar-width:none; padding:20px 16px 16px;
+  text-align:center; animation:dlgIn .22s ease}
+.rembox::-webkit-scrollbar{display:none}
+@keyframes dlgIn{from{transform:scale(1.05); opacity:0}to{transform:scale(1); opacity:1}}
+.rembox h3{font-size:18px; font-weight:700}
+.rem-cap{font-size:11px; font-weight:600; color:var(--l2); letter-spacing:0.04em;
+  text-transform:uppercase; margin-top:4px}
+.rem-big{width:74px; height:74px; border-radius:50%; background:var(--bg3);
+  display:flex; align-items:center; justify-content:center; margin:16px auto 0}
+.rem-big .ico{width:40px; height:40px}
+.rem-big.empty{background:none; box-shadow:inset 0 0 0 2px var(--l3)}
+.rem-big.empty::before{content:'?'; font-size:26px; font-weight:700; color:var(--l3)}
+.rem-acts{display:flex; justify-content:center; align-items:center; gap:16px; margin-top:16px}
+.rem-btn{width:44px; height:44px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; transition:background .2s ease, color .2s ease, transform .2s ease}
+.rem-btn:active{transform:scale(0.95)}
+.rem-btn.no{background:#000000; box-shadow:inset 0 0 0 1px var(--bg3); color:#FFFFFF}
+/* Haken im Dialog nach Katalog A5 (Referenz-Look 07-19): erst grauer Kreis
+   mit dunklem Haken (Training fehlt noch), nach der Wahl hellblau mit
+   dunkelblauem Haken. Feste Werte, weil die ok-Tokens im aktuellen
+   Strang nicht mehr existieren. */
+.rem-btn.yes{width:42px; height:42px; background:#454548; color:#141416}
+.rem-btn.yes.on{background:#6EB5F7; color:#0F345F}
+html[data-theme="light"] .rem-btn.yes{background:#D4D4D9; color:#3A3A3D}
+html[data-theme="light"] .rem-btn.yes.on{background:#6EB5F7; color:#0F345F}
+.rem-pills{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:14px}
+.rem-pill{display:inline-flex; align-items:center; gap:6px; background:var(--bg2); border:1px solid var(--l3);
+  border-radius:16px; padding:6px 11px; font-size:12.5px; font-weight:600; color:var(--l1)}
+.rem-pill .ico{width:15px; height:15px}
+.rem-pill.act{border-color:var(--blue); color:var(--blue)}
+.rem-pill.act .ico{background:var(--blue)}
+
+/* Bestätigungs-Dialog im nativen iOS-Alert-Stil (Design-Katalog B3/C4,
+   Build 10): Blur-Box, Hairline-Trenner, Text-Knöpfe ohne Füllung.
+   iOS-Konvention: bei destruktiven Dialogen ist «Abbrechen» halbfett und
+   die rote Aktion normal, sonst ist die blaue Aktion fett. Die Status-
+   Dialoge kommen ohne Erklärsatz; wo eine msg übergeben wird (Löschen,
+   Zurücksetzen), erscheint sie als Untertitel. */
+#alertWrap{position:fixed; inset:0; z-index:100; display:none; align-items:center;
+  justify-content:center; background:rgba(0,0,0,.55); padding:32px}
+#alertWrap.show{display:flex}
+.alert{background:rgba(42,42,44,0.93); -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%); border-radius:14px; width:min(270px,100%);
+  text-align:center; overflow:hidden; animation:dlgIn .2s ease}
+.alert .ahead{padding:19px 16px}
+.alert h3{font-size:17px; font-weight:600}
+.alert p{font-size:13px; color:var(--l2); line-height:1.4; margin-top:4px}
+.alert .arow{display:flex; box-shadow:0 -0.5px 0 rgba(255,255,255,0.22)}
+.alert .arow button{flex:1; padding:12px 8px; font-size:17px; border-radius:0}
+.alert .arow button + button{box-shadow:-0.5px 0 0 rgba(255,255,255,0.22)}
+.a-cancel{color:var(--blue); font-weight:400}
+.alert.destr .a-cancel{font-weight:600}
+.a-ok{color:var(--blue); font-weight:700}
+.a-ok.destructive{color:var(--red); font-weight:400}
+html[data-theme="light"] .alert{background:rgba(248,248,248,0.93)}
+html[data-theme="light"] .alert .arow{box-shadow:0 -0.5px 0 rgba(0,0,0,0.24)}
+html[data-theme="light"] .alert .arow button + button{box-shadow:-0.5px 0 0 rgba(0,0,0,0.24)}
+
+@media(min-width:700px){
+  #topbar,.view,.fp-head,.fp-body{padding-left:calc(50vw - 334px); padding-right:calc(50vw - 334px)}
+  /* JB 07-30: Bar und Plus folgen auf breiten Screens den Kanten der 668px-Inhaltsspalte */
+  #tabbar{left:calc(50vw - 334px)}
+  #plusFab{right:calc(50vw - 334px)}
+}
