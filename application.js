@@ -1,7 +1,7 @@
 'use strict';
 const AREA_ORDER=['cardio','kraft','flex'];
 const AREA_ICONS={cardio:'figure.run',kraft:'figure.strengthtraining.traditional',flex:'figure.flexibility'};
-const DETAILS={run:'Draussen in Bewegung',cycle:'Zeit für deine Ausdauer',strength:'Dein Ganzkörpertraining',hiit:'Deine nächste Einheit',pilates:'Bewegung mit Kontrolle',yoga:'Raum für Beweglichkeit'};
+const DETAILS={run:'Draussen in Bewegung',cycle:'Zeit für deine Ausdauer',strength:'Dein Ganzkörpertraining',hiit:'Deine nächste Einheit',pilates:'Bewegung mit Kontrolle',yoga:'Raum für Beweglichkeit',swim:'Ausdauer im Wasser'};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const button=(cls,label,action)=>{const el=node('button',cls,label);el.type='button';el.onclick=action;return el;};
@@ -57,15 +57,107 @@ function buildWeekRow(i){const day=week.days[i],unit=frontUnit(i),type=unit&&TR[
 const originalStack=stackUnit,originalInsert=insertUnit;
 stackUnit=function(id,from,to){if(from===to)return;originalStack(id,from,to);showToast(week.moves.at(-1).label,true);};
 insertUnit=function(id,from,gap){originalInsert(id,from,gap);if(week.moves.length)showToast(week.moves.at(-1).label,true);};
-function renderProgress(){const stats=FormaModel.stats(week,hist,progRange),u=progUnit();document.getElementById('progRange').textContent=progSpanText();const seg=document.getElementById('progSeg');seg.replaceChildren();[['week','Woche'],['month','Monat'],['year','Jahr']].forEach(([key,label])=>{const b=button(key===u?'on':'',label,()=>setProgUnit(key));b.setAttribute('aria-pressed',String(key===u));seg.appendChild(b);});const bk=progBuckets(),max=Math.max(2,Math.ceil(bk.max/2)*2),title=!progRange?'Diese Woche':u==='month'?'Im gewählten Monat'+(progRange.keys.length>1?'szeitraum':''):u==='year'?'Im gewählten Jahreszeitraum':'Im gewählten Zeitraum';const chart=document.getElementById('progChart');chart.innerHTML='<p class="progress-eyebrow">'+esc(title)+'</p><h2 class="progress-heading"><strong>'+stats.done+'</strong><span>Training'+(stats.done===1?'':'s')+'<br>erledigt</span></h2><div class="chart-heading"><h3>'+({week:'Dein Wochenverlauf',month:'Dein Monatsverlauf',year:'Dein Jahresverlauf'}[u])+'</h3><span>Einheiten</span></div><div class="chart-plot" role="img" aria-label="Erledigte Trainings: '+esc(bk.cols.map(c=>c.label+': '+c.total).join(', '))+'"><div class="chart-grid" aria-hidden="true"><div><span>'+max+'</span></div><div><span>'+max/2+'</span></div><div><span>0</span></div></div>'+bk.cols.map(c=>'<div class="chart-col'+(c.now?' now':'')+'"><div class="chart-bar" style="height:'+Math.max(2,c.total/max*100)+'%">'+AREA_ORDER.map(cat=>c.parts[cat]?'<i style="--category:'+CATS[cat].color+';height:'+c.parts[cat]/c.total*100+'%"></i>':'').join('')+'</div><span class="chart-label">'+esc(c.label)+'</span></div>').join('')+'</div>';const plot=chart.querySelector('.chart-plot'),scroll=node('div','chart-scroll');plot.replaceWith(scroll);scroll.appendChild(plot);if(bk.cols.length>12){scroll.tabIndex=0;scroll.setAttribute('aria-label','Diagramm horizontal verschieben');}if(bk.cols.length>12)chart.querySelector('.chart-plot').style.minWidth=(bk.cols.length*30)+'px';const area=document.getElementById('progAreas');area.innerHTML='<h2>Deine Trainingsbereiche</h2>';AREA_ORDER.forEach(cat=>{const p=stats.areas[cat],row=node('div','area-row');row.style.setProperty('--category',CATS[cat].color);row.appendChild(ico(AREA_ICONS[cat]));const d=node('div','area-detail');d.innerHTML='<div class="area-label"><h3>'+CATS[cat].label+'</h3><span>'+(p.total?'<strong>'+p.done+'</strong> / '+p.total:'Keine Einheiten')+'</span></div><div class="area-track" role="img" aria-label="'+CATS[cat].label+': '+(p.total?p.done+' von '+p.total+' Einheiten erledigt':'Keine Einheiten')+'"><i style="width:'+(p.total?p.done/p.total*100:0)+'%"></i></div>';row.appendChild(d);area.appendChild(row);});updateTopTitle();}
+function renderProgress(){const stats=FormaModel.stats(week,hist,progRange),u=progUnit();document.getElementById('progRange').textContent=progSpanText();const seg=document.getElementById('progSeg');seg.replaceChildren();[['week','Woche'],['month','Monat'],['year','Jahr']].forEach(([key,label])=>{const b=button(key===u?'on':'',label,()=>setProgUnit(key));b.setAttribute('aria-pressed',String(key===u));seg.appendChild(b);});const bk=progBuckets(),max=Math.max(2,Math.ceil(bk.max/2)*2),title=!progRange?'Diese Woche':u==='month'?'Im gewählten Monat'+(progRange.keys.length>1?'szeitraum':''):u==='year'?'Im gewählten Jahreszeitraum':'Im gewählten Zeitraum';const chart=document.getElementById('progChart');chart.innerHTML='<p class="progress-eyebrow">'+esc(title)+'</p><h2 class="progress-heading"><strong>'+stats.done+'</strong><span>Training'+(stats.done===1?'':'s')+'<br>erledigt</span></h2><div class="chart-heading"><h3>'+({week:'Dein Wochenverlauf',month:'Dein Monatsverlauf',year:'Dein Jahresverlauf'}[u])+'</h3><span>Einheiten</span></div><div class="chart-plot" role="img" aria-label="Erledigte Trainings: '+esc(bk.cols.map(c=>c.label+': '+c.total).join(', '))+'"><div class="chart-grid" aria-hidden="true"><div><span>'+max+'</span></div><div><span>'+max/2+'</span></div><div><span>0</span></div></div>'+bk.cols.map(c=>'<div class="chart-col'+(c.now?' now':'')+'"><div class="chart-bar" style="height:'+Math.max(2,c.total/max*100)+'%">'+AREA_ORDER.map(cat=>c.parts[cat]?'<i style="--category:'+CATS[cat].color+';height:'+c.parts[cat]/c.total*100+'%"></i>':'').join('')+'</div><span class="chart-label">'+esc(c.label)+'</span></div>').join('')+'</div>';const plot=chart.querySelector('.chart-plot'),scroll=node('div','chart-scroll');plot.replaceWith(scroll);scroll.appendChild(plot);if(bk.cols.length>12){scroll.tabIndex=0;scroll.setAttribute('aria-label','Diagramm horizontal verschieben');}if(bk.cols.length>12)chart.querySelector('.chart-plot').style.minWidth=(bk.cols.length*30)+'px';const area=document.getElementById('progAreas');area.innerHTML='<h2>Deine Trainingsbereiche</h2>';AREA_ORDER.forEach(cat=>{const p=stats.areas[cat],row=node('div','area-row');row.style.setProperty('--category',CATS[cat].color);row.appendChild(ico(AREA_ICONS[cat]));const d=node('div','area-detail');d.innerHTML='<div class="area-label"><h3>'+CATS[cat].label+'</h3><span>'+(p.total?'<strong>'+p.done+'</strong> / '+p.total:p.done?'<strong>'+p.done+'</strong> zusätzlich':'Keine Einheiten')+'</span></div><div class="area-track" role="img" aria-label="'+CATS[cat].label+': '+(p.total?p.done+' von '+p.total+' Einheiten erledigt':p.done?p.done+' zusätzliche Einheit'+(p.done>1?'en':'')+' erledigt':'Keine Einheiten')+'"><i style="width:'+(p.total?Math.min(100,p.done/p.total*100):p.done?100:0)+'%"></i></div>';row.appendChild(d);area.appendChild(row);});updateTopTitle();}
 function updatePlusFab(){const active=document.querySelector('.view.active')?.id;plusFab.hidden=false;if(active==='view-today'){plusFab.innerHTML=svgStroke('plus',26,4.2);plusFab.setAttribute('aria-label','Training hinzufügen');plusFab.onclick=()=>openTrainingPicker(null,todayIdx(),true);}else if(active==='view-week'){plusFab.replaceChildren(ico('calendar'));plusFab.setAttribute('aria-label','Kalender öffnen');plusFab.onclick=openCalendar;}else{plusFab.innerHTML=svgStroke('filter',24,3.2);plusFab.setAttribute('aria-label','Zeitraum wählen');plusFab.onclick=openRangePicker;}}
-function openTrainingDialog(title,body){if(!trainingDialog.open)dialogReturnTo=document.activeElement;trainingDialog.replaceChildren();const head=node('header','dialog-header');head.appendChild(node('h2','',title));head.firstElementChild.id='trainingDialogTitle';head.appendChild(xBtn(closeTrainingDialog));trainingDialog.append(head,body);if(!trainingDialog.open)trainingDialog.showModal();}
+function openTrainingDialog(title,body,caption=''){
+  if(!trainingDialog.open)dialogReturnTo=document.activeElement;
+  trainingDialog.replaceChildren();
+  const head=node('header','dialog-header'),copy=node('div','dialog-title');
+  const heading=node('h2','',title);heading.id='trainingDialogTitle';copy.appendChild(heading);
+  if(caption)copy.appendChild(node('p','dialog-caption',caption));
+  const close=xBtn(closeTrainingDialog);head.append(copy,close);trainingDialog.append(head,body);
+  if(!trainingDialog.open)trainingDialog.showModal();
+  close.focus({preventScroll:true});
+}
 function closeTrainingDialog(){if(trainingDialog.open)trainingDialog.close();}
-trainingDialog.addEventListener('close',()=>{if(dialogReturnTo?.isConnected)dialogReturnTo.focus({preventScroll:true});else document.getElementById('settingsBtn').focus({preventScroll:true});});
+trainingDialog.addEventListener('close',()=>{if(trainingDialog.open)return;if(dialogReturnTo?.isConnected)dialogReturnTo.focus({preventScroll:true});else document.getElementById('settingsBtn').focus({preventScroll:true});});
 trainingDialog.addEventListener('click',e=>{if(e.target===trainingDialog){const r=trainingDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeTrainingDialog();}});
-function openTrainingDay(dayIndex){const day=week.days[dayIndex],body=node('div','dialog-body');body.appendChild(node('p','dialog-caption',fmtDate(dateOfDay(dayIndex))+' · '+(day.units.length?day.units.length+' Training'+(day.units.length>1?'s':''):'Ruhetag')));for(const unit of day.units){const section=node('section','dialog-unit'),type=TR[unitTraining(unit)],head=node('div','dialog-unit-head');head.appendChild(ico(type?type.icon:'figure.flexibility',type?CATS[type.cat].icoCls:'ic-dim'));const copy=node('div');copy.append(node('h3','',trainingName(unit)),node('p','',unit.status==='done'?'Erledigt':unit.status==='skip'?'Ausgelassen':'Geplant'));head.appendChild(copy);section.appendChild(head);section.appendChild(trainingActions(unit));const tools=node('div','dialog-tools');tools.appendChild(button('','Training ändern',()=>openTrainingPicker(unit,dayIndex)));tools.appendChild(button('','Verschieben',()=>openMovePicker(unit,dayIndex)));if(type)tools.appendChild(button('','Übungen ansehen',()=>{closeTrainingDialog();openLibrary(type.cat);}));if(unit.added)tools.appendChild(button('','Entfernen',()=>{closeTrainingDialog();changeWeek(trainingName(unit)+' entfernt',()=>{day.units=day.units.filter(u=>u.id!==unit.id);day.cycle=0;});}));section.appendChild(tools);body.appendChild(section);}body.appendChild(button('secondary-action','Training hinzufügen',()=>openTrainingPicker(null,dayIndex,true)));openTrainingDialog(DAY_NAMES[dayIndex],body);}
-function openTrainingPicker(unit,day,adding=false,rate=false){let selected=unit?unitTraining(unit)||null:null;const body=node('div','dialog-body');body.appendChild(node('p','dialog-caption',DAY_NAMES[day]+', '+fmtDate(dateOfDay(day))+(rate?' · Welches Training hast du gemacht?':'')));const choices=node('div','choice-grid');choices.setAttribute('role','group');choices.setAttribute('aria-label','Training auswählen');const keys=unit?.kind==='choice'?choicePool():Object.keys(TR);const confirm=button('primary-action',rate?'Als erledigt erfassen':adding?'Training hinzufügen':'Auswahl übernehmen',()=>{if(!selected)return;closeTrainingDialog();changeWeek(adding?TR[selected].name+' hinzugefügt':rate?'Wahltag erfasst':'Training geändert',()=>{if(adding)week.days[day].units.push({id:'u'+unitSeq++,kind:'fixed',training:selected,status:null,origDay:day,added:true});else{if(unit.kind==='choice')unit.chosen=selected;else unit.training=selected;delete unit.title;if(rate)unit.status='done';}week.days[day].cycle=0;});});confirm.disabled=!selected;keys.forEach(key=>{const b=button('choice-option','',()=>{selected=key;choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.training===key)));confirm.disabled=false;});b.dataset.training=key;b.setAttribute('aria-pressed',String(selected===key));b.append(ico(TR[key].icon,CATS[TR[key].cat].icoCls),node('span','',TR[key].name));choices.appendChild(b);});body.appendChild(choices);const actions=node('div','dialog-buttons');actions.appendChild(confirm);if(rate){actions.appendChild(button('secondary-action','Ausgelassen',()=>{closeTrainingDialog();changeWeek('Wahltag ausgelassen',()=>{unit.chosen=selected;unit.status='skip';});}));actions.appendChild(button('secondary-action','Später',deferReminder));}else actions.appendChild(button('secondary-action','Abbrechen',closeTrainingDialog));body.appendChild(actions);openTrainingDialog(rate?'Wahltag bewerten':adding?'Zusätzliches Training':'Training auswählen',body);}
-function openMovePicker(unit,from){const body=node('div','dialog-body');const label=node('label','dialog-caption','Zieltag');label.htmlFor='moveDay';body.appendChild(label);const select=node('select','dialog-select');select.id='moveDay';DAY_NAMES.forEach((name,i)=>{if(i!==from){const op=node('option','',name);op.value=i;select.appendChild(op);}});body.appendChild(select);const modeLabel=node('label','dialog-caption','Anordnung');modeLabel.htmlFor='moveMode';body.appendChild(modeLabel);const mode=node('select','dialog-select');mode.id='moveMode';[['stack','Zu den Trainings dieses Tages dazulegen'],['insert','Einfügen und die Tage dazwischen verschieben']].forEach(([v,t])=>{const op=node('option','',t);op.value=v;mode.appendChild(op);});body.appendChild(mode);body.appendChild(button('primary-action','Verschieben',()=>{const target=Number(select.value);closeTrainingDialog();if(mode.value==='stack')stackUnit(unit.id,from,target);else insertUnit(unit.id,from,target<=from?target:target+1);}));openTrainingDialog(trainingName(unit)+' verschieben',body);}
+function trainingToolIcon(kind){
+  const paths={edit:'M4 20l4-1L20 7l-4-4L4 15v5M13 6l4 4',move:'M5 7h14m-4-4l4 4-4 4M19 17H5m4-4l-4 4 4 4'};
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[kind]+'"/></svg>';
+}
+function openTrainingDay(dayIndex){
+  const day=week.days[dayIndex],body=node('div','dialog-body training-day-body');
+  for(const unit of day.units){
+    const section=node('section','dialog-unit'),type=TR[unitTraining(unit)],head=node('div','dialog-unit-head');
+    section.dataset.unitId=unit.id;
+    head.appendChild(ico(type?type.icon:'figure.flexibility',type?CATS[type.cat].icoCls:'ic-dim'));
+    const copy=node('div','dialog-training-copy');
+    copy.append(node('h3','',trainingName(unit)),node('p','',unit.status==='done'?'Erledigt':unit.status==='skip'?'Ausgelassen':'Geplant'));
+    head.appendChild(copy);
+    if(unit.status==='done')head.appendChild(node('p','completion-note','Training abgeschlossen. Gut gemacht.'));
+    section.appendChild(head);
+    const actions=trainingActions(unit);
+    // Keep the day visible after a rating so the completion message has its place.
+    actions.querySelectorAll('button').forEach(b=>{
+      const action=b.onclick;
+      b.onclick=()=>{const returnTo=dialogReturnTo;action();if(!trainingDialog.open){openTrainingDay(dayIndex);dialogReturnTo=returnTo;[...trainingDialog.querySelectorAll('.dialog-unit')].find(el=>el.dataset.unitId===unit.id)?.querySelector('.training-actions button')?.focus({preventScroll:true});}};
+    });
+    section.appendChild(actions);
+    const tools=node('div','dialog-tools');
+    for(const [kind,label,action] of [
+      ['edit','Training ändern',()=>openTrainingPicker(unit,dayIndex)],
+      ['move','Verschieben',()=>openMovePicker(unit,dayIndex)]
+    ]){
+      const b=button('', '',action);b.innerHTML=trainingToolIcon(kind);b.appendChild(node('span','',label));tools.appendChild(b);
+    }
+    if(unit.added)tools.appendChild(button('remove-training','Entfernen',()=>{
+      closeTrainingDialog();changeWeek(trainingName(unit)+' entfernt',()=>{day.units=day.units.filter(u=>u.id!==unit.id);day.cycle=0;});
+    }));
+    section.appendChild(tools);body.appendChild(section);
+  }
+  if(!day.units.length)body.appendChild(node('p','dialog-rest','Zeit zum Erholen. Wenn du möchtest, kannst du ein Training hinzufügen.'));
+  const add=button('secondary-action dialog-add','',()=>openTrainingPicker(null,dayIndex,true));
+  add.innerHTML=svgStroke('plus',20,1.8);add.appendChild(node('span','','Training hinzufügen'));body.appendChild(add);
+  openTrainingDialog(DAY_NAMES[dayIndex],body,fmtDate(dateOfDay(dayIndex))+' · '+(day.units.length?day.units.length+' Training'+(day.units.length>1?'s':''):'Ruhetag'));
+}
+function openTrainingPicker(unit,day,adding=false,rate=false){let selected=unit?unitTraining(unit)||null:null;const body=node('div','dialog-body');body.appendChild(node('p','dialog-caption',DAY_NAMES[day]+', '+fmtDate(dateOfDay(day))+(rate?' · Welches Training hast du gemacht?':'')));const choices=node('div','choice-grid training-choice-list');choices.setAttribute('role','group');choices.setAttribute('aria-label','Training auswählen');const keys=unit?.kind==='choice'?choicePool():Object.keys(TR);const confirm=button('primary-action',rate?'Als erledigt erfassen':adding?'Training hinzufügen':'Auswahl übernehmen',()=>{if(!selected)return;closeTrainingDialog();changeWeek(adding?TR[selected].name+' hinzugefügt':rate?'Wahltag erfasst':'Training geändert',()=>{if(adding)week.days[day].units.push({id:'u'+unitSeq++,kind:'fixed',training:selected,status:null,origDay:day,added:true});else{if(unit.kind==='choice')unit.chosen=selected;else unit.training=selected;delete unit.title;if(rate)unit.status='done';}week.days[day].cycle=0;});});confirm.disabled=!selected;keys.forEach(key=>{const b=button('choice-option','',()=>{selected=key;choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.training===key)));confirm.disabled=false;});b.dataset.training=key;b.setAttribute('aria-pressed',String(selected===key));b.append(ico(TR[key].icon,CATS[TR[key].cat].icoCls),node('span','',TR[key].name));choices.appendChild(b);});body.appendChild(choices);const actions=node('div','dialog-buttons');actions.appendChild(confirm);if(rate){actions.appendChild(button('secondary-action','Ausgelassen',()=>{closeTrainingDialog();changeWeek('Wahltag ausgelassen',()=>{unit.chosen=selected;unit.status='skip';});}));actions.appendChild(button('secondary-action','Später',deferReminder));}else actions.appendChild(button('secondary-action','Abbrechen',closeTrainingDialog));body.appendChild(actions);openTrainingDialog(rate?'Wahltag bewerten':adding?'Zusätzliches Training':'Training auswählen',body);}
+function groupedPicker(id,label,entries){
+  let selected=entries[0][0];
+  const wrap=node('div','grouped-picker'),caption=node('p','picker-label',label);
+  caption.id=id+'Label';
+  const trigger=button('picker-trigger','',()=>toggle(list.hidden)),value=node('span'),list=node('div','picker-options');
+  trigger.id=id;trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',id+'Options');
+  trigger.setAttribute('aria-labelledby',caption.id+' '+id+'Value');value.id=id+'Value';
+  const chevron=node('span','picker-chevron');chevron.innerHTML=svgStroke('chevR',16,1.8);trigger.append(value,chevron);
+  list.id=id+'Options';list.hidden=true;list.setAttribute('role','radiogroup');list.setAttribute('aria-labelledby',caption.id);
+  function choose(key){selected=key;value.textContent=entries.find(e=>e[0]===key)[1];[...list.children].forEach((b,i)=>{const on=entries[i][0]===key;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1;});}
+  function toggle(open){list.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open)list.querySelector('[aria-checked=true]').focus({preventScroll:true});else trigger.focus({preventScroll:true});}
+  entries.forEach(([key,text],index)=>{
+    const row=button('picker-option','',()=>{choose(key);toggle(false);});
+    row.setAttribute('role','radio');row.appendChild(node('span','',text));row.insertAdjacentHTML('beforeend',svgStroke('check',19,2.2));
+    row.onkeydown=e=>{
+      const step={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+      if(step||e.key==='Home'||e.key==='End'){
+        e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?entries.length-1:(index+step+entries.length)%entries.length;
+        choose(entries[n][0]);list.children[n].focus({preventScroll:true});
+      }
+    };
+    list.appendChild(row);
+  });
+  wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();toggle(false);}});
+  trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();toggle(true);}});
+  choose(selected);wrap.append(caption,trigger,list);
+  return {el:wrap,selected:()=>selected};
+}
+function openMovePicker(unit,from){
+  const body=node('div','dialog-body move-picker-body');
+  const days=DAY_NAMES.map((name,i)=>[i,name+', '+fmtDate(dateOfDay(i))]).filter(([i])=>i!==from);
+  const day=groupedPicker('moveDay','Neuer Trainingstag',days);
+  const mode=groupedPicker('moveMode','Anordnung',[
+    ['stack','Zu diesem Tag hinzufügen'],
+    ['insert','Einfügen und folgende Trainings verschieben']
+  ]);
+  body.append(day.el,mode.el);
+  body.appendChild(node('p','move-hint','Beim Einfügen werden die Trainings zwischen dem bisherigen und dem neuen Tag um einen Tag verschoben.'));
+  const actions=node('div','dialog-buttons');
+  actions.appendChild(button('primary-action','Training verschieben',()=>{
+    const target=day.selected();closeTrainingDialog();
+    if(mode.selected()==='stack')stackUnit(unit.id,from,target);else insertUnit(unit.id,from,target<=from?target:target+1);
+  }));
+  actions.appendChild(button('secondary-action','Zurück',()=>openTrainingDay(from)));body.appendChild(actions);
+  openTrainingDialog('Training verschieben',body,trainingName(unit));
+}
 function buildWheel(entries,onChange,initialKey){const select=node('select','native-wheel');select.size=5;select.setAttribute('aria-label','Auswahl');entries.forEach(e=>{const op=node('option','',e.label);op.value=e.k;select.appendChild(op);});select.value=entries.some(e=>String(e.k)===String(initialKey))?String(initialKey):String(entries[0].k);select.onchange=()=>onChange(select.value);requestAnimationFrame(()=>onChange(select.value));return{el:select,selected:()=>select.value};}
 const originalDayDetail=openDayDetail;openDayDetail=function(d){if(weekKeyOf(d)===week.key)openTrainingDay((d.getDay()+6)%7);else originalDayDetail(d);};
 const originalSettings=renderSettings;renderSettings=function(body){originalSettings(body);const intro=node('p','settings-intro','Deine Daten werden auf diesem Gerät in Forma 2.0 gespeichert. Bestehende Forma-Sicherungen kannst du unten einlesen.');body.prepend(intro);const group=body.querySelector('.set-group');const row=node('div','set-row');row.appendChild(node('span','lab','Vergangene feste Trainings automatisch abschliessen'));const sw=button('switch'+(prefs.autoCompletePast?' on':''),'',()=>{prefs.autoCompletePast=!prefs.autoCompletePast;saveJSON(K.prefs,prefs);sw.classList.toggle('on',prefs.autoCompletePast);sw.setAttribute('aria-checked',String(prefs.autoCompletePast));if(prefs.autoCompletePast){autoResolvePast();refreshViews();}});sw.setAttribute('role','switch');sw.setAttribute('aria-label','Vergangene feste Trainings automatisch abschliessen');sw.setAttribute('aria-checked',String(!!prefs.autoCompletePast));row.appendChild(sw);group.appendChild(row);if(week.moves.length){const undo=button('secondary-action','Letzte Änderung rückgängig machen',()=>{closeSheet();undoLast();});body.appendChild(undo);}body.querySelectorAll('.tappable').forEach(el=>{el.setAttribute('role','button');el.tabIndex=0;});body.querySelectorAll('.switch').forEach(el=>{el.setAttribute('role','switch');el.setAttribute('aria-checked',String(el.classList.contains('on')));el.addEventListener('click',()=>el.setAttribute('aria-checked',String(el.classList.contains('on'))));});};
@@ -98,9 +190,10 @@ const dock=document.getElementById('appDock');[['gowod','GOWOD'],['ntc','NTC'],[
 const journalJump=node('a','app-jump');
 journalJump.href='shortcuts://run-shortcut?name=Journal';
 journalJump.setAttribute('aria-label','Journal öffnen');
-journalJump.innerHTML='<span class="lbtn journal-logo"><svg viewBox="0 0 44 44" width="44" height="44" fill="none" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#0B0B0D"/><path d="M11 10h17a3 3 0 0 1 3 3v22H14a3 3 0 0 1-3-3V10Z" fill="white" fill-opacity=".94"/><path d="M15 10v25M19 16h7M19 21h5M19 26h4" stroke="#6848B8" stroke-width="1.5" stroke-linecap="round"/><path d="m25 29 8-12 4 3-8 12-5 2 1-5Z" fill="#DACDFF" stroke="#6848B8" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>Journal</span>';
-// Journal sitzt zwischen GOWOD und NTC (JB 12.09.2026); dock.children[1] ist NTC.
-dock.insertBefore(journalJump,dock.children[1]);
+// Build 13 (JB 30.09.): echtes Journal-App-Symbol wie bei den anderen Apps
+journalJump.innerHTML='<span class="lbtn"><img src="'+LOGOS.journal+'" width="44" height="44" alt=""></span><span>Journal</span>';
+// Build 15: GOWOD, NTC, Journal, Health, Fitness, Bevel.
+dock.insertBefore(journalJump,dock.children[2]);
 // Keep focus within the frontmost sheet, page or dialog and restore it on close.
 let activeLayer=null,layerReturn=null;
 function currentLayer(){if(alertWrap.classList.contains('show'))return alertWrap;if(trainingDialog.open)return trainingDialog;for(const id of ['swapWrap','rangeWrap','remWrap','sheet','fullpage']){const el=document.getElementById(id);if(el.classList.contains('show'))return el;}return null;}
@@ -134,5 +227,17 @@ function startApp(){ensureWeek();autoResolvePast();saveWeek();refreshViews();rep
 let seenDay=weekKeyOf(today())+'#'+todayIdx();
 function checkDayChange(){const key=weekKeyOf(today())+'#'+todayIdx();if(key===seenDay)return;seenDay=key;closeTrainingDialog();ensureWeek();autoResolvePast();saveWeek();refreshViews();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){saveWeek();saveJSON(K.prefs,prefs);}else checkDayChange();});window.addEventListener('pageshow',checkDayChange);setInterval(checkDayChange,60000);
+/* Build 14 (JB 30.09.): Fokus-Signal. Fokus = Trainingsbereich der aktuellen Phase.
+   Puffer = verbleibende Tage inkl. heute minus offene Fokus-Einheiten (Ziel minus erledigt).
+   Puffer 1 = knapp (orange), Puffer 0 oder weniger = eng (rot), sonst kein Signal.
+   Anzeige: Chip mit pulsierendem Punkt statt «Details» (Variante A) und
+   Markierung der Bereichszeile im Fortschritt dieser Woche (Variante E). */
+function focusSignal(){const cat=currentPhase();if(!CATS[cat])return null;const a=FormaModel.stats(week,hist,null).areas[cat],open=Math.max(0,a.total-a.done),left=7-todayIdx(),buffer=left-open;if(!open||buffer>1)return null;return{cat,open,left,level:buffer<=0?'crit':'warn'};}
+function focusText(sig){const e=sig.open===1?'Einheit':'Einheiten';return 'Noch '+sig.open+' '+e+(sig.left===1?', nur noch heute':sig.open>sig.left?' in '+sig.left+' Tagen':' bis Sonntag'+(sig.open===sig.left?', also jeden Tag eine':''));}
+const weekDetailsDefault=document.getElementById('weekDetails').innerHTML;
+function renderFocusChip(){const b=document.getElementById('weekDetails'),sig=focusSignal();if(!sig){b.innerHTML=weekDetailsDefault;b.removeAttribute('aria-label');return;}const word=sig.level==='crit'?'eng':'knapp';b.innerHTML='<span class="focus-chip '+sig.level+'"><i class="focus-dot" aria-hidden="true"></i>'+esc(CATS[sig.cat].label)+' '+word+'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></span>';b.setAttribute('aria-label',CATS[sig.cat].label+' '+word+': '+focusText(sig)+'. Wochenfortschritt ansehen');}
+function markFocusArea(){if(progRange)return;const sig=focusSignal();if(!sig)return;const row=document.querySelectorAll('#progAreas .area-row')[AREA_ORDER.indexOf(sig.cat)];if(!row)return;row.classList.add('focus-'+sig.level);const h=row.querySelector('.area-label h3');if(h)h.insertAdjacentHTML('beforeend','<span class="focus-pill">Fokus · '+(sig.level==='crit'?'eng':'knapp')+'</span>');row.querySelector('.area-detail').appendChild(node('p','focus-sub',focusText(sig)));}
+const showTodayBase=showToday;showToday=function(){showTodayBase();renderFocusChip();};
+const renderProgressBase=renderProgress;renderProgress=function(){renderProgressBase();markFocusArea();};
 startApp();syncLayers();
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});

@@ -1,7 +1,7 @@
 :root{--bg:oklch(11% .006 265);--bg2:oklch(23% .009 265);--bg3:oklch(28% .01 265);--card:var(--bg2);--l1:oklch(97% .003 265);--l2:oklch(73% .012 265);--l3:oklch(35% .01 265);--blue:oklch(73% .15 252);--green:oklch(79% .2 149);--orange:oklch(79% .17 67);--red:oklch(74% .17 25);--on-accent:oklch(17% .014 150);--r-card:24px;--edge:20px;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color-scheme:dark}
 html[data-theme=light]{--bg:oklch(96% .005 265);--bg2:oklch(99% .002 265);--bg3:oklch(92% .009 265);--card:var(--bg2);--l1:oklch(22% .01 265);--l2:oklch(47% .015 265);--l3:oklch(85% .01 265);--green:oklch(46% .14 149);--orange:oklch(49% .13 60);--blue:oklch(48% .19 255);--red:oklch(49% .18 25);--on-accent:oklch(99% .002 150);color-scheme:light}
 button,a,select{touch-action:manipulation}button,select,input,textarea{font:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.45;cursor:default}h1,h2,h3,p{margin:0}svg{display:block;flex:none}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-#topbar{padding:calc(var(--sat) + 16px) var(--edge) 18px;gap:16px;width:100%;max-width:480px;margin-inline:auto;align-items:center}#topTitle{min-width:0}#topTitleTxt{font-size:34px;font-weight:720;letter-spacing:-1.2px;line-height:1.15;margin-top:4px}#topSub{font-size:12px;line-height:1.5;font-weight:500;margin:0;color:var(--l2)}#settingsBtn{margin-left:auto;width:44px;height:44px}
+#topbar{padding:calc(var(--sat) + 16px) var(--edge) 18px;gap:16px;width:100%;max-width:480px;margin-inline:auto;align-items:center}#topTitle{min-width:0}#topTitleTxt{font-size:34px;font-weight:720;letter-spacing:-1.2px;line-height:1.15;margin-top:4px}#settingsBtn{margin-left:auto;width:44px;height:44px}
 #main{padding-bottom:162px;width:100%;max-width:480px;margin-inline:auto}#main .view{padding:0 var(--edge) 12px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}#main .view::-webkit-scrollbar{display:none}#main .view.active{display:flex}
 /* The navigation geometry deliberately matches the original Forma CSS. */
 #tabbar{height:59.5px;width:292px;max-width:calc(100vw - 103.5px);left:max(16px,calc(50% - 224px));bottom:19.75px;padding:5px;gap:4px}
@@ -146,3 +146,63 @@ button,a,select{touch-action:manipulation}button,select,input,textarea{font:inhe
   pointer-events:none;z-index:6}
 /* Heller Modus: kein weisser Schimmer auf hellem Grund, wie im Original. */
 html[data-theme=light] :is(.training-card,.phase-row,.activity-panel,.area-panel,.pseg)::after{content:none}
+/* Build 15: X-Knoepfe erhalten die volle Lichtkante der App-Knoepfe. */
+html[data-theme=dark] .x-btn{box-shadow:none}
+.x-btn::after,.xsquare-btn::after,.wstat button.st-skip::after,.rem-btn.no::after,.ub-remove::after,.skip-action::after{
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.03) 45%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.30) 100%)}
+/* Build 14 (JB 30.09.): Fokus-Signal. A = Chip mit pulsierendem Punkt im Kopf von Heute,
+   E = Markierung der Fokuszeile im Fortschritt. Knapp orange, eng rot. */
+.focus-chip{--s:var(--orange);--st:var(--orange-tint);display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px 0 11px;border-radius:16px;background:var(--st);color:var(--s);font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap}
+.focus-chip.crit{--s:var(--red);--st:var(--red-tint)}
+.focus-dot{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--s)}
+.focus-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--s);animation:focusPulse 1.8s ease-out infinite}
+.focus-chip.crit .focus-dot::after{animation-duration:1.2s}
+@keyframes focusPulse{0%{transform:scale(1);opacity:.6}75%,100%{transform:scale(3.2);opacity:0}}
+.area-row.focus-warn{--s:var(--orange);--st:var(--orange-tint)}
+.area-row.focus-crit{--s:var(--red);--st:var(--red-tint)}
+.focus-pill{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:10px;background:var(--st);color:var(--s);font-size:10.5px;font-weight:650;vertical-align:1px}
+.focus-sub{margin-top:6px;font-size:11px;font-weight:550;line-height:1.4;color:var(--s)}
+#weekDetails .focus-chip{font-size:12.5px;font-weight:600}
+
+/* Build 16: gewählte Variante 1, klare Liste ohne Übungen und rechte Pfeile. */
+#trainingDialog .dialog-header{padding:22px 22px 12px;align-items:flex-start}
+.dialog-title{min-width:0;flex:1}.dialog-title h2{font-size:24px;overflow-wrap:anywhere}
+.dialog-title .dialog-caption{margin:7px 0 0;font-size:12px}
+#trainingDialog .dialog-header .x-btn{width:44px;height:44px;min-width:44px}
+#trainingDialog .dialog-body{padding:12px 22px 24px}
+.training-day-body{display:flex;flex-direction:column;gap:24px;min-height:340px}
+.training-day-body .dialog-unit{padding:0;border-top:0}
+.training-day-body .dialog-unit+.dialog-unit{padding-top:24px;border-top:1px solid var(--l3)}
+.training-day-body .dialog-unit-head{gap:12px;margin:12px 0 24px;flex-wrap:wrap}
+.training-day-body .dialog-unit-head>.ico{width:35px;height:42px}
+.dialog-training-copy{min-width:0;flex:1}
+.training-day-body .dialog-unit-head h3{font-size:23px;letter-spacing:-.6px}
+.training-day-body .dialog-unit-head .completion-note{flex:0 1 130px;margin:0 0 0 auto;color:var(--green);font-size:12px;line-height:1.5}
+.training-day-body .training-actions{margin-bottom:18px}
+.training-day-body .primary-action{min-height:52px}
+.training-day-body .dialog-tools{display:flex;flex-direction:column;gap:0;margin:0;border-top:1px solid var(--l3)}
+.training-day-body .dialog-tools button{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--l3);text-align:left;color:var(--l1);font-size:14px;line-height:1.4}
+.training-day-body .dialog-tools svg{color:var(--l2)}
+.training-day-body .dialog-tools button:hover{background:color-mix(in oklch,var(--bg3) 45%,transparent)}
+.training-day-body .dialog-tools .remove-training{color:var(--red)}
+.dialog-add{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;min-height:50px;margin-top:auto}
+.dialog-rest{font-size:14px;color:var(--l2);line-height:1.6;padding:18px 0}
+.training-choice-list{display:flex;flex-direction:column;gap:5px}
+.training-choice-list .choice-option{border-color:transparent;min-height:48px;padding:10px 12px;gap:12px;text-align:left;font-size:14px}
+.training-choice-list .choice-option .ico{width:26px;height:26px}
+.training-choice-list .choice-option[aria-pressed=true]{border-color:var(--blue)}
+.grouped-picker{margin-bottom:20px}
+.picker-label{font-size:12px;color:var(--l2);margin-bottom:8px}
+.picker-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;border-radius:15px;padding:13px 15px;background:var(--bg3);text-align:left;font-size:14px;line-height:1.5}
+.picker-trigger>span:first-child{min-width:0;overflow-wrap:anywhere}
+.picker-chevron{color:var(--l2);transform:rotate(90deg);flex:none}
+.picker-trigger[aria-expanded=true] .picker-chevron{transform:rotate(-90deg)}
+.picker-options{margin-top:8px;padding:5px 14px;background:var(--bg3);border-radius:18px;border:1px solid color-mix(in oklch,var(--l2) 18%,transparent);box-shadow:0 12px 28px oklch(5% .005 265 / .16)}
+.picker-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;text-align:left;font-size:14px;line-height:1.5;padding:11px 0}
+.picker-option+.picker-option{border-top:1px solid color-mix(in oklch,var(--l2) 22%,transparent)}
+.picker-option svg{visibility:hidden;color:var(--blue)}
+.picker-option[aria-checked=true]{color:var(--blue);font-weight:600}
+.picker-option[aria-checked=true] svg{visibility:visible}
+.picker-option:focus-visible{outline-offset:2px;border-radius:6px}
+.move-hint{font-size:12px;line-height:1.5;color:var(--l2);margin:-4px 0 22px}
+@media(max-width:350px){#trainingDialog .dialog-header{padding:20px 16px 10px}#trainingDialog .dialog-body{padding:12px 16px 20px}.training-day-body .dialog-unit-head{gap:10px}.training-day-body .dialog-unit-head .completion-note{flex-basis:105px;font-size:11px}}

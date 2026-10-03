@@ -48,7 +48,10 @@ const TR = {
   strength: { name:'Kraft',      cat:'kraft',  icon:'figure.strengthtraining.traditional',    ntc:true  },
   hiit:     { name:'HIIT',       cat:'kraft',  icon:'figure.highintensity.intervaltraining',  ntc:true  },
   pilates:  { name:'Pilates',    cat:'kraft',  icon:'figure.highintensity.intervaltraining',  ntc:true  },
-  yoga:     { name:'Yoga',       cat:'flex',   icon:'figure.flexibility',                     ntc:true  }
+  yoga:     { name:'Yoga',       cat:'flex',   icon:'figure.flexibility',                     ntc:true  },
+  /* Build 13 (JB 30.09.): Schwimmen ist dabei, an Wahltagen aber erst nach
+     dem Einschalten in den Einstellungen waehlbar (poolOff) */
+  swim:     { name:'Schwimmen',  cat:'cardio', icon:'figure.pool.swim',                       ntc:false, poolOff:true }
 };
 const CATS = {
   cardio: { label:'Cardio',        color:'var(--green)',  icoCls:'ic-green'  },
@@ -62,9 +65,10 @@ const CATS = {
    wird schlicht ignoriert. */
 function choicePool(){
   const all = Object.keys(TR);
-  if (!Array.isArray(prefs.choicePool)) return all;
+  const def = all.filter(k => !TR[k].poolOff);
+  if (!Array.isArray(prefs.choicePool)) return def;
   const sel = prefs.choicePool.filter(k => TR[k]);
-  return sel.length ? sel : all;
+  return sel.length ? sel : def;
 }
 const DEFAULT_PLAN = {
   kraft: {
@@ -266,7 +270,9 @@ function syncHist(){
   for (let i = 0; i < 7; i++){
     const key = FormaModel.dateKey(FormaModel.dateForWeek(week.key, i));
     const entries = week.days[i].units
-      .map(u => ({ t: unitTraining(u) || null, s: u.status, kind:u.kind }));
+      .map(u => u.added
+        ? { t: unitTraining(u) || null, s: u.status, kind:u.kind, x:true }
+        : { t: unitTraining(u) || null, s: u.status, kind:u.kind });
     if (entries.length) hist[key] = entries;
     else delete hist[key];
   }
@@ -318,7 +324,7 @@ function calcProgress(){
     if (u.kind === 'fixed'){
       if (!TR[u.training]) return;
       const c = TR[u.training].cat;
-      res[c].total++;
+      if (!u.added) res[c].total++; /* Build 13: Zusatztrainings erhoehen das Ziel nicht */
       if (u.status === 'done') res[c].done++;
     } else if (u.status && u.chosen){
       if (!TR[u.chosen]) return;
@@ -745,7 +751,7 @@ function calcProgressRange(){
     hist[k].forEach(e => {
       if (!TR[e.t]) return;
       const c = TR[e.t].cat;
-      res[c].total++;
+      if (!e.x) res[c].total++;
       if (e.s === 'done') res[c].done++;
     });
   });
@@ -948,18 +954,14 @@ function switchTab(name){
    Funktionen befuellt und hier nur gespiegelt). */
 function updateTopTitle(){
   const tt = document.getElementById('topTitleTxt');
-  const ts = document.getElementById('topSub');
-  if (!tt || !ts) return;
+  if (!tt) return;
   const on = id => { const el = document.getElementById(id); return el && el.classList.contains('active'); };
   if (on('view-week')){
     tt.textContent = 'Woche';
-    ts.textContent = (document.getElementById('weekRange') || {}).textContent || ' ';
   } else if (on('view-progress')){
     tt.textContent = 'Fortschritt';
-    ts.textContent = (document.getElementById('progRange') || {}).textContent || ' ';
   } else {
     tt.textContent = 'Heute';
-    ts.textContent = DAY_NAMES[todayIdx()] + ', ' + fmtDate(dateOfDay(todayIdx()));
   }
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.tab));
@@ -1902,10 +1904,10 @@ function renderSettings(body){
       } else {
         pool.push(k);
       }
-      /* Katalog-Reihenfolge halten; alles an = Eintrag weglassen (heisst «alle») */
+      /* Katalog-Reihenfolge halten. Build 13: immer als Liste speichern, weil
+         «kein Eintrag» neu «alle ausser Schwimmen» heisst */
       const all = Object.keys(TR);
-      const norm = all.filter(x => pool.indexOf(x) >= 0);
-      if (norm.length === all.length) delete prefs.choicePool; else prefs.choicePool = norm;
+      prefs.choicePool = all.filter(x => pool.indexOf(x) >= 0);
       saveJSON(K.prefs, prefs);
       refreshW();
       /* offene Wahltag-Raeder (Heute-Kachel) sofort mit dem neuen Pool zeichnen */

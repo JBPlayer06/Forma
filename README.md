@@ -1,8 +1,14 @@
 # Forma 2.0
 
-Die eigenständige, funktionsfähige Forma-Web-App in der gewählten Gestaltung. Stand: 12. September 2026, Build 12. Dieser Ordner ist die aktuelle Version und damit der Stand, der auf Git gehört. Alles Ältere liegt daneben im Ordner `Forma-Archiv`, unverändert und nur zum Nachschauen.
+Die eigenständige, funktionsfähige Forma-Web-App in der gewählten Gestaltung. Stand: 30. September 2026, Build 16. Dieser Ordner ist die aktuelle Version und damit der Stand, der auf Git gehört. Alles Ältere liegt daneben im Ordner `Forma-Archiv`, unverändert und nur zum Nachschauen.
 
 ## Öffnen
+
+Build 16 übernimmt Design 1 für Tagesdetails und Trainingsauswahl: ohne Übungen-Zeile und rechte Mini-Pfeile, Abschlussmeldung neben dem Trainingsnamen, abgerundete Auswahllisten mit Häkchen für Trainingstag und Anordnung. Nach Abschliessen/Auslassen bleibt der Tagesdialog offen; die Bewertung lässt sich direkt zurücknehmen.
+
+Build 15: NTC steht vor Journal. Die zusätzliche kleine Kopfzeile entfällt in allen Hauptansichten; X-Knöpfe erhalten die volle Schimmerkante. Schwimmen verwendet die zugeschnittene Originalvorlage als Symbolmaske.
+
+Die drei neuen, anklickbaren Dialogentwürfe öffnen sich unter `entwuerfe/trainingsaktionen.html`. Sie lassen sich in Hell und Dunkel ansehen und ändern keine echten Trainingsdaten.
 
 `index.html` ist die App. Die Gestaltungsvorschau `designs.html` gehört nicht mehr zur aktuellen Version, sie liegt samt ihren Dateien unter `Forma-Archiv/Galerie/` und arbeitet dort weiterhin nur mit Beispieldaten im Arbeitsspeicher.
 
@@ -12,11 +18,11 @@ Im Ordner Forma-2.0 starten:
 python -m http.server 8766 --bind 127.0.0.1
 ```
 
-Anschliessend http://127.0.0.1:8766/index.html?v=12 öffnen. Die Adresse funktioniert auf diesem Computer. Eine Veröffentlichung oder Installation auf dem iPhone wurde nicht vorgenommen.
+Anschliessend http://127.0.0.1:8766/index.html?v=16 öffnen. Die Adresse funktioniert auf diesem Computer. Eine Veröffentlichung oder Installation auf dem iPhone wurde nicht vorgenommen.
 
 ## Enthalten
 
-- Heute: Wochentage, Deine Woche mit Details-Pfeil, grössere Trainingskarte, Phase und darunter aufschiebbare Wahltag-Erinnerung ohne Trennstrich.
+- Heute: Wochentage, Wochenfortschritt mit Details-Pfeil, grössere Trainingskarte, Phase und darunter aufschiebbare Wahltag-Erinnerung ohne Trennstrich.
 - Woche: sieben Trainingszeilen ohne Tageszähler oder grüne Fortschrittsstriche.
 - Fortschritt: erledigte Trainings, Zeitverlauf und kompakte Bereichsbalken für Cardio, Kraft und Beweglichkeit. Erklärungstexte sowie die Zusatzwerte Noch geplant und Ausgelassen entfallen. Keine Aktivitätsringe.
 - Trainings abschliessen, auslassen, ändern, hinzufügen, verschieben und rückgängig machen; mehrere Trainings und Ruhetage.
@@ -63,3 +69,25 @@ Zwei Änderungen gegenüber Build 11, sonst bleibt alles so, wie es in Build 11 
 - Journal steht neu zwischen GOWOD und NTC statt am Ende der Leiste.
 
 Geprüft mit 12 automatisierten Tests und Syntaxprüfungen aller JavaScript-Dateien, dazu im Browser bei 375 × 667 in Hell und Dunkel: Reihenfolge der sechs App-Sprünge, Schimmer auf allen sechs Flächen, keine Schimmerkante an den Wochen-Statusknöpfen und keine Browserfehler. Die Versionsmarke in `index.html`, `sw.js` und `media.js` steht auf 12, damit der Browser die neuen Dateien holt und der alte Cache wegfällt.
+
+## Feinschliff vom 30. September · Build 13
+
+- Auf Heute heisst die Überschrift über der Trainingskarte neu «Wochenfortschritt» statt «Deine Woche».
+- Schwimmen ist als siebtes Training dabei (Bereich Cardio, eigenes Wellen-Symbol). Beim Hinzufügen und Ändern steht es sofort zur Wahl, an Wahltagen erst, wenn es in den Einstellungen unter Wahltag eingeschaltet wird. Die Wahltag-Auswahl wird deshalb neu immer als Liste gespeichert.
+- Zusatztrainings (über «Training hinzufügen») erhöhen das Wochenziel nicht mehr. Sie zählen als erledigt zum Bereich dazu, also 1 / 2 statt 1 / 3, und erst wenn mehr gemacht ist als geplant, steht zum Beispiel 3 / 2. Der Balken bleibt dann voll. Ein Bereich ohne geplante Einheit zeigt «1 zusätzlich». In der Historie tragen solche Einträge das Merkmal `x:true`; ältere Wochen ohne dieses Merkmal bleiben gezählt wie bisher.
+- Journal verwendet jetzt das echte App-Symbol, gleich eingebunden wie die anderen fünf Logos.
+- X-Knöpfe ohne hellen Glimmerrand: der graue Innenring im Dunkelmodus ist weg, die Lichtkante ist nur noch ein Hauch.
+
+Geprüft mit 14 automatisierten Tests (zwei neue für Zusatztrainings und Schwimmen), Syntaxprüfung aller JavaScript-Dateien und im Browser bei 390 × 844 ohne Browserfehler. Die Versionsmarke steht auf 13. Der Stand vor Build 13 liegt unter `Forma-Archiv/Snapshots/Forma-2.0_vor-build13_2026-09-30/`.
+
+## Fokus-Signal · Build 14
+
+Forma warnt, wenn das Wochenziel im Fokusbereich knapp wird. Fokus ist der Bereich der aktuellen Phase (Cardio oder Kraft). Gerechnet wird mit dem Puffer: verbleibende Tage inklusive heute minus offene Fokus-Einheiten (Ziel minus erledigt, Zusatztrainings zählen mit).
+
+- Puffer 2 Tage oder mehr: kein Signal, oben steht wie bisher «Details».
+- Puffer 1 Tag, also zum Beispiel 1 offen bei 2 Tagen oder 2 offen bei 3 Tagen: «Details» wird zum orangen Chip «Cardio knapp» mit pulsierendem Punkt.
+- Puffer 0 oder weniger: roter Chip «Cardio eng», der Punkt pulsiert schneller.
+- Der Chip führt wie «Details» in den Fortschritt dieser Woche. Dort trägt die Fokuszeile die Plakette «Fokus · knapp» oder «Fokus · eng» und darunter den Rest in Worten, etwa «Noch 2 Einheiten bis Sonntag».
+- Bei reduzierter Bewegung pulsiert der Punkt nicht, er bleibt stehen.
+
+Geprüft im Browser für Mittwoch (kein Signal), Freitag (knapp) und Samstag (eng), jeweils Heute und Fortschritt, dazu der helle Modus. Keine Browserfehler, alle 14 Tests grün.
