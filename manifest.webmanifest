@@ -1,6 +1,6 @@
 {
-  "name": "Forma 2.0",
-  "short_name": "Forma 2.0",
+  "name": "Forma Entwurf",
+  "short_name": "Forma Entwurf",
   "description": "Wochenplan, Trainings und Fortschritt – eine Übersicht über alle Sport-Apps.",
   "start_url": "./index.html",
   "scope": "./",

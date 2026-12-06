@@ -1,0 +1,340 @@
+/* =====================================================================
+   FORMA ENTWURF 3 (JB 04.12.2026)
+   Darstellung zu entwurf3.js. Regel fuer die Farben: Weiss (im hellen
+   Modus das dunkle Gegenstueck, also --l1 auf --bg) ist die Handlung,
+   Farbe gehoert nur den Trainingsbereichen.
+   1 Kopf · 2 Leiste unten · 3 Heute · 4 Woche · 5 Hinzufuegen · 6 Fortschritt
+   Der Tagesbalken (.days-strip, .day-pill) bleibt unangetastet.
+   ENTWURF 4 (JB 05.12.2026): Titel wird beim Scrollen klein und mittig, der Inhalt
+   verschwindet erst an der Kante der Leiste, Zuruecknehmen neben jedem Training,
+   Trainingsbereiche mit Soll und Ist, Jahresraster nach der Hoehe statt nach der Breite.
+   ENTWURF 5 (JB 05.12.2026): Ein vergangener Wahltag ohne Wahl traegt den leeren Punkt mit
+   grauem Rand wie jedes nicht abgeschlossene Training. In der App-Leiste ein rotes Minus
+   zum Entfernen (Abschnitt 2).
+   ENTWURF 6 (JB 06.12.2026): Kachel auf Heute mit Wasserzeichen (Abschnitt 3).
+   ENTWURF 10 (JB 06.12.2026): zwei Stile, «modern» und «grafisch», die sich nur in der grossen Figur unterscheiden (Abschnitt 7 am Ende).
+   ===================================================================== */
+:root{--glass:rgba(46,46,50,.82);--glass-on:rgba(255,255,255,.13)}
+html[data-theme=light]{--glass:rgba(255,255,255,.85);--glass-on:rgba(0,0,0,.06)}
+
+/* ---------- 1 · Kopf: Titel und Profil hoeher, darunter eine kaum sichtbare Haarlinie ---------- */
+#topbar{padding:calc(var(--sat) + 4px) var(--edge) 10px;position:relative}
+#topTitleTxt{margin-top:0;position:relative;width:max-content;max-width:100%;transform-origin:50% var(--tbase,82%);
+  transform:translateX(calc((min(50vw,240px) - var(--edge) - 50%) * var(--tp,0))) scale(calc(1 - .34 * var(--tp,0)));transition:transform .42s cubic-bezier(.4,0,.2,1)}
+/* Entwurf 4: gescrollt steht der Titel kleiner in der Mitte, auf derselben Grundlinie (entwurf3.js misst --tbase) */
+/* Entwurf 11: --tp (0 bis 1) kommt aus entwurf3.js und folgt dem Scrollweg. So gleitet der Titel, statt zu springen. */
+#topbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--l2);opacity:.2;transform:scaleY(.5);transform-origin:50% 100%;pointer-events:none}
+/* Entwurf 4: Die Ansicht reicht bis unter die runde Kante der Leiste (Oberkante 160 px ueber dem Rand, Radius 30 px).
+   So verschwindet der Inhalt erst an der Leiste und nicht an einer Linie darueber. Der Abstand unten haelt
+   den letzten Inhalt in Ruhe weiterhin ueber der Leiste. */
+#main .view{padding-top:10px;padding-bottom:50px}
+#main{padding-bottom:130px}
+#statusToast{bottom:174px}
+
+/* ---------- 2 · Leiste unten: eine Glasflaeche mit Apps, Tabs und dem Kreis fuer die Handlung ---------- */
+#glass{position:fixed;z-index:44;left:max(16px,calc(50% - 224px));right:max(16px,calc(50% - 224px));bottom:16px;height:144px;border-radius:30px;
+  background:var(--glass);-webkit-backdrop-filter:saturate(170%) blur(22px);backdrop-filter:saturate(170%) blur(22px);
+  box-shadow:0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px var(--rule)}
+html[data-theme=light] #glass{box-shadow:0 8px 24px rgba(0,0,0,.14),inset 0 0 0 1px var(--rule)}
+#glass::after{content:'';position:absolute;left:16px;right:16px;bottom:62px;height:1px;background:var(--rule)}
+html[data-theme] #appDock{left:max(26px,calc(50% - 214px));right:max(26px,calc(50% - 214px));transform:none;width:auto;max-width:none;bottom:89px;height:64px;padding:0;background:none}
+html[data-theme] #appDock::before{content:none}
+html[data-theme] .dock-row{height:64px;gap:2px;padding-top:5px}
+html[data-theme] .dock-row .app-jump{min-height:59px;gap:6px;justify-content:flex-start;padding-top:0}
+html[data-theme] .app-jump .lbtn,html[data-theme] .app-jump img{width:40px;height:40px;border-radius:11px}
+html[data-theme] .add-tile{background:transparent}
+#appDock a.app-jump.hot{color:var(--l1);font-weight:700}
+#appDock a.app-jump.hot .lbtn{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--hot,var(--orange));overflow:visible}
+#appDock a.app-jump.hot .lbtn img{border-radius:11px}
+html[data-theme][data-look] #tabbar{left:max(26px,calc(50% - 214px));right:calc(max(26px, 50% - 214px) + 58px);width:auto;max-width:none;bottom:22px;height:52px;padding:0 2.5px;gap:0;
+  background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:18px}
+html[data-theme] #tabbar::before{content:none}
+#tabbar .tab{border-radius:18px;gap:3px;font-weight:600}
+#tabbar .tab .ico{width:23px;height:23px}
+#tabbar .tab.act{color:var(--l1)}
+#tabbar .tab.act .ico{background:var(--l1)}
+#tabbar .tab-indicator{top:0;bottom:0;border-radius:18px;background:var(--glass-on);box-shadow:none}
+html[data-theme][data-look] #plusFab{right:max(28px,calc(50% - 212px));bottom:24px;width:48px;height:48px;color:var(--l1);
+  background:var(--glass-on);box-shadow:inset 0 0 0 1px var(--rule);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme] #plusFab::before{content:none}
+#plusFab:active{transform:scale(1.05)}
+@media(prefers-reduced-transparency:reduce){#glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg2)}}
+/* Entwurf 5 · Bearbeiten der Leiste: rotes Minus oben links an jeder App. Die App selbst wird leicht
+   zurueckgenommen, das Minus nicht. Ohne Apps bleibt das Plus-Feld stehen. */
+:root{--del:#ff453a}
+html[data-theme=light]{--del:#ff3b30}
+#appDock a.app-jump{position:relative}
+#appDock.editing a.app-jump{opacity:1}
+#appDock.editing a.app-jump img,#appDock.editing a.app-jump .app-name{opacity:.62}
+.app-del{position:absolute;left:calc(50% - 27px);top:-5px;width:20px;height:20px;border-radius:50%;background:var(--del);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.4);animation:delIn .15s ease-out;cursor:pointer;z-index:1}
+.app-del::before{content:'';position:absolute;inset:-9px -9px -9px -3px}
+.app-del:active{transform:scale(1.12)}
+@keyframes delIn{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+#appDock.empty .dock-row .app-add{flex:0 0 56px;min-width:44px;width:auto;margin-right:0;opacity:1;pointer-events:auto}
+.restore-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.restore-app{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;padding:8px 6px;border-radius:14px;background:var(--bg3);font-size:11px;font-weight:550;color:var(--l1);transition:transform .15s ease}
+.restore-app img{width:44px;height:44px;border-radius:13px;display:block}
+.restore-app:active{transform:scale(1.04)}
+
+/* ---------- gemeinsame Knoepfe: Weiss fuehrt ---------- */
+.cta{flex:1;min-height:54px;border-radius:999px;background:var(--l1);color:var(--bg);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 18px;transition:transform .15s ease}
+.cta:active{transform:scale(1.02)}
+.round{flex:none;width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--l2);display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.round:active{transform:scale(1.05)}
+.quiet{flex:1;min-height:50px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--l1);font-size:14px;font-weight:600;padding:0 16px}
+
+/* ---------- 3 · Heute ---------- */
+#view-today .week-link,#phbar,#todayReminder{display:none!important}
+#stage{flex:1 1 auto;min-height:316px;max-height:440px;margin:14px 0 0;display:flex}
+.hero{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:22px;padding:8px 18px 18px;position:relative;overflow:hidden;
+  background:linear-gradient(158deg,color-mix(in srgb,var(--category) 34%,var(--card)) 0%,var(--card) 64%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--category) 38%,var(--rule))}
+.hero.is-choice,.hero.is-skip,.hero.is-rest{background:var(--card);box-shadow:inset 0 0 0 1px var(--rule)}
+.hero-top{display:flex;align-items:flex-start;gap:12px}
+.hero-kick{flex:1;min-width:0;min-height:44px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;color:var(--l1)}
+/* Entwurf 6 · Wasserzeichen: Das Sportsymbol steht gross und blass in der Bereichsfarbe hinter dem Text,
+   erledigt wird daraus ein grosser Haken. Groesse, Lage und Staerke sind Variablen, damit sich Figur und
+   Haken einzeln stellen lassen. Auf schmalen oder niedrigen Bildschirmen wird die Figur kleiner. */
+.hero{--wm-size:min(270px,69vw);--wm-x:-46px;--wm-y:26px;--wm-tone:28%;--wm-check:46%;--wm-stroke:1.5}
+.hero-sym{position:absolute;z-index:0;right:calc(var(--wm-x) + var(--wm-shift,0px));top:var(--wm-y);width:var(--wm-size);height:var(--wm-size);pointer-events:none;
+  display:flex;align-items:center;justify-content:center;font-size:calc(var(--wm-size)*.9);font-weight:700;line-height:1;
+  color:color-mix(in srgb,var(--l2) 26%,transparent)}
+.hero-sym .ico{width:100%;height:100%;background:color-mix(in srgb,var(--category) var(--wm-tone),transparent)}
+.hero-sym svg{width:93%;height:93%;stroke-width:var(--wm-stroke);color:color-mix(in srgb,var(--category) var(--wm-check),transparent)}
+.hero-top,.hero-main,.hero-actions{position:relative;z-index:1}
+.hero.pop .hero-sym{animation:heroPop .25s ease-out}
+@keyframes heroPop{from{transform:scale(.82);opacity:.3}to{transform:scale(1);opacity:1}}
+.hero-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 0 10px}
+.hero-title{font-size:58px;font-weight:800;letter-spacing:-2.4px;line-height:1;overflow-wrap:anywhere}
+.hero-title.m{font-size:46px;letter-spacing:-1.6px}
+.hero-title.s{font-size:36px;letter-spacing:-1px;line-height:1.05}
+.hero-title.xs{font-size:26px;letter-spacing:-.5px;line-height:1.12}
+.hero-title button{font:inherit;letter-spacing:inherit;color:inherit;text-align:left;padding:0;min-height:44px}
+.hero-sub{font-size:16px;line-height:1.35;color:var(--l2);margin-top:8px}
+.hero.is-skip .hero-title{color:var(--l2)}
+.hero-actions{display:flex;gap:10px;align-items:center}
+/* Entwurf 6: bewertet stehen die runden Knoepfe rechts auf der Hoehe des Textes, der Text weicht ihnen aus */
+.hero-actions.rated{justify-content:flex-end;margin-top:-54px;pointer-events:none}
+.hero-actions.rated>*{pointer-events:auto}
+.hero.is-done .hero-sub,.hero.is-skip .hero-sub{min-height:44px;display:flex;align-items:center;margin-top:0}   /* 44 + 10 Abstand = Hoehe der Knoepfe: der Name bleibt darueber frei */
+.hero.is-done .hero-sub{padding-right:64px}
+.hero.is-skip .hero-sub{padding-right:128px}
+#todayMore{flex:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#todayMore:empty{display:none}
+.more-row{display:flex;align-items:center;min-height:58px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:0 6px 0 12px}
+.more-info{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;text-align:left}
+.more-sym{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--l2);background:color-mix(in srgb,var(--category) 18%,var(--bg3))}
+.more-sym .ico{width:22px;height:22px;background:var(--category)}
+.more-copy{min-width:0}
+.more-copy strong{display:block;font-size:16px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more-copy small{display:block;font-size:12px;line-height:1.3;color:var(--l2)}
+.more-row.rated .more-copy strong{color:var(--l2)}
+.more-check{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--l1)}
+.more-check span{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule);display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.more-check:active span{transform:scale(1.08)}
+/* Entwurf 4: links der Zustand, rechts die Handlung (Haken zum Abschliessen, Pfeil zum Zuruecknehmen) */
+.more-sym.done{background:var(--category);color:var(--on-accent)}
+.more-sym.skip{background:var(--bg3);color:var(--l2)}
+.more-check.undo{color:var(--l2)}
+#todayNext{flex:none}
+.next-line{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:0 4px;font-size:13.5px;color:var(--l2);text-align:left}
+.next-line span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-line strong{color:var(--l1);font-weight:650}
+@media(max-width:360px){.hero-title{font-size:50px}.hero-title.m{font-size:40px}.hero-title.s{font-size:32px}.hero{padding-inline:16px}}
+@media(max-height:740px){#stage{min-height:286px;margin-top:10px}.hero-title{font-size:50px}.hero-title.m{font-size:40px}.hero-sub{font-size:15px;margin-top:6px}.hero{--wm-size:min(224px,69vw);--wm-y:20px;--wm-x:-36px}}
+
+/* ---------- 4 · Woche: Zeitstrahl ---------- */
+#weekHead{display:none!important}
+#view-week{gap:0}
+.week-line{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;font-size:14px;color:var(--l2);text-align:left}
+.week-line strong{margin-left:auto;color:var(--l1);font-weight:700;font-variant-numeric:tabular-nums}
+#weekList{flex:1 0 auto;min-height:0;display:block;overflow:visible;padding:0;margin:0;gap:0}
+.tl{position:relative;padding-bottom:6px}
+.tl::before{content:'';position:absolute;left:23px;top:28px;bottom:34px;width:2px;background:var(--l3)}
+#weekList .wrow.tl-row{display:block;padding:0;border:0;gap:0}
+#weekList .wrow.tl-row.dragging,#weekList .wrow.tl-row.lift-clone{border-radius:16px}
+.tl-line{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;position:relative}
+.tl-row.grp .tl-line{min-height:46px}
+.tl-nd{flex:none;width:48px;display:flex;justify-content:center;position:relative;z-index:1}
+.tl-node{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--l3);color:var(--on-accent);font-size:13px;font-weight:800}
+.st-done .tl-node{background:var(--category);box-shadow:none}
+.st-skip .tl-node{background:var(--bg3);box-shadow:none;color:var(--l2)}
+.st-open .tl-node{box-shadow:none;border:2px dashed var(--l3)}
+/* Entwurf 5: Wahltag ohne Training traegt denselben leeren Punkt mit grauem Rand wie «Noch offen» (kein Weiss mehr) */
+.st-none .tl-txt strong,.st-rest .tl-txt strong{color:var(--l2)}
+.st-none .tl-txt small,.st-none .tl-date{opacity:.72}
+.tl-txt{flex:1;min-width:0}
+.tl-txt strong{display:block;font-size:16px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-txt small{display:block;font-size:12px;line-height:1.3;color:var(--l2)}
+.tl-date{flex:none;font-style:normal;font-size:12px;color:var(--l2);font-variant-numeric:tabular-nums;padding-right:2px}
+.tl-row.grp .tl-line:first-child .tl-date{transform:translateY(23px)}
+.tl-today{margin:6px 0;border-radius:18px;background:var(--card);padding:14px 14px 14px 0;position:relative;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--category) 40%,var(--rule))}
+.tl-big{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left}
+.tl-head{display:flex;align-items:center}
+.tl-head .tl-big{flex:1;min-width:0;width:auto}
+.tl-big .tl-node{width:28px;height:28px;background:var(--l1);box-shadow:none;border:0;color:var(--bg);font-size:15px}
+.tl-big .tl-node .ico{width:18px;height:18px;background:var(--bg)}
+.tl-big.st-done .tl-node{background:var(--category);color:var(--on-accent)}
+.tl-big.st-skip .tl-node{background:var(--bg3);color:var(--l2)}
+.tl-kick{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--category)}
+.tl-big .tl-txt strong{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+.tl-big .tl-txt small{font-size:12.5px}
+#weekList .tl-actions{display:flex;gap:10px;align-items:center;width:auto;margin:12px 0 0 60px}
+.tl-actions .cta{min-height:44px;font-size:14px;padding:0 14px}
+.tl-actions .round{width:44px;height:44px}
+.tl-actions .quiet{min-height:44px}
+.tl-sub{display:flex;align-items:center;margin-top:10px}
+.tl-sub .tl-line{min-height:44px;flex:1;min-width:0}
+.tl-sub .tl-node{background:var(--card)}
+.tl-sub .st-done .tl-node{background:var(--category)}
+.tl-sub .st-skip .tl-node{background:var(--bg3)}
+.tl-today.multi::before{content:'';position:absolute;left:23px;top:46px;bottom:34px;width:2px;background:var(--l3)}
+
+/* ---------- 5 · Hinzufuegen: der Dialog als Blatt von unten ---------- */
+html[data-theme] #trainingDialog.add-sheet{margin:auto auto 0;width:100%;max-width:480px;max-height:calc(100dvh - var(--sat) - 24px);border-radius:26px 26px 0 0;border:0;
+  box-shadow:0 -20px 60px oklch(5% .005 265 / .45),inset 0 1px 0 var(--rule);padding:0 0 calc(var(--sab) + 14px)}
+#trainingDialog.add-sheet[open]{animation:sheetUp .25s ease-out}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+.add-grab{width:38px;height:5px;border-radius:3px;background:var(--l3);margin:10px auto 6px}
+.add-body{display:flex;flex-direction:column;padding:8px 20px 4px}
+.add-title{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.add-sub{font-size:14px;line-height:1.4;color:var(--l2);margin-top:3px}
+.add-days{margin-top:16px}
+.add-head{display:flex;align-items:center;gap:12px}
+.add-back{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--rule);display:flex;align-items:center;justify-content:center;color:var(--l1);transition:transform .15s ease}
+.add-back:active{transform:scale(1.05)}
+.add-has{font-size:13px;line-height:1.4;color:var(--l2);margin-top:14px}
+.add-has strong{color:var(--l1);font-weight:650}
+.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.add-option{display:flex;align-items:center;gap:12px;min-height:64px;min-width:0;border-radius:16px;background:var(--bg3);padding:0 14px;font-size:16px;font-weight:600;text-align:left;transition:transform .15s ease}
+.add-option:active{transform:scale(.98)}
+.add-option .ico{width:28px;height:28px}
+.add-option span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.add-option[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--l1)}
+.add-confirm{min-height:54px;border-radius:999px;background:var(--l1);color:var(--bg);font-size:15px;font-weight:700;margin-top:16px;transition:transform .15s ease}
+.add-confirm:not(:disabled):active{transform:scale(1.02)}
+.add-cancel{min-height:44px;margin-top:4px;font-size:14px;font-weight:600;color:var(--l2)}
+@media(max-width:360px){.add-body{padding-inline:16px}.add-option{font-size:15px;padding:0 12px;gap:10px}}
+@media(max-width:340px){.add-option{font-size:14.5px;gap:8px}.add-option .ico{width:24px;height:24px}}
+/* Die uebrigen Trainings-Dialoge folgen derselben Farbregel: Weiss fuehrt, Nebenknoepfe sind neutral */
+html[data-theme][data-look] #trainingDialog .primary-action{background:var(--l1);color:var(--bg);border-radius:999px}
+html[data-theme][data-look] #trainingDialog .secondary-action{background:var(--bg3);color:var(--l1);border-radius:999px}
+html[data-theme][data-look] #trainingDialog .skip-action{border-radius:50%}
+html[data-theme][data-look] #trainingDialog .dialog-tools button{color:var(--l1)}
+html[data-theme][data-look] #trainingDialog .dialog-tools svg{color:var(--l2)}
+html[data-theme][data-look] #trainingDialog .training-choice-list .choice-option[aria-pressed=true]{border-color:var(--l1);background:none;box-shadow:inset 0 0 0 1px var(--l1)}
+@media(max-height:700px){.add-option{min-height:54px}.add-grid{gap:8px}}
+
+/* ---------- 6 · Fortschritt: eine Kachel, in jedem Zustand gleich hoch ---------- */
+#view-progress .pwrap{gap:10px;flex:none}   /* Entwurf 4: nicht schrumpfen, sonst endet der Inhalt ohne Abstand unter der Leiste */
+#view-progress .pwrap>*{flex:none}
+#progChart.activity-panel{display:block;position:relative;border-radius:18px;padding:14px 16px}
+.pt-kick{height:14px;line-height:14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--l2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:92px}
+.pt-num{display:flex;align-items:center;gap:12px;height:50px;margin-top:8px;font-weight:400}
+.pt-num strong{font-size:50px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.pt-num span{font-size:15px;line-height:1.25;font-weight:500}
+.pt-view{position:absolute;top:10px;right:12px;min-width:74px;height:36px;padding:0 14px;border-radius:999px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--rule);
+  font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--l1);transition:transform .15s ease}
+.pt-view::before{content:'';position:absolute;inset:-4px}
+.pt-view:active{transform:scale(1.04)}
+.pt-cmp{display:flex;align-items:center;gap:6px;height:18px;margin-top:8px;font-size:13px;line-height:18px;color:var(--l2);white-space:nowrap;overflow:hidden}
+.pt-cmp span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pt-cmp strong{color:var(--l1);font-weight:650;font-variant-numeric:tabular-nums}
+.fb{height:240px;margin-top:12px;animation:fbIn .25s ease-out}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pt-leg{display:flex;gap:14px;height:16px;line-height:16px;margin-top:12px;font-size:11.5px;color:var(--l2);white-space:nowrap;overflow:hidden}
+.pt-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+/* Saeulen */
+.pb{display:flex;align-items:flex-end;gap:12px;height:214px;padding:0 4px;border-bottom:1px solid var(--rule)}
+.pb-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.pb-col em{font-style:normal;font-size:12px;font-weight:700;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.pb-col i{display:block;width:100%}
+.pb-col i.top{border-radius:7px 7px 0 0}
+.pb-col i.stub{height:4px;border-radius:3px 3px 0 0;background:var(--bg3)}
+.pb.thin{gap:2px;padding:0}
+.pb.thin .pb-col i.top{border-radius:2px 2px 0 0}
+.pb-labels{display:flex;gap:12px;height:20px;padding:6px 4px 0;font-size:11px;line-height:14px;color:var(--l2)}
+.pb-labels span{flex:1;min-width:0;text-align:center;white-space:nowrap}
+.pb-labels .now{color:var(--l1);font-weight:700}
+.pb-labels.thin{gap:0;padding:6px 0 0;font-size:10px;justify-content:space-between}
+.pb-labels.thin span{flex:none}
+/* Monat als Kalender: die Zeilen teilen sich die Hoehe, fuenf Wochen bekommen hoehere Felder */
+.pm{height:100%;display:flex;flex-direction:column;gap:5px}
+.pm-head{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.pm-head small{font-size:10.5px;line-height:14px;color:var(--l2);text-align:center}
+.pm-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:5px}
+.pm-grid i,.py-grid i{font-style:normal;border-radius:9px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--l2);font-variant-numeric:tabular-nums;position:relative}
+.pm-grid i.v,.py-grid i.v{background:none}
+.pm-grid i.d,.py-grid i.d{background:var(--category);color:var(--on-accent);font-weight:700}
+.pm-grid i.d2,.py-grid i.d2{background:linear-gradient(135deg,var(--category) 50%,var(--c2) 50%);color:var(--on-accent);font-weight:700}
+.pm-grid i.f,.py-grid i.f{background:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.pm-grid i.t0{background:none;box-shadow:inset 0 0 0 2px var(--l1);color:var(--l1);font-weight:700}
+.pm-grid i.twice::after{content:'';position:absolute;right:4px;top:4px;width:4px;height:4px;border-radius:50%;background:var(--on-accent)}
+/* Jahr als zwoelf kleine Monate */
+/* Entwurf 4: Die Felder richten sich nach der Hoehe der Kachel. Ein Monat ist hoechstens 72 px breit
+   (sechs Wochenzeilen sind dann 77 px hoch, drei Reihen passen in 240 px), auf breiten Bildschirmen
+   waechst der Abstand zwischen den Monaten statt der Felder. */
+.py{height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,72px));justify-content:space-between;column-gap:14px;align-content:space-between}
+.py small{display:block;height:16px;line-height:14px;font-size:10.5px;font-weight:600;color:var(--l2)}
+.py .now small{color:var(--l1)}
+.py-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.py-grid i{aspect-ratio:1;border-radius:2.5px}
+.py-grid i.t0{background:none;box-shadow:inset 0 0 0 1.5px var(--l1)}
+/* Woche als sieben Spalten */
+.pw{height:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pw-col{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:0}
+.pw-col small,.pw-col>span{font-size:10.5px;line-height:14px;color:var(--l2);font-variant-numeric:tabular-nums}
+.pw-col.now small,.pw-col.now>span{color:var(--l1);font-weight:700}
+.pw-slot{flex:1;min-height:0;width:100%;border-radius:11px;background:var(--bg3);display:flex;flex-direction:column-reverse;gap:4px;padding:4px}
+.pw-col.now .pw-slot{background:none;box-shadow:inset 0 0 0 2px var(--l1)}
+.pw-slot i{flex:0 1 92px;min-height:0;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.pw-slot i .ico{width:20px;height:20px;max-height:80%}
+.pw-slot i.d{background:var(--category)}
+.pw-slot i.d .ico{background:var(--on-accent)}
+.pw-slot i.p{box-shadow:inset 0 0 0 1.5px var(--category)}
+.pw-slot i.p .ico{background:var(--category)}
+.pw-slot i.o{border:1.5px dashed color-mix(in oklch,var(--l2) 55%,transparent)}
+#progGo:empty{display:none}
+#progGo .cta{width:100%;min-height:50px}
+/* Entwurf 4 · Trainingsbereiche folgen dem Zeitraum: Ist / Soll, im laufenden Monat oder Jahr mit Strich fuer «bis heute» */
+.area-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.area-panel .area-head h2{margin:0}
+.area-head span{flex:none;font-size:12px;color:var(--l2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.area-label>span{flex:none}
+.area-bar{position:relative}
+.area-due{position:absolute;bottom:-3px;width:2px;height:11px;margin-left:-1px;border-radius:1px;background:var(--l1);box-shadow:0 0 0 1.5px var(--card)}
+.area-state{font-size:11.5px;line-height:1.4;color:var(--l2);margin-top:6px}
+.area-state strong{color:var(--l1);font-weight:650;font-variant-numeric:tabular-nums}
+#progAreas .area-caption{margin-top:6px}
+
+/* =====================================================================
+   7 · Zwei Stile (html[data-style], Wahl in den Einstellungen). Stand Entwurf 10, JB 06.12.2026.
+   Beiden gemeinsam: die Kachel auf Heute mit einer Linie, die nach unten auslaeuft (U8), erledigt ein Doppelhaken (H20).
+   «modern»: die grosse Figur ist eine blasse Flaeche.
+   «grafisch»: die grosse Figur ist ein Umriss (SVG-Filter #formaOutline, ohne Filter bleibt sie gefuellt).
+   Alles andere ist in beiden Stilen gleich. Die Fassung mit Farbfeldern in allen Ansichten (Entwurf 8) und «Mix»
+   sind entfernt, sie liegen in den Kopien von Entwurf 8 und 9 im Archiv.
+   ===================================================================== */
+html[data-style] .hero{box-shadow:none}
+html[data-style] .hero::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(180deg,var(--category),transparent 72%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html[data-style] .hero:is(.is-choice,.is-skip,.is-rest)::after{background:linear-gradient(180deg,var(--l3),transparent 72%)}
+html[data-style] .hero.is-done{--wm-stroke:1.7}
+/* grafisch: nur die Figur aendert sich */
+html[data-style=grafisch] .hero{--wm-tone:64%}
+html[data-style=grafisch] .hero:not(.is-done) .hero-sym{filter:url(#formaOutline);color:color-mix(in srgb,var(--l2) 62%,transparent)}
+/* Einstellungen: Wahl des Stils */
+.style-pick{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--bg3)}
+.style-pick button{min-width:84px;min-height:38px;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--l2);position:relative;transition:transform .15s ease}
+.style-pick button::before{content:'';position:absolute;inset:-4px 0}
+.style-pick button[aria-pressed=true]{background:var(--card);color:var(--l1)}
+html[data-theme=light] .style-pick button[aria-pressed=true]{box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* Entwurf 11: Breite Figuren ruecken nach innen, damit am Rand der Kachel nichts abgeschnitten wird
+   (der Kopf bei HIIT, die rechte Scheibe bei Kraft). Der Wert haengt an der Groesse der Figur. */
+.hero-sym[data-fig=hiit]{--wm-shift:calc(var(--wm-size)*.15)}
+/* Entwurf 12: die eigenen Figuren fuer Pilates und Ruhetag fuellen ihr Feld fast ganz und brauchen nur wenig */
+.hero-sym:is([data-fig=pilates],[data-fig=rest]){--wm-shift:calc(var(--wm-size)*.08)}
+.hero-sym[data-fig=strength]{--wm-shift:calc(var(--wm-size)*.085)}

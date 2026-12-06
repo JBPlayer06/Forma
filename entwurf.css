@@ -1,0 +1,199 @@
+/* =====================================================================
+   FORMA ENTWURF 1 (JB 03.12.2026)
+   Teil A: neue Bausteine (App-Leiste mit Plus-Feld, App-Editor, Perioden
+           auf den Tag genau). Gelten in beiden Looks.
+   Teil B: Look «neu», also was aus dem Teach-Lektionsdesign uebernommen
+           ist. Alles haengt an html[data-look=neu] und laesst sich in den
+           Einstellungen ausschalten; dann sieht der Entwurf aus wie Forma 2.0.
+   Der Tagesbalken (.days-strip, .day-pill) wird bewusst NICHT angefasst.
+   ===================================================================== */
+
+:root{--rule:color-mix(in oklch,var(--l2) 26%,transparent);--rule-soft:color-mix(in oklch,var(--l2) 15%,transparent)}
+html[data-theme=light]{--rule:color-mix(in oklch,var(--l2) 30%,transparent);--rule-soft:color-mix(in oklch,var(--l2) 18%,transparent)}
+
+/* ---------- A1 · App-Leiste: eigene Apps, Plus-Feld, langes Druecken ---------- */
+#appDock{display:block}
+.dock-row{display:flex;gap:4px;height:66px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.dock-row::-webkit-scrollbar{display:none}
+.dock-row .app-jump{flex:1 0 44px;min-width:44px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,opacity .25s ease}
+.dock-row .app-jump img{pointer-events:none;-webkit-user-drag:none}
+.app-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+/* Plus-Feld: nur die angedeutete Aussenlinie einer App und ein Plus, sonst der Seitengrund */
+.dock-row .app-add{flex:0 0 0;min-width:0;width:0;margin-right:-4px;opacity:0;overflow:hidden;pointer-events:none;padding:0;transition:flex-grow .25s ease,flex-basis .25s ease,min-width .25s ease,margin .25s ease,opacity .25s ease}
+#appDock.editing .app-add{flex:1 0 44px;min-width:44px;width:auto;margin-right:0;opacity:1;pointer-events:auto}
+.add-tile{background:var(--bg);color:var(--l2);border:1.5px dashed color-mix(in oklch,var(--l2) 72%,transparent);border-radius:13px}
+.add-tile::after{content:none!important}
+/* Im Bearbeiten treten die vorhandenen Apps zurueck, das Plus-Feld steht vorn */
+#appDock.editing a.app-jump{opacity:.62}
+
+/* ---------- A2 · Beschriftungen, Felder, Schritte (aus dem Teach-Design) ---------- */
+.kicker{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:20px 0 9px}
+.sh-body>.kicker:first-child{margin-top:6px}
+.field-input,.field-select{height:50px;font-size:16px;border-radius:12px;border:1.5px solid var(--rule);background-color:var(--bg3);color:var(--l1);-webkit-text-fill-color:var(--l1);outline:none;transition:border-color .2s ease}
+.field-input{flex:1;min-width:0;padding:0 14px}
+.field-input::placeholder{color:var(--l2);-webkit-text-fill-color:var(--l2);opacity:.8}
+.field-input:focus,.field-select:focus,.field-input:focus-visible,.field-select:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px color-mix(in oklch,var(--blue) 24%,transparent)}
+.field-input.fixed{color:var(--l2);-webkit-text-fill-color:var(--l2)}
+.field-select{-webkit-appearance:none;appearance:none;padding:0 38px 0 14px;font-weight:550;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:15px}
+.editor-hint{font-size:13px;line-height:1.5;color:var(--l2);margin-top:9px}
+.editor-error{font-size:13px;font-weight:600;line-height:1.45;color:var(--red);margin-top:7px}
+.editor-error:empty{display:none}
+.editor-error.info{color:var(--orange)}
+.editor-steps{list-style:none;margin:0;padding:0;counter-reset:st;display:flex;flex-direction:column;gap:7px}
+.editor-steps li{counter-increment:st;display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);border-radius:12px;background:var(--bg3);font-size:13.5px;line-height:1.45}
+.editor-steps li::before{content:counter(st);flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--on-accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.editor-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--rule)}
+.editor-actions .primary-action,.editor-actions .secondary-action{width:100%;flex:none;min-height:50px}
+.editor-actions .primary-action{background:var(--blue)}
+.tertiary-action{min-height:44px;font-size:14px;font-weight:600;color:var(--l2)}
+.tertiary-action.danger{color:var(--red)}
+
+/* ---------- A3 · App-Editor: Bild-Felder, Name mit Kopiersymbol, Ausschnitt ---------- */
+.icon-slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.icon-slot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 4px;border-radius:16px;border:1px solid var(--rule)}
+/* Jede Variante liegt auf ihrem eigenen Grund, egal welcher Modus gerade laeuft */
+.icon-slot.dark{background:#000;color:#f5f5f7;--slot-link:#6eb5f7}
+.icon-slot.light{background:#f2f2f7;color:#1c1c1e;--slot-link:#0060df}
+.slot-pick{width:76px;height:76px;border-radius:22.5%;display:flex;align-items:center;justify-content:center;overflow:hidden;color:inherit;border:1.5px dashed color-mix(in srgb,currentColor 55%,transparent);transition:transform .2s ease}
+.slot-pick:active{transform:scale(1.05)}
+.slot-pick.filled{border-color:transparent}
+.slot-pick img{width:100%;height:100%;object-fit:cover;display:block}
+.slot-pick img.builtin{opacity:.5}
+.slot-label{font-size:12px;font-weight:650}
+.slot-tools{display:flex;gap:16px;min-height:44px;align-items:center}
+.slot-link{min-height:44px;font-size:13px;font-weight:600;color:var(--slot-link)}
+.name-row{display:flex;gap:10px;align-items:center;position:relative}
+.copy-btn{flex:none;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in oklch,var(--blue) 16%,transparent);color:var(--blue);transition:transform .2s ease,background .2s ease,color .2s ease}
+.copy-btn:active{transform:scale(1.05)}
+.copy-btn.done{background:color-mix(in oklch,var(--green) 18%,transparent);color:var(--green)}
+.copy-btn.pulse-once{animation:copyNudge .25s ease 2}
+@keyframes copyNudge{50%{transform:scale(1.12)}}
+.crop-hint{font-size:13px;line-height:1.5;color:var(--l2);margin:4px 0 14px}
+.crop-view{position:relative;width:min(100%,320px);aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:14px;background:#000;touch-action:none;cursor:grab}
+.crop-img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.crop-frame{position:absolute;inset:0;border-radius:22.5%;box-shadow:0 0 0 999px rgba(0,0,0,.58);outline:1.5px dashed rgba(255,255,255,.9);outline-offset:-1.5px;pointer-events:none}
+.crop-zoom{display:flex;align-items:center;gap:12px;width:min(100%,320px);margin:14px auto 0;font-size:13px;color:var(--l2)}
+.crop-zoom input{flex:1;min-width:0;height:44px;accent-color:var(--blue)}
+
+/* ---------- A4 · Perioden auf den Tag genau ---------- */
+.date-fields{display:flex;gap:10px}
+.date-fields .day{flex:0 0 104px}
+.date-fields .month{flex:1;min-width:0}
+.period-preview{margin:18px 0 14px;font-size:15px;font-weight:650;text-align:center}
+.period-notes p{position:relative;font-size:13px;line-height:1.5;color:var(--l2);margin-top:7px;padding-left:15px}
+.period-notes p::before{content:'';position:absolute;left:1px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.period-body .primary-btn{margin-top:18px}
+.yearband{margin:4px 0 12px}
+.yb-track{position:relative}
+.yb-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg3)}
+.yb-seg{display:block;flex-basis:0;min-width:0;transition:opacity .2s ease}
+.yb-seg+.yb-seg{box-shadow:inset 1.5px 0 0 var(--bg2)}
+.yb-seg.kraft{background:var(--orange)}
+.yb-seg.cardio{background:var(--green)}
+.yb-seg.clash{background:var(--red)}
+.yb-seg.gap{background:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in oklch,var(--red) 75%,transparent) 3px 5px)}
+.yb-bar.has-mark .yb-seg:not(.mark):not(.gap):not(.clash){opacity:.34}
+.yb-now{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--l1)}
+.yb-ticks{display:flex;margin-top:6px;font-size:10px;font-weight:600;color:var(--l2)}
+.yb-ticks span{flex-basis:0;min-width:0;text-align:center}
+
+/* ---------- A5 · Entwurf 2: Kachel, Regler, Profilbild ---------- */
+/* Sportsymbol steht links vom Trainingsnamen und ist kein Knopf mehr */
+.training-heading{justify-content:flex-start;gap:16px}
+.training-heading .training-copy{flex:1}
+
+/* Segment-Regler mit gleitender, ziehbarer Pille (wie die Tab-Bar) */
+.seg-drag{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.seg-drag>button{position:relative;z-index:1}
+.seg-drag>button.on,html[data-theme=light] .seg-drag>button.on{background:transparent;box-shadow:none}
+.seg-ind{position:absolute;left:0;top:3px;bottom:3px;width:0;z-index:0;border-radius:10px;background:var(--card);pointer-events:none;transition:transform .25s ease,width .25s ease}
+.cal-seg>.seg-ind{top:2px;bottom:2px;border-radius:7px;background:var(--bg3)}
+html[data-theme=light] .seg-ind{box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme=light] .cal-seg>.seg-ind{background:#fff}
+.seg-ind.no-anim,.seg-drag.is-dragging>.seg-ind{transition:none}
+/* beim Ziehen zeigt die Schrift schon an, wo die Pille einrastet */
+.pseg.is-dragging>button{color:var(--l2);font-weight:inherit}
+.pseg.is-dragging>button.near{color:var(--l1);font-weight:600}
+
+/* Knopf oben rechts: Personen-Symbol im Grau des frueheren Zahnrads, mit Profilbild das Foto */
+#settingsBtn{overflow:hidden}
+#settingsBtn img,.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+#settingsBtn.has-photo{padding:0}
+.profile-card{display:flex;align-items:center;gap:16px;padding:14px;margin:2px 0 16px;border:1px solid var(--rule);border-radius:16px;background:var(--bg3)}
+.profile-avatar{flex:none;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg2);color:var(--l2);border:1.5px dashed color-mix(in oklch,var(--l2) 60%,transparent);transition:transform .2s ease}
+.profile-avatar.has-photo{border-color:transparent}
+.profile-avatar:active{transform:scale(1.05)}
+.profile-copy{flex:1;min-width:0}
+.profile-copy strong{display:block;font-size:16px;font-weight:650}
+.profile-copy small{display:block;font-size:12.5px;line-height:1.45;color:var(--l2);margin-top:3px}
+.profile-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.profile-actions .secondary-action{min-height:44px;padding:8px 16px}
+.crop.round .crop-view{border-radius:14px}
+.crop.round .crop-frame{border-radius:50%}
+
+/* =====================================================================
+   Teil B · LOOK «NEU»: was aus dem Teach-Design kommt
+   1. Kanten: eine ruhige, gleichmaessige Haarlinie statt der Schimmerkante,
+      die unten heller ist als oben. Etwas kleinere, einheitliche Radien.
+   2. Knoepfe: flach und satt gefuellt (Hauptknopf), getoent mit farbiger
+      Schrift (Nebenknopf), neutral mit Rand (dritte Stufe). Fett beschriftet.
+   3. Kleine Beschriftungen als Versal-Zeile, Status als Pille.
+   4. Gestrichelte Trennlinie vor den Nebenaktionen.
+   ===================================================================== */
+html[data-look=neu]{--r-card:18px;--r-btn:12px}
+
+/* B1 · Kanten */
+html[data-look=neu] :is(.training-card,.phase-row,.activity-panel,.area-panel,.pseg,.primary-action,.skip-action,.secondary-action,.sport-symbol,.lbtn,#settingsBtn,.x-btn,.fp-plus,.confirm-btn,.wcard,.rem-btn,.circle-btn)::after,
+html[data-look=neu] :is(#tabbar,#plusFab)::before{content:none}
+html[data-look=neu] :is(.training-card,.phase-row,.activity-panel,.area-panel),html[data-look=neu] #weekList .wcard{border:1px solid var(--rule);border-radius:var(--r-card)}
+html[data-look=neu] .phase-row{border-radius:14px}
+html[data-look=neu][data-theme=light] :is(.training-card,.phase-row,.activity-panel,.area-panel),html[data-look=neu][data-theme=light] #weekList .wcard{box-shadow:0 1px 3px rgba(0,0,0,.04)}
+/* Tab-Bar und Plus-Knopf: Linie als innerer Schatten, damit die Originalmasse (59.5 px, Pille 2.5 px Rand) exakt bleiben */
+html[data-look=neu] :is(#tabbar,#plusFab){box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 0 0 1px var(--rule)}
+html[data-look=neu][data-theme=light] :is(#tabbar,#plusFab){box-shadow:0 8px 24px rgba(0,0,0,.14),inset 0 0 0 1px var(--rule)}
+html[data-look=neu] #settingsBtn{border:1px solid var(--rule)}
+html[data-look=neu] .x-btn{box-shadow:inset 0 0 0 1px var(--rule)}
+html[data-look=neu] .dock-row a.app-jump .lbtn{box-shadow:0 0 0 1px var(--rule-soft)}
+html[data-look=neu] #trainingDialog{border-radius:22px;border:1px solid var(--rule)}
+html[data-look=neu] .set-group,html[data-look=neu] .plan-options{border-radius:14px;border:1px solid var(--rule-soft)}
+html[data-look=neu] .pseg{border-radius:12px;border:1px solid var(--rule-soft)}
+html[data-look=neu] .pseg button{border-radius:9px}
+html[data-look=neu] .pseg>.seg-ind{border-radius:9px}
+html[data-look=neu] .picker-trigger{border-radius:12px;border:1.5px solid var(--rule)}
+html[data-look=neu] .picker-options{border-radius:14px}
+html[data-look=neu] .phase-icon{border-radius:9px}
+html[data-look=neu] .warnbox{border-radius:12px}
+
+/* B2 · Knoepfe */
+html[data-look=neu] :is(.primary-action,.secondary-action,.skip-action){border-radius:var(--r-btn);transition:transform .2s ease,filter .2s ease}
+html[data-look=neu] .primary-action{font-weight:700;font-size:15px;letter-spacing:-.1px}
+html[data-look=neu] .primary-action:active{filter:brightness(.92)}
+html[data-look=neu] .secondary-action{background:color-mix(in oklch,var(--blue) 15%,transparent);color:var(--blue);font-weight:700}
+html[data-look=neu] .secondary-action:active{background:color-mix(in oklch,var(--blue) 24%,transparent)}
+html[data-look=neu] .skip-action{background:transparent;border:1.5px solid var(--rule);color:var(--l2)}
+html[data-look=neu] .skip-action:active{background:var(--bg3)}
+html[data-look=neu] .primary-btn{border-radius:var(--r-btn);font-weight:700;color:var(--on-accent)}
+html[data-look=neu] .ghost-btn{border-radius:var(--r-btn);border:1.5px solid var(--rule)}
+html[data-look=neu] .training-extras button{font-weight:650}
+html[data-look=neu] .training-choice-list .choice-option{border-radius:12px;border:1.5px solid var(--rule-soft)}
+html[data-look=neu] .training-choice-list .choice-option[aria-pressed=true]{border-color:var(--blue);background:color-mix(in oklch,var(--blue) 12%,transparent)}
+html[data-look=neu] .form-field input,html[data-look=neu] .form-field textarea{border:1.5px solid var(--rule);border-radius:12px}
+html[data-look=neu] .form-field input:focus,html[data-look=neu] .form-field textarea:focus{outline:none;border-color:var(--blue)}
+
+/* B3 · Beschriftungen und Status */
+html[data-look=neu] .training-topline>span:first-child,
+html[data-look=neu] .progress-eyebrow,
+html[data-look=neu] .picker-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+html[data-look=neu] .training-topline>span:first-child{color:var(--category,var(--l2))}
+html[data-look=neu] .progress-eyebrow{color:var(--blue)}
+html[data-look=neu] .training-status{padding:4px 10px;border-radius:999px;border:1px solid var(--rule);font-size:11px;font-weight:650;line-height:1.3}
+html[data-look=neu] .training-status.done{border-color:transparent;background:color-mix(in oklch,var(--green) 16%,transparent)}
+html[data-look=neu] .training-status.skip{border-style:dashed}
+
+/* B4 · gestrichelte Trennlinien vor Nebenaktionen */
+html[data-look=neu] .training-day-body .dialog-tools{border-top:1px dashed var(--rule)}
+html[data-look=neu] .training-day-body .dialog-tools button{border-bottom:1px dashed var(--rule)}
+html[data-look=neu] .training-day-body .dialog-unit+.dialog-unit{border-top:1px solid var(--rule)}
+html[data-look=neu] .wrow+.wrow{border-top-color:var(--rule-soft)}
+
+@media(prefers-reduced-motion:reduce){.dock-row .app-add,.copy-btn.pulse-once{transition:none;animation:none}}

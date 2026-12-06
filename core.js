@@ -5,6 +5,8 @@
    plus JB-Feedback vom 2026-07-04 (Auto-Flip, Pflicht-Erinnerung,
    Vollbild-Bibliothek, getönte Abhak-Knöpfe).
    Single-File-PWA, nur für JB. Speicher: forma_v2_* (V4 unangetastet)
+   ENTWURF 1 (03.12.2026): separate Kopie von Forma 2.0 Build 16 mit eigenem
+   Speicher forma_v21e_*. Neu: Perioden auf den Tag genau.
    ===================================================================== */
 
 /* Handy-Vorschau: ?frame=1 simuliert die iPhone-Schutzbereiche (Statusleiste, Home-Balken) */
@@ -47,7 +49,7 @@ const TR = {
   cycle:    { name:'Indoorbike', cat:'cardio', icon:'figure.indoor.cycle',                    ntc:false },
   strength: { name:'Kraft',      cat:'kraft',  icon:'figure.strengthtraining.traditional',    ntc:true  },
   hiit:     { name:'HIIT',       cat:'kraft',  icon:'figure.highintensity.intervaltraining',  ntc:true  },
-  pilates:  { name:'Pilates',    cat:'kraft',  icon:'figure.highintensity.intervaltraining',  ntc:true  },
+  pilates:  { name:'Pilates',    cat:'kraft',  icon:'figure.pilates',                         ntc:true  },
   yoga:     { name:'Yoga',       cat:'flex',   icon:'figure.flexibility',                     ntc:true  },
   /* Build 13 (JB 30.09.): Schwimmen ist dabei, an Wahltagen aber erst nach
      dem Einschalten in den Einstellungen waehlbar (poolOff) */
@@ -85,13 +87,32 @@ const DAY_SHORT  = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const MONTH_NAMES = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 
 /* ---------- Speicher (Spec 13) ---------- */
+/* Entwurf 1 (JB 03.12.2026): Der Entwurf speichert unter eigenen Schluesseln
+   (forma_v21e_*). Forma 2.0 (forma_v2_*) wird nie beschrieben. */
 const K = {
-  plan:  'forma_v2_plan',
-  week:  'forma_v2_week',
-  prefs: 'forma_v2_prefs',
-  lib:   'forma_v2_lib_custom',
-  hist:  'forma_v2_hist'   /* 08-01: Langzeit-Historie je Kalendertag */
+  plan:  'forma_v21e_plan',
+  week:  'forma_v21e_week',
+  prefs: 'forma_v21e_prefs',
+  lib:   'forma_v21e_lib_custom',
+  hist:  'forma_v21e_hist'   /* 08-01: Langzeit-Historie je Kalendertag */
 };
+const K_APPS = 'forma_v21e_apps';     /* eigene App-Verknuepfungen samt Bildern */
+const K_SEED = 'forma_v21e_seeded';   /* merkt, dass die Erstuebernahme gelaufen ist */
+/* Erster Start: Liegt im selben Browser ein Forma-2.0-Stand, wird er EINMAL als
+   Startpunkt kopiert (nur gelesen). Danach laufen beide Staende getrennt. */
+(function seedFromForma20(){
+  try {
+    if (localStorage.getItem(K_SEED)) return;
+    const hasOwn = Object.values(K).some(k => localStorage.getItem(k) !== null);
+    if (!hasOwn){
+      for (const k of Object.values(K)){
+        const v = localStorage.getItem(k.replace('forma_v21e_', 'forma_v2_'));
+        if (v !== null) localStorage.setItem(k, v);
+      }
+    }
+    localStorage.setItem(K_SEED, '1');
+  } catch(e){}
+})();
 function loadJSON(key, fallback){
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
   catch(e){ return fallback; }
@@ -143,62 +164,67 @@ let plan = loadJSON(K.plan, null);
 if (!validPlanShape(plan)) plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
 function savePlan(){ saveJSON(K.plan, plan); }
 
-function monthInPeriod(m, p){
-  return p.from <= p.to ? (m >= p.from && m <= p.to) : (m >= p.from || m <= p.to);
+/* Entwurf 1 (JB 03.12.2026): Perioden auf den Tag genau. Die Rechnung liegt in
+   model.js (FormaModel), damit sie ohne Browser pruefbar ist. */
+function phaseForDate(d){
+  return FormaModel.phaseOn(plan, DEFAULT_PLAN, d.getMonth() + 1, d.getDate());
 }
-function phaseForMonth(m){
-  for (const ph of ['kraft','cardio']){
-    for (const p of plan[ph].periods){ if (monthInPeriod(m, p)) return ph; }
+function dayMonth(x, short){
+  const n = MONTH_NAMES[x.m - 1];
+  return x.d + '. ' + (short ? n.slice(0,3) : n);
+}
+/* «Dezember bis Februar» bei ganzen Monaten, sonst «8. Dezember bis 14. Februar» */
+function periodSpanText(p, short){
+  const st = FormaModel.periodStart(p), en = FormaModel.periodEnd(p);
+  const name = m => short ? MONTH_NAMES[m - 1].slice(0,3) : MONTH_NAMES[m - 1];
+  const glue = short ? ' – ' : ' bis ';
+  if (FormaModel.wholeMonths(p)) return name(st.m) + glue + name(en.m);
+  return dayMonth(st, short) + glue + dayMonth(en, short);
+}
+/* Luecke oder Doppelbelegung in Worten: «14. März», «1. bis 14. März», «März» */
+function rangeText(r){
+  if (r.days === 1) return dayMonth(r.from);
+  if (r.from.m === r.to.m && r.from.d <= r.to.d){
+    if (r.from.d === 1 && r.to.d === FormaModel.daysIn(r.to.m)) return MONTH_NAMES[r.to.m - 1];
+    return r.from.d + '. bis ' + dayMonth(r.to);
   }
-  for (const ph of ['kraft','cardio']){
-    for (const p of DEFAULT_PLAN[ph].periods){ if (monthInPeriod(m, p)) return ph; }
-  }
-  return 'kraft';
+  return dayMonth(r.from) + ' bis ' + dayMonth(r.to);
 }
 function validatePeriods(pl){
-  const cover = {};
-  for (const ph of ['kraft','cardio']){
-    for (const p of pl[ph].periods){
-      for (let m = 1; m <= 12; m++){
-        if (monthInPeriod(m, p)){ cover[m] = (cover[m] || 0) + 1; }
-      }
-    }
-  }
-  const missing = [], overlap = [];
-  for (let m = 1; m <= 12; m++){
-    if (!cover[m]) missing.push(MONTH_NAMES[m-1]);
-    else if (cover[m] > 1) overlap.push(MONTH_NAMES[m-1]);
-  }
-  return { ok: !missing.length && !overlap.length, missing, overlap };
+  const c = FormaModel.coverage(pl);
+  return { ok: c.ok, missing: c.missing.map(rangeText), overlap: c.overlap.map(rangeText) };
 }
-function currentPhase(){ return phaseForMonth(today().getMonth() + 1); }
+function currentPhase(){ return phaseForDate(today()); }
 
 /* ---------- Phasen-Nummerierung (JB 07-31) ----------
    Der Plan hat zwei Phasen-ARTEN (Kraft, Cardio) mit je zwei Perioden, zusammen
    also vier Phasen im Jahr. Gezaehlt wird ab Jahresbeginn: Die Periode, die den
-   Januar enthaelt, ist Phase 1, danach im Kalenderlauf weiter. Damit stimmt die
+   1. Januar enthaelt, ist Phase 1, danach im Kalenderlauf weiter. Damit stimmt die
    Nummer auch, wenn JB die Perioden im Plan-Editor verschiebt. */
-function phaseList(){
+function phaseList(pl){
+  const src = pl || plan;
   const ps = [];
   for (const ph of ['kraft','cardio'])
-    for (const p of plan[ph].periods) ps.push({ ph, from:p.from, to:p.to });
+    src[ph].periods.forEach((p, pi) => ps.push({ ph, pi, p }));
   if (!ps.length) return [];
-  let start = ps.find(p => monthInPeriod(1, p));
-  if (!start) start = ps.slice().sort((a,b) => a.from - b.from)[0];
-  const off = m => (m - start.from + 12) % 12;
-  return ps.slice().sort((a,b) => off(a.from) - off(b.from));
+  const startOf = x => { const st = FormaModel.periodStart(x.p); return FormaModel.dayOfYear(st.m, st.d); };
+  let first = ps.find(x => FormaModel.dayInPeriod(1, 1, x.p));
+  if (!first) first = ps.slice().sort((a,b) => startOf(a) - startOf(b))[0];
+  const base = startOf(first);
+  const off = x => (startOf(x) - base + 365) % 365;
+  return ps.slice().sort((a,b) => off(a) - off(b));
 }
 function currentPhaseInfo(){
-  const m = today().getMonth() + 1;
+  const t = today(), m = t.getMonth() + 1, d = t.getDate();
   const list = phaseList();
-  const idx = list.findIndex(p => monthInPeriod(m, p));
+  const idx = list.findIndex(x => FormaModel.dayInPeriod(m, d, x.p));
   if (idx < 0) return { num:null, total:list.length, label:CATS[currentPhase()].label, span:'' };
-  const p = list[idx];
+  const x = list[idx];
   return {
     num: idx + 1,
     total: list.length,
-    label: CATS[p.ph].label,
-    span: MONTH_NAMES[p.from - 1] + ' bis ' + MONTH_NAMES[p.to - 1]
+    label: CATS[x.ph].label,
+    span: periodSpanText(x.p)
   };
 }
 /* Wochen-Batterie: ein Segment je Wochentag. Trainiert = sattes Gruen,
@@ -217,10 +243,14 @@ if (!validWeekShape(week)) week = null; /* ensureWeek() legt dann neu an */
 let unitSeq = 1;
 
 function newWeek(){
+  /* Entwurf 1: Jeder Wochentag nimmt die Vorlage der Phase, die an SEINEM Datum
+     gilt. Wechselt die Phase mitten in der Woche, wechselt die Vorlage am selben Tag. */
   const ph = currentPhase();
+  const monday = mondayOf(today());
   const days = [];
   for (let i = 0; i < 7; i++){
-    const def = plan[ph].days[i];
+    const date = new Date(monday); date.setDate(monday.getDate() + i);
+    const def = plan[phaseForDate(date)].days[i];
     const u = { id: 'u' + (unitSeq++), origDay: i };
     if (typeof def === 'string' && def.indexOf('choice') === 0){
       u.kind = 'choice';
@@ -344,6 +374,8 @@ if (prefs.theme !== 'light') prefs.theme = 'dark';
 if (prefs.choicePool !== undefined && !Array.isArray(prefs.choicePool)) delete prefs.choicePool;
 function applyTheme(){
   document.documentElement.dataset.theme = prefs.theme;
+  /* Entwurf 1: «neu» = Kanten und Knoepfe nach dem Teach-Design, «alt» = wie Forma 2.0 */
+  document.documentElement.dataset.look = prefs.look === 'alt' ? 'alt' : 'neu';
   saveJSON(K.prefs, prefs);
 }
 applyTheme();
@@ -1730,7 +1762,7 @@ function planDayLabel(def){
   return { name: tr.name, icon: tr.icon, cls: CATS[tr.cat].icoCls };
 }
 function periodLabel(p){
-  return MONTH_NAMES[p.from - 1].slice(0,3) + ' – ' + MONTH_NAMES[p.to - 1].slice(0,3);
+  return periodSpanText(p, true);
 }
 
 /* =====================================================================
@@ -1744,8 +1776,10 @@ function periodLabel(p){
      den Kurzbefehl «Forma Backup», der die Datei ohne Rueckfrage ueberschreibt.
    Der Dateiname ist bewusst fix, sonst funktioniert das Ersetzen nicht.
    ===================================================================== */
-const BACKUP_NAME = 'Forma-2.0-Backup.json';
-const SHORTCUT_NAME = 'Forma 2.0 Backup';
+/* Entwurf 1: eigene Namen, damit weder die echte Sicherungsdatei noch der echte
+   Kurzbefehl «Forma 2.0 Backup» je mit Entwurfsdaten ueberschrieben werden. */
+const BACKUP_NAME = 'Forma-Entwurf-Backup.json';
+const SHORTCUT_NAME = 'Forma Entwurf Backup';
 
 function buildBackup(){
   return JSON.stringify({
@@ -1756,7 +1790,9 @@ function buildBackup(){
     week: week,
     prefs: prefs,
     lib: customLib,
-    hist: hist
+    hist: hist,
+    apps: (typeof customApps !== 'undefined' && customApps.length) ? customApps : undefined,
+    profile: (typeof profileImage !== 'undefined' && profileImage) ? profileImage : undefined
   }, null, 1);
 }
 function markBackupDone(){
@@ -1923,7 +1959,7 @@ function renderSettings(body){
   wNote.textContent = 'Diese Trainings stehen an jedem Wahltag zur Auswahl. Mindestens eines bleibt aktiv.';
   body.appendChild(wNote);
 
-  const c3 = document.createElement('div'); c3.className = 'set-cap'; c3.textContent = 'Perioden (Monate pro Phase)';
+  const c3 = document.createElement('div'); c3.className = 'set-cap'; c3.textContent = 'Perioden (auf den Tag genau)';
   body.appendChild(c3);
   const v = validatePeriods(plan);
   if (!v.ok){
@@ -1934,6 +1970,7 @@ function renderSettings(body){
     warn.textContent = msg;
     body.appendChild(warn);
   }
+  body.appendChild(yearBand(plan));
   const g3 = document.createElement('div'); g3.className = 'set-group';
   for (const ph of ['kraft','cardio']){
     plan[ph].periods.forEach((p, pi) => {
@@ -1962,7 +1999,7 @@ function renderSettings(body){
   gB.appendChild(bShare);
 
   const bCut = document.createElement('div'); bCut.className = 'set-row tappable';
-  const bCutL = document.createElement('div'); bCutL.className = 'lab'; bCutL.textContent = 'An «Forma 2.0 Backup» senden';
+  const bCutL = document.createElement('div'); bCutL.className = 'lab'; bCutL.textContent = 'An «' + SHORTCUT_NAME + '» senden';
   bCut.appendChild(bCutL);
   bCut.onclick = () => sendBackupToShortcut();
   gB.appendChild(bCut);
@@ -2015,9 +2052,11 @@ function renderSettings(body){
   rd.appendChild(rdl);
   rd.onclick = async () => {
     const ok = await confirmDialog('Alle Daten löschen?',
-      'Plan, Woche, Trainings-Historie, eigene Übungen und Einstellungen dieser App werden gelöscht (nur Forma 2.0; die ursprüngliche Forma-App bleibt unberührt). Vorher sichern, wenn du die Historie behalten willst.', 'Alles löschen', true);
+      'Plan, Woche, Trainings-Historie, eigene Übungen, eigene App-Verknüpfungen, Profilbild und Einstellungen werden gelöscht (nur im Entwurf; Forma 2.0 bleibt unberührt). Vorher sichern, wenn du die Historie behalten willst.', 'Alles löschen', true);
     if (!ok) return;
     Object.values(K).forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+    if (typeof resetApps === 'function') resetApps(); /* Entwurf 1: eigene App-Verknuepfungen */
+    if (typeof resetProfile === 'function') resetProfile(); /* Entwurf 2: Profilbild */
     plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
     prefs = { theme:'dark', autoCompletePast:false }; applyTheme();
     customLib = { cardio:[], kraft:[], flex:[] };
@@ -2033,7 +2072,7 @@ function renderSettings(body){
 
   const note = document.createElement('div'); note.className = 'pl-none';
   note.style.padding = '12px 2px 6px';
-  note.textContent = 'Änderungen an Vorlage und Perioden greifen ab der nächsten Woche; die laufende Woche behält ihren Stand.';
+  note.textContent = 'Änderungen an Vorlage und Perioden greifen ab der nächsten Woche; die laufende Woche behält ihren Stand. Wechselt die Phase mitten in einer Woche, gilt die neue Vorlage ab genau diesem Tag.';
   body.appendChild(note);
 
   /* Versionszeile: zeigt, welcher Stand wirklich laeuft (Cache-Diagnose) */
@@ -2087,36 +2126,141 @@ function openDayPicker(ph, dayIdx){
   body.appendChild(conf);
 }
 
-/* Perioden-Editor: von/bis Monat über zwei Räder; X links = zurück */
+/* =====================================================================
+   PERIODEN AUF DEN TAG GENAU (Entwurf 1, JB 03.12.2026)
+   Von und Bis je mit Tag und Monat. Das Jahresband zeigt alle vier Perioden
+   auf einen Blick, Luecken und Doppelbelegungen fallen sofort auf.
+   ===================================================================== */
+function yearBand(pl, mark){
+  const owner = new Array(366).fill(null);
+  for (const ph of ['kraft','cardio']) pl[ph].periods.forEach((p, pi) => {
+    const st = FormaModel.periodStart(p), a = FormaModel.dayOfYear(st.m, st.d), len = FormaModel.periodLength(p);
+    for (let i = 0; i < len; i++){
+      const n = (a - 1 + i) % 365 + 1;
+      owner[n] = owner[n] === null ? ph + ':' + pi : 'x';
+    }
+  });
+  const wrap = document.createElement('div'); wrap.className = 'yearband';
+  const bar = document.createElement('div'); bar.className = 'yb-bar' + (mark ? ' has-mark' : '');
+  let start = 1;
+  for (let n = 2; n <= 366; n++){
+    if (n === 366 || owner[n] !== owner[start]){
+      const o = owner[start];
+      const seg = document.createElement('i');
+      seg.className = 'yb-seg ' + (o === null ? 'gap' : o === 'x' ? 'clash' : o.split(':')[0]) + (mark && o === mark ? ' mark' : '');
+      seg.style.flexGrow = n - start;
+      bar.appendChild(seg);
+      start = n;
+    }
+  }
+  const t = today(), now = document.createElement('b'); now.className = 'yb-now';
+  now.style.left = ((FormaModel.dayOfYear(t.getMonth() + 1, t.getDate()) - .5) / 365 * 100) + '%';
+  const track = document.createElement('div'); track.className = 'yb-track';
+  track.appendChild(bar); track.appendChild(now);
+  wrap.appendChild(track);
+  const ticks = document.createElement('div'); ticks.className = 'yb-ticks'; ticks.setAttribute('aria-hidden','true');
+  MONTH_NAMES.forEach((mn, i) => {
+    const sp = document.createElement('span'); sp.textContent = mn.charAt(0);
+    sp.style.flexGrow = FormaModel.daysIn(i + 1); ticks.appendChild(sp);
+  });
+  wrap.appendChild(ticks);
+  wrap.setAttribute('role','img');
+  wrap.setAttribute('aria-label', 'Jahresübersicht der Phasen: ' +
+    phaseList(pl).map(x => PHASE_LABEL[x.ph] + ' ' + periodSpanText(x.p)).join(', '));
+  return wrap;
+}
+/* Ganze Monate bleiben im alten Format {from,to}; nur abweichende Tage werden notiert */
+function cleanPeriod(st, en){
+  const p = { from: st.m, to: en.m };
+  if (st.d !== 1) p.fd = st.d;
+  if (en.d !== FormaModel.daysIn(en.m)) p.td = en.d;
+  return p;
+}
+function periodName(x){ return PHASE_LABEL[x.ph] + ' · Periode ' + (x.pi + 1); }
+/* Nachbarn mitziehen: Der Nachfolger beginnt am Tag nach dem neuen Ende, der
+   Vorgaenger endet am Tag vor dem neuen Start. Wuerde ein Nachbar dabei ganz
+   verschwinden, bleibt er stehen und die Abdeckungs-Warnung meldet den Konflikt. */
+function adjustNeighbours(test, ph, pi){
+  const order = phaseList(plan), n = order.length, notes = [];
+  if (n < 2) return notes;
+  const k = order.findIndex(x => x.ph === ph && x.pi === pi);
+  if (k < 0) return notes;
+  const doy = x => FormaModel.dayOfYear(x.m, x.d);
+  const same = (a, b) => a.m === b.m && a.d === b.d;
+  const cur = test[ph].periods[pi];
+  const st = FormaModel.periodStart(cur), en = FormaModel.periodEnd(cur), len = FormaModel.periodLength(cur);
+  const nx = order[(k + 1) % n], nxP = test[nx.ph].periods[nx.pi];
+  const nxStart = FormaModel.periodStart(nxP), nxEnd = FormaModel.periodEnd(nxP);
+  if (len <= (doy(nxEnd) - doy(st) + 365) % 365){
+    const ns = FormaModel.shiftDay(en, 1);
+    if (!same(ns, nxStart)){
+      test[nx.ph].periods[nx.pi] = cleanPeriod(ns, nxEnd);
+      notes.push(periodName(nx) + ' beginnt neu am ' + dayMonth(ns) + '.');
+    }
+  }
+  const pv = order[(k - 1 + n) % n], pvP = test[pv.ph].periods[pv.pi];
+  const pvStart = FormaModel.periodStart(pvP), pvEnd = FormaModel.periodEnd(pvP);
+  if (len <= (doy(en) - doy(pvStart) + 365) % 365){
+    const pe = FormaModel.shiftDay(st, -1);
+    if (!same(pe, pvEnd)){
+      test[pv.ph].periods[pv.pi] = cleanPeriod(pvStart, pe);
+      notes.push(periodName(pv) + ' endet neu am ' + dayMonth(pe) + '.');
+    }
+  }
+  return notes;
+}
 function openPeriodPicker(ph, pi){
   sheet.innerHTML = '';
   const grab = document.createElement('div'); grab.className = 'sh-grab'; sheet.appendChild(grab);
   sheet.appendChild(sheetHead(PHASE_LABEL[ph] + ' · Periode ' + (pi + 1), backToSettings));
-  const body = sheetBody(); sheet.appendChild(body);
+  const body = sheetBody(); body.classList.add('period-body'); sheet.appendChild(body);
 
   const p = plan[ph].periods[pi];
-  let selFrom = p.from, selTo = p.to;
+  let st = FormaModel.periodStart(p), en = FormaModel.periodEnd(p);
+  let follow = prefs.periodFollow !== false;
 
-  const wrap = document.createElement('div'); wrap.className = 'periodrow-wheels';
-  wrap.appendChild(monthWheel('Von', selFrom, v => { selFrom = v; preview(); }));
-  wrap.appendChild(monthWheel('Bis', selTo, v => { selTo = v; preview(); }));
-  body.appendChild(wrap);
+  const bandSlot = document.createElement('div'); body.appendChild(bandSlot);
+  body.appendChild(dateRow('Von', st, v => { st = v; preview(); }, false));
+  body.appendChild(dateRow('Bis', en, v => { en = v; preview(); }, true));
 
-  const prev = document.createElement('div'); prev.className = 'pl-none'; prev.style.textAlign = 'center';
+  const prev = document.createElement('p'); prev.className = 'period-preview';
+  prev.setAttribute('aria-live','polite');
   body.appendChild(prev);
+
+  const fg = document.createElement('div'); fg.className = 'set-group';
+  const fr = document.createElement('div'); fr.className = 'set-row';
+  const fl = document.createElement('div'); fl.className = 'lab'; fl.textContent = 'Angrenzende Perioden mitziehen';
+  const fs = document.createElement('button'); fs.className = 'switch' + (follow ? ' on' : '');
+  fs.setAttribute('role','switch'); fs.setAttribute('aria-checked', String(follow));
+  fs.setAttribute('aria-label','Angrenzende Perioden mitziehen');
+  fs.onclick = () => {
+    follow = !follow; prefs.periodFollow = follow; saveJSON(K.prefs, prefs);
+    fs.classList.toggle('on', follow); fs.setAttribute('aria-checked', String(follow));
+    preview();
+  };
+  fr.appendChild(fl); fr.appendChild(fs); fg.appendChild(fr); body.appendChild(fg);
+
+  const notesBox = document.createElement('div'); notesBox.className = 'period-notes'; body.appendChild(notesBox);
   const warn = document.createElement('div'); body.appendChild(warn);
 
-  function preview(){
-    prev.textContent = MONTH_NAMES[selFrom-1] + ' bis ' + MONTH_NAMES[selTo-1];
+  function build(){
     const test = JSON.parse(JSON.stringify(plan));
-    test[ph].periods[pi] = { from:selFrom, to:selTo };
-    const v = validatePeriods(test);
+    test[ph].periods[pi] = cleanPeriod(st, en);
+    const notes = follow ? adjustNeighbours(test, ph, pi) : [];
+    return { test, notes, v: validatePeriods(test) };
+  }
+  function preview(){
+    const r = build(), cur = r.test[ph].periods[pi], len = FormaModel.periodLength(cur);
+    prev.textContent = dayMonth(st) + ' bis ' + dayMonth(en) + ' · ' + len + (len === 1 ? ' Tag' : ' Tage');
+    bandSlot.replaceChildren(yearBand(r.test, ph + ':' + pi));
+    notesBox.replaceChildren();
+    r.notes.forEach(text => { const li = document.createElement('p'); li.textContent = text; notesBox.appendChild(li); });
     warn.innerHTML = '';
-    if (!v.ok){
+    if (!r.v.ok){
       const w = document.createElement('div'); w.className = 'warnbox';
       let msg = 'Achtung: So decken die Perioden das Jahr nicht sauber ab.';
-      if (v.missing.length) msg += ' Ohne Phase: ' + v.missing.join(', ') + '.';
-      if (v.overlap.length) msg += ' Doppelt: ' + v.overlap.join(', ') + '.';
+      if (r.v.missing.length) msg += ' Ohne Phase: ' + r.v.missing.join(', ') + '.';
+      if (r.v.overlap.length) msg += ' Doppelt: ' + r.v.overlap.join(', ') + '.';
       w.textContent = msg;
       warn.appendChild(w);
     }
@@ -2126,31 +2270,51 @@ function openPeriodPicker(ph, pi){
   const save = document.createElement('button'); save.className = 'primary-btn';
   save.textContent = 'Übernehmen';
   save.onclick = async () => {
-    const test = JSON.parse(JSON.stringify(plan));
-    test[ph].periods[pi] = { from:selFrom, to:selTo };
-    const v = validatePeriods(test);
-    if (!v.ok){
+    const r = build();
+    if (!r.v.ok){
       const ok = await confirmDialog('Trotzdem übernehmen?',
-        'Die Monatsabdeckung ist unvollständig oder überlappend. Die App nutzt dann für unklare Monate die Standard-Zuordnung.',
+        'Das Jahr ist so nicht lückenlos oder doppelt belegt. Für Tage ohne Phase nutzt die App die Standard-Zuordnung.',
         'Übernehmen', false);
       if (!ok) return;
     }
-    plan[ph].periods[pi] = { from:selFrom, to:selTo };
+    for (const k of ['kraft','cardio']) plan[k].periods = r.test[k].periods;
     savePlan();
+    if (typeof refreshViews === 'function') refreshViews(); /* Phasenzeile auf Heute nachziehen */
     backToSettings();
   };
   body.appendChild(save);
 
-  function monthWheel(cap, initial, onChange){
-    const col = document.createElement('div');
-    const c = document.createElement('div'); c.className = 'pw-cap'; c.textContent = cap;
-    col.appendChild(c);
-    const entries = MONTH_NAMES.map((mn, i) => ({ k: String(i + 1), label: mn.slice(0, 3) }));
-    const wheel = buildWheel(entries, k => onChange(parseInt(k, 10)), String(initial));
-    wheel.el.setAttribute('aria-label', cap + ' Monat');
-    wheel.el.style.width = '100%';
-    col.appendChild(wheel.el);
-    return col;
+  /* Tag und Monat als zwei System-Auswahlfelder; iOS zeigt dafuer sein eigenes Rad */
+  function dateRow(cap, value, onChange, stickToEnd){
+    const wrap = document.createElement('div'); wrap.className = 'date-row';
+    const k = document.createElement('div'); k.className = 'kicker'; k.textContent = cap; wrap.appendChild(k);
+    const row = document.createElement('div'); row.className = 'date-fields';
+    const selD = document.createElement('select'); selD.className = 'field-select day';
+    selD.setAttribute('aria-label', cap + ' Tag');
+    const selM = document.createElement('select'); selM.className = 'field-select month';
+    selM.setAttribute('aria-label', cap + ' Monat');
+    MONTH_NAMES.forEach((mn, i) => {
+      const o = document.createElement('option'); o.value = i + 1; o.textContent = mn; selM.appendChild(o);
+    });
+    const cur = { m: value.m, d: value.d };
+    function fillDays(){
+      selD.innerHTML = '';
+      for (let d = 1; d <= FormaModel.daysIn(cur.m); d++){
+        const o = document.createElement('option'); o.value = d; o.textContent = d + '.'; selD.appendChild(o);
+      }
+      selD.value = cur.d;
+    }
+    selM.value = cur.m; fillDays();
+    selD.onchange = () => { cur.d = +selD.value; onChange({ m: cur.m, d: cur.d }); };
+    selM.onchange = () => {
+      /* «Bis» am Monatsende bleibt am Monatsende, sonst wird der Tag nur begrenzt */
+      const wasLast = cur.d === FormaModel.daysIn(cur.m);
+      cur.m = +selM.value;
+      cur.d = (stickToEnd && wasLast) ? FormaModel.daysIn(cur.m) : Math.min(cur.d, FormaModel.daysIn(cur.m));
+      fillDays(); onChange({ m: cur.m, d: cur.d });
+    };
+    row.appendChild(selD); row.appendChild(selM); wrap.appendChild(row);
+    return wrap;
   }
 }
 document.getElementById('settingsBtn').onclick = openSettings;
