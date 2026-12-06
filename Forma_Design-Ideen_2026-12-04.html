@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Design-Ideen</title>
+<style>
+/* Plan: dunkle Werkbank, darauf Handy-Mockups in der Sprache der App. Die Seite bleibt dunkel,
+   nur die Mockups wechseln zwischen Dunkel und Hell. Layout: je Idee eine Zeile mit Varianten. */
+:root{--page:#0a0b0e;--panel:#13151a;--line:#262a33;--ink:#f3f4f7;--ink2:#a7abb6;--ink3:#737884;--hi:#ffb13d;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--s:.72;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--ui);padding:0 0 120px}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance;letter-spacing:-.02em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hi)}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin-top:12px;max-width:16em}
+.hero p{color:var(--ink2);max-width:62ch;margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:24px}
+.switch{display:inline-flex;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.switch button{min-height:40px;padding:0 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink2)}
+.switch button[aria-pressed=true]{background:#2a2e38;color:var(--ink)}
+.bar small{color:var(--ink3);font-size:13px}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Forma · Entwurf · 4. Dezember 2026</div>
+  <h1>Warum Forma noch nicht zündet, und was ich ändern würde</h1>
+  <p>Ich bin Heute, Woche, Fortschritt und die Unterkante durchgegangen. Unten steht zuerst, was aus meiner Sicht bremst, danach kommt je Idee ein Abschnitt mit Varianten. Alles sind Mockups mit Beispieldaten, in der App ist davon nichts eingebaut.</p>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Darstellung der Mockups">
+      <button id="modeDark" aria-pressed="true">Dunkel</button><button id="modeLight" aria-pressed="false">Hell</button>
+    </div>
+    <small>App-Symbole und Sportsymbole sind hier Platzhalter. In der App bleiben deine.</small>
+  </div>
+</div></header>
+
+<style>
+/* ---------- Handy-Mockup: 390 x 844, verkleinert ueber --s ---------- */
+.ph{width:calc(390px*var(--s));height:calc(844px*var(--s));flex:none;position:relative}
+.pc{width:calc(390px*var(--s));flex:none;position:relative}
+.phone,.piece{--bg:#07080b;--card:#1c1e24;--bg3:#282b33;--l1:#f6f7f9;--l2:#a6aab4;--l3:#474a54;--rule:rgba(166,170,180,.24);
+  --green:#3ddc6f;--orange:#ffa426;--blue:#5aa8ff;--red:#ff6257;--lime:#c3ee3c;--on:#0b0d10;
+  --pill:#f6f7f9;--on-pill:#0b0d10;--pill-sh:none;--cta:#f6f7f9;--on-cta:#0b0d10;
+  --glass:rgba(42,44,52,.86);--glass-on:rgba(255,255,255,.13);--tabc:var(--blue);
+  width:390px;transform:scale(var(--s));transform-origin:0 0;position:absolute;left:0;top:0;overflow:hidden;
+  background:var(--bg);color:var(--l1);font:16px/1.3 var(--ui)}
+.phone{height:844px;border-radius:46px;box-shadow:0 0 0 1px #30333d,0 0 0 7px #101216,0 0 0 8px #2a2d36}
+.piece{border-radius:22px;box-shadow:0 0 0 1px #30333d}
+body.light .phone,body.light .piece{--bg:#f2f2f7;--card:#fff;--bg3:#e9eaf0;--l1:#111318;--l2:#666a75;--l3:#c8cbd3;--rule:rgba(60,64,75,.17);
+  --green:#1fa650;--orange:#dd7a00;--blue:#1a6fe0;--red:#d93025;--lime:#6f9a00;--on:#fff;
+  --pill:#fff;--on-pill:#111318;--pill-sh:0 4px 14px rgba(0,0,0,.14);--cta:#15171c;--on-cta:#fff;
+  --glass:rgba(255,255,255,.88);--glass-on:rgba(0,0,0,.07)}
+.phone *,.piece *{box-sizing:border-box}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding:76px 20px 0}
+.m-top h1{font-size:34px;font-weight:800;letter-spacing:-.9px;line-height:1.1}
+.m-av{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);display:grid;place-items:center;color:var(--l2)}
+.m-strip{display:grid;grid-template-columns:repeat(7,1fr);padding:16px 20px 0;text-align:center}
+.m-day{height:64px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.m-day small{font-size:11px;color:var(--l2)}.m-day b{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.m-day.now{background:var(--pill);color:var(--on-pill);box-shadow:var(--pill-sh)}.m-day.now small{color:inherit;opacity:.72}
+.m-strip.dots .m-day{height:76px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.dot.plan{opacity:.45}.dot.open{background:none;box-shadow:inset 0 0 0 1.5px var(--l3)}
+.dot.ask{background:none;box-shadow:inset 0 0 0 2px var(--orange)}
+.m-strip.fill b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.m-strip.fill .f-done b{background:var(--c);color:var(--on)}
+.m-strip.fill .f-ask b{box-shadow:inset 0 0 0 1.5px var(--orange);color:var(--orange)}
+.m-strip.fill .f-plan b{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}
+.m-strip.fill .m-day{height:72px}.m-strip.fill .m-day.now b{background:none}
+.m-line{display:flex;align-items:center;gap:12px;padding:12px 24px 0}
+.m-line div{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.m-line i{height:5px;border-radius:3px;background:var(--l3)}
+.m-line b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.m-line b span{color:var(--l2);font-weight:500}
+.m-sec{display:flex;justify-content:space-between;align-items:baseline;padding:20px 20px 12px}
+.m-sec h2{font-size:22px;font-weight:750;letter-spacing:-.4px}.m-sec a{font-size:14px;color:var(--blue)}
+.m-card{margin:0 20px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:18px;position:relative;overflow:hidden}
+.m-row{display:flex;align-items:center;gap:12px}.m-sp{flex:1}
+.m-kick{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.m-chip{font-size:11px;font-weight:650;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);color:var(--l2);white-space:nowrap}
+.m-sym{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,var(--bg3));color:var(--c)}
+.m-t{font-size:31px;font-weight:800;letter-spacing:-.8px;line-height:1.05}.m-s{font-size:14px;color:var(--l2);margin-top:5px}
+.m-cta{flex:1;height:50px;border-radius:12px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:var(--on)}
+.m-cta.w{background:var(--cta);color:var(--on-cta);border-radius:999px;height:54px}
+.m-x{flex:none;width:50px;height:50px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--rule);display:grid;place-items:center;color:var(--l2)}
+.m-x.r{border-radius:50%;width:54px;height:54px}
+.m-phase{margin:12px 20px 0;height:56px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);display:flex;align-items:center;gap:12px;padding:0 14px}
+.m-phase i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--orange) 18%,var(--bg3));color:var(--orange)}
+.m-phase strong{display:block;font-size:15px;font-weight:600}.m-phase small{display:block;font-size:12px;color:var(--l2)}
+.m-rem{display:flex;align-items:center;gap:10px;padding:14px 22px 0;font-size:13px;color:var(--l2)}.m-rem b{color:var(--blue);font-weight:700;margin-left:auto}
+.m-dock{position:absolute;left:20px;right:20px;bottom:91px;display:flex;gap:4px;height:66px}
+.m-app{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--l2)}
+.m-app i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#fff;background:var(--a)}
+.m-tab{position:absolute;left:20px;bottom:19.75px;width:292px;height:59.5px;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rule),0 10px 28px rgba(0,0,0,.3);display:flex;padding:2.5px}
+.m-tab span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;border-radius:999px}
+.m-tab span.on{background:var(--glass-on);color:var(--tabc)}
+.m-fab{position:absolute;right:20px;bottom:19.75px;width:59.5px;height:59.5px;border-radius:50%;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rule),0 10px 28px rgba(0,0,0,.3);display:grid;place-items:center;color:var(--tabc)}
+.mk{position:absolute;z-index:5;width:26px;height:26px;border-radius:50%;background:var(--hi);color:#1a1000;font:800 13px/26px var(--ui);text-align:center;box-shadow:0 0 0 3px rgba(0,0,0,.55)}
+</style>
+
+<style>
+.diag{padding:44px 0 10px}
+.diag h2{font-size:26px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-top:20px}
+.why li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.why b{display:block;font-size:16px;margin-bottom:6px}.why span{color:var(--ink2);font-size:14.5px;line-height:1.5}
+.why i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hi);color:#1a1000;font-weight:800;font-size:13px;margin-bottom:10px}
+ul.why{padding:0;margin:20px 0 0}
+.ba{display:flex;flex-wrap:wrap;gap:34px 44px;align-items:flex-start;margin-top:34px;--s:.8}
+.ba figure{margin:0}.ba figcaption{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
+.ba .txt{flex:1;min-width:260px;max-width:420px}
+.ba .txt h3{font-size:19px;margin-bottom:10px}.ba ol{margin:0;padding-left:20px;color:var(--ink2);font-size:14.5px}.ba ol li{margin:7px 0}.ba ol b{color:var(--ink)}
+</style>
+<section class="diag"><div class="wrap">
+  <h2>Was aus meiner Sicht bremst</h2>
+  <ul class="why">
+    <li><i>1</i><b>Alles ist gleich laut</b><span>Heute besteht aus acht Bändern untereinander, alle grau auf Schwarz und etwa gleich gross. Das Auge findet keinen Anfang. Der einzige starke Moment ist die weisse Tagespille, und die steht für sich allein.</span></li>
+    <li><i>2</i><b>Die Farben haben keine Aufgabe</b><span>Grün schliesst ab, auch am orangen Kraft-Tag. Blau ist Link und aktiver Tab, Orange ist Kraft und gleichzeitig Warnung. Das Bunteste am Bildschirm sind die Symbole der anderen Apps.</span></li>
+    <li><i>3</i><b>Fortschritt sieht man nicht</b><span>Über der Kachel steht «Wochenfortschritt», gezeigt wird aber keiner. Der Tagesbalken verrät nicht, was erledigt ist, und nach dem Abschliessen passiert fast nichts.</span></li>
+    <li><i>4</i><b>Unten ist es schwer</b><span>Erinnerung, App-Leiste, Tab-Bar und Plus-Knopf sind vier Bedienzonen. Zusammen belegen sie rund ein Viertel des Bildschirms.</span></li>
+    <li><i>5</i><b>Leer wirkt tot, voll wirkt doppelt</b><span>Der Fortschritt mit null Trainings ist ein leeres Raster. Die Woche zeigt die sieben Tage zweimal, oben im Balken und darunter in der Liste.</span></li>
+  </ul>
+  <div class="ba">
+    <figure><figcaption>Heute, wie es jetzt ist</figcaption><div class="ph" id="vorher"></div></figure>
+    <figure><figcaption>Mein Gesamtvorschlag</figcaption><div class="ph" id="nachher"></div></figure>
+    <div class="txt">
+      <h3>Was im Vorschlag anders ist</h3>
+      <ol>
+        <li><b>Der Tagesbalken trägt die Woche.</b> Ein Punkt je Tag zeigt erledigt, geplant oder offen. Die Zeile «Wochenfortschritt» und die Erinnerung fallen weg. (Idee 2)</li>
+        <li><b>Eine Kachel als Bühne.</b> Die Bereichsfarbe füllt die Fläche, der Name ist gross, Phase und Wochenstand stehen in der Kachel. (Ideen 1 und 8)</li>
+        <li><b>Weiss ist die Handlung.</b> Der Hauptknopf nimmt die weisse Pille des Tagesbalkens auf. Farbe bedeutet nur noch den Bereich. (Idee 3)</li>
+        <li><b>Unten eine einzige Fläche.</b> App-Leiste und Tabs teilen sich ein Glasfeld, die passende App ist hervorgehoben. (Idee 4)</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.idea{padding:54px 0 0}
+.idea .head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;border-top:1px solid var(--line);padding-top:26px}
+.idea .num{font-size:44px;font-weight:800;line-height:1;color:var(--ink3);font-variant-numeric:tabular-nums}
+.idea h2{font-size:26px;line-height:1.15}
+.idea .head p{grid-column:2;color:var(--ink2);max-width:66ch;font-size:15.5px}
+.vars{display:flex;gap:30px;margin-top:28px;overflow-x:auto;padding:10px 4px 22px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.var{flex:none;scroll-snap-align:start;width:calc(390px*var(--s))}
+.var .lab{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:44px}
+.var .id{font-size:13px;font-weight:800;padding:4px 9px;border-radius:8px;background:#22252d;font-variant-numeric:tabular-nums}
+.var .nm{font-weight:700;font-size:15px;line-height:1.2;flex:1;min-width:0}
+.var .like{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink3)}
+.var .like[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#1a1000}
+.var p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin-top:14px}
+.var p b{color:var(--ink)}
+.var .mine{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hi);margin-top:10px}
+.pieces .var{width:calc(390px*var(--s))}
+@media (min-width:1180px){.vars[data-sec="6"]{--s:.655;gap:26px}}
+@media (max-width:700px){:root{--s:.78}.ba{--s:.84}.idea .num{font-size:34px}}
+</style>
+
+<section class="idea" id="idee-1"><div class="wrap">
+  <div class="head"><div class="num">1</div><h2>Die Trainingskachel als Bühne</h2>
+  <p>Die Kachel ist die grösste Fläche auf Heute, aber zur Hälfte leer, und ihr Symbol ist kleiner als die App-Symbole darunter. Hier entscheidet sich, ob der Bildschirm zündet.</p></div>
+  <div class="vars" data-sec="1"></div>
+</div></section>
+
+<section class="idea" id="idee-2"><div class="wrap">
+  <div class="head"><div class="num">2</div><h2>Der Tagesbalken zeigt die Woche</h2>
+  <p>Den Balken mit der weissen Pille lasse ich, wie er ist. Er bekommt nur eine zweite Aufgabe und zeigt, was erledigt, geplant und offen ist. Damit braucht es die Überschrift «Wochenfortschritt» und die Erinnerungszeile nicht mehr.</p></div>
+  <div class="vars pieces" data-sec="2"></div>
+</div></section>
+
+<section class="idea" id="idee-3"><div class="wrap">
+  <div class="head"><div class="num">3</div><h2>Farben mit einer Aufgabe</h2>
+  <p>Dreimal derselbe Bildschirm, nur die Regel für die Farbe ändert. Wichtig ist nicht, welche Variante gewinnt, sondern dass danach überall dieselbe Regel gilt.</p></div>
+  <div class="vars" data-sec="3"></div>
+</div></section>
+
+<section class="idea" id="idee-4"><div class="wrap">
+  <div class="head"><div class="num">4</div><h2>Die Unterkante leichter machen</h2>
+  <p>Die sechs App-Sprünge bleiben in allen Varianten mit einem Tipp erreichbar, das ist eine Hauptfunktion. Es geht nur darum, dass unten nicht mehr drei getrennte Formen übereinanderliegen.</p></div>
+  <div class="vars pieces" data-sec="4"></div>
+</div></section>
+
+<section class="idea" id="idee-5"><div class="wrap">
+  <div class="head"><div class="num">5</div><h2>Die Woche nicht doppelt zeigen</h2>
+  <p>Heute stehen die sieben Tage oben im Balken und gleich darunter nochmals in der Liste, in sieben gleichen Zeilen. In allen drei Varianten fällt die Doppelung weg, und heute hebt sich ab.</p></div>
+  <div class="vars" data-sec="5"></div>
+</div></section>
+
+<section class="idea" id="idee-6"><div class="wrap">
+  <div class="head"><div class="num">6</div><h2>Statistiken mit mehr Leben</h2>
+  <p>Das sind die drei Richtungen von gestern, jetzt als Bild. Alle rechnen mit deiner echten Historie und kommen ohne Ringe aus. Die vierte Kachel zeigt, wie ein leerer Monat aussehen kann.</p></div>
+  <div class="vars" data-sec="6"></div>
+</div></section>
+
+<section class="idea" id="idee-7"><div class="wrap">
+  <div class="head"><div class="num">7</div><h2>Der Moment nach dem Abschliessen</h2>
+  <p>Hier steckt am meisten Gefühl, und heute passiert am wenigsten: Der Knopf wird zum Haken. Das sind inhaltliche Ideen, sie brauchen etwas neue Logik.</p></div>
+  <div class="vars" data-sec="7"></div>
+</div></section>
+
+<section class="idea" id="idee-8"><div class="wrap">
+  <div class="head"><div class="num">8</div><h2>Die Phase bekommt einen Verlauf</h2>
+  <p>«Phase 1 · Kraft, Dezember bis Februar» sagt, wo du bist, aber nicht, wie weit. Seit die Perioden auf den Tag genau sind, lässt sich das zeigen.</p></div>
+  <div class="vars pieces" data-sec="8"></div>
+</div></section>
+
+<style>
+.fine{padding:54px 0 0}.fine .box{border-top:1px solid var(--line);padding-top:26px}
+.fine h2{font-size:26px}.fine ul{margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.fine li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fine li b{display:block;margin-bottom:5px}.fine li span{color:var(--ink2);font-size:14.5px;line-height:1.5}
+.pickbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(16,18,23,.94);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pickbar .wrap{display:flex;align-items:center;gap:14px;min-height:68px;padding-top:10px;padding-bottom:10px}
+.pickbar .wrap.out{display:block;min-height:0;padding-top:0;padding-bottom:0}
+.pickbar .sel{flex:1;min-width:0;font-size:14px;color:var(--ink2)}.pickbar .sel b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pickbar button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px}
+#copyBtn{background:var(--ink);color:#0b0d10}#copyBtn:disabled{opacity:.4;cursor:default}
+#mineBtn{border:1.5px solid var(--line);color:var(--ink)}
+#copyOut{display:none;width:100%;margin:0 0 12px;min-height:70px;font:14px/1.4 var(--ui);background:#0d0f13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media (max-width:560px){#mineBtn{display:none}}
+</style>
+<section class="fine"><div class="wrap"><div class="box">
+  <h2>Kleinigkeiten, die zusammen viel ausmachen</h2>
+  <ul>
+    <li><b>Weniger Schriftgrössen</b><span>Im Moment liegen viele Grössen eng beieinander (34, 29, 22, 17, 15, 14, 13, 12, 11). Fünf Stufen reichen: 34 für den Titel, 22 für Abschnitte, 16 für Text, 13 für Nebentext, 11 für Versal-Zeilen. Dafür darf der Trainingsname viel grösser werden.</span></li>
+    <li><b>Ein Symbolstil</b><span>Tab-Symbole sind gefüllt, Haken, Kreuz und Person sind Striche, die Sportsymbole sind Figuren. Entweder überall Striche mit gleicher Stärke oder überall gefüllt.</span></li>
+    <li><b>Zahlen als Blickfang</b><span>«2 von 6» ist die Information, die motiviert. Sie darf gross und in Tabellenziffern stehen, statt als graue Nebenzeile.</span></li>
+    <li><b>Eine Bewegung als Handschrift</b><span>Die gleitende Pille gibt es jetzt in Tab-Bar und Reglern. Wenn der Tagesbalken und der Abschluss-Haken dieselbe Bewegung in 0,25 s bekommen, fühlt sich die App wie aus einem Guss an.</span></li>
+    <li><b>Grau ist nicht gleich Grau</b><span>«Geplant», «Noch offen», «Heute geplant» und Wahltag sehen fast gleich aus. Drei klare Zustände genügen: erledigt (Farbe gefüllt), dran (Weiss), offen (Umriss).</span></li>
+    <li><b>Wahltag als Frage statt als Warnung</b><span>Das orange Fragezeichen wirkt wie ein Fehler. Ein gestrichelter Umriss, wie beim Plus-Feld, sagt dasselbe freundlicher: Hier fehlt noch deine Wahl.</span></li>
+  </ul>
+</div></div></section>
+
+<div class="pickbar"><div class="wrap">
+  <div class="sel" id="selText">Wähle Varianten mit dem Haken und schick mir die Liste.</div>
+  <button id="mineBtn" type="button">Meine Wahl übernehmen</button>
+  <button id="copyBtn" type="button" disabled>Auswahl kopieren</button>
+</div><div class="wrap out"><textarea id="copyOut" readonly aria-label="Auswahl zum Kopieren"></textarea></div></div>
+
+<script>
+'use strict';
+/* ---------- Symbole: eigene, einfache Strich-Platzhalter im 24er-Raster ---------- */
+const I={
+ kraft:'<path d="M3.5 9.5v5M6.5 7v10M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+ cardio:'<path d="M3 12.8h3.7l2.3-5.6 3.5 10 2.7-6.6 1.3 2.2H21"/>',
+ flex:'<circle cx="15.2" cy="4.9" r="1.9"/><path d="M5 20.2c2.6-1.3 4.5-3.5 5.4-6.6l1.2-4 4.8 2.4M10.6 13.4l4 2.6.8 4.2"/>',
+ swim:'<path d="M3 16.4c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M3 20c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"/><circle cx="17" cy="8" r="1.9"/><path d="M6.4 12.6l4.3-3.5 3.3 2.7"/>',
+ ask:'<path d="M9.2 9.2a2.9 2.9 0 1 1 4.7 2.3c-.9.7-1.9 1.3-1.9 2.7M12 17.7v.2"/>',
+ check:'<path d="M5 12.6l4.3 4.3L19 7"/>',x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ chev:'<path d="M9 5.5l6.5 6.5L9 18.5"/>',
+ person:'<circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9.7" r="3.2"/><path d="M5.5 18.5C7.2 16.3 9.5 15.1 12 15.1s4.8 1.2 6.5 3.4"/>',
+ today:'<rect x="4" y="5.5" width="13" height="10.5" rx="2.4"/><path d="M8 19.5h9.5A2.5 2.5 0 0 0 20 17V9.5"/>',
+ week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/>',
+ chart:'<path d="M6 20v-8M12 20V5M18 20v-5"/>',
+ flag:'<path d="M6 21V4.5M6 5h11l-2.2 3.5L17 12H6"/>',
+ bell:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14zM10 20.5a2 2 0 0 0 4 0"/>',
+ flame:'<path d="M12 3.5c.7 3.2-3 4.8-3 8.2a3 3 0 0 0 6 0c0-1-.4-1.9-.9-2.6 2.200 1.100 3.600 3.200 3.600 5.700a5.700 5.700 0 0 1-11.400 0C6.300 9.900 11 8.300 12 3.500z"/>',
+ book:'<path d="M5 5.500A2 2 0 0 1 7 3.500h11v14H7a2 2 0 0 0-2 2zM5 19.500a2 2 0 0 0 2 2h11"/>'
+};
+const ic=(n,s=24,w=1.9)=>'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';
+
+/* ---------- Beispielwoche: Mo erledigt, Di Wahltag noch zu bewerten, Mi erledigt, Do heute ---------- */
+const WEEK=[['Mo',30,'done','green','Joggen','cardio'],['Di',1,'ask','orange','Wahltag','ask'],['Mi',2,'done','blue','Yoga','flex'],
+            ['Do',3,'now','orange','Kraft','kraft'],['Fr',4,'plan','blue','Yoga','flex'],['Sa',5,'open','','Wahltag','ask'],['So',6,'open','','Wahltag','ask']];
+const col=c=>c?'var(--'+c+')':'var(--l3)';
+const topBar=t=>'<div class="m-top"><h1>'+t+'</h1><span class="m-av">'+ic('person',27,1.7)+'</span></div>';
+function strip(mode){
+  mode=mode||'plain';
+  let h='<div class="m-strip '+mode+'">';
+  for(const [d,n,st,c] of WEEK){
+    const dot=mode==='dots'?'<i class="dot '+st+'" style="--c:'+(st==='now'?'var(--orange)':col(c))+'"></i>':'';
+    h+='<div class="m-day '+(st==='now'?'now ':'')+(mode==='fill'?'f-'+st:'')+'" style="--c:'+col(c)+'"><small>'+d+'</small><b>'+n+'</b>'+dot+'</div>';
+  }
+  h+='</div>';
+  if(mode==='line') h+='<div class="m-line"><div>'+WEEK.map(([d,n,st,c])=>'<i style="'+(st==='done'?'background:'+col(c):st==='now'?'background:var(--l1)':st==='ask'?'background:none;box-shadow:inset 0 0 0 1.500px var(--orange)':'')+'"></i>').join('')+'</div><b>2 <span>/ 6</span></b></div>';
+  return h;
+}
+const APPS=[['GOWOD','G','#2b6de0'],['NTC','N','#1d1e22'],['Journal','J','#7a56e8'],['Health','H','#e2475e'],['Fitness','F','#2fb56a'],['Bevel','B','#8b8f99']];
+const dock=()=>'<div class="m-dock">'+APPS.map(a=>'<div class="m-app"><i style="--a:'+a[2]+'">'+a[1]+'</i>'+a[0]+'</div>').join('')+'</div>';
+const tabs=(on,fab)=>'<div class="m-tab">'+[['today','Heute'],['week','Woche'],['chart','Fortschritt']].map(t=>'<span class="'+(t[0]===on?'on':'')+'">'+ic(t[0],23,2)+t[1]+'</span>').join('')+'</div><div class="m-fab">'+ic(fab||'plus',26,2.300)+'</div>';
+const bottom=(on,fab)=>dock()+tabs(on,fab);
+const secHead='<div class="m-sec"><h2>Wochenfortschritt</h2><a>Details ›</a></div>';
+const phaseRow='<div class="m-phase"><i>'+ic('flag',19,2)+'</i><div><strong>Phase 1 · Kraft</strong><small>Dezember bis Februar</small></div><span class="m-sp"></span><span style="color:var(--l2)">'+ic('chev',16,2.200)+'</span></div>';
+const remRow='<div class="m-rem"><span style="color:var(--orange)">'+ic('bell',18,1.800)+'</span>1 Wahltag noch offen<b>Jetzt bewerten</b></div>';
+/* Kachel, wie sie heute ist */
+const cardNow='<div class="m-card" style="height:270px;display:flex;flex-direction:column"><div class="m-row"><span class="m-kick" style="color:var(--orange)">Dein nächstes Training</span><span class="m-sp"></span><span class="m-chip">Geplant</span></div>'+
+  '<div class="m-row" style="flex:1;gap:16px"><span class="m-sym" style="--c:var(--orange)">'+ic('kraft',30,2)+'</span><div><div class="m-t">Kraft</div><div class="m-s">Dein Ganzkörpertraining</div></div></div>'+
+  '<div class="m-row" style="gap:10px"><span class="m-cta">'+ic('check',19,2.400)+'Training abschliessen</span><span class="m-x">'+ic('x',18,2.200)+'</span></div></div>';
+</script>
+
+<style>
+/* ---------- Varianten Idee 1 bis 3 ---------- */
+.h-a{height:318px;display:flex;flex-direction:column;background:linear-gradient(158deg,color-mix(in srgb,var(--c) 34%,var(--card)) 0%,var(--card) 64%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,var(--rule))}
+.h-a.flat{background:var(--card);box-shadow:inset 0 0 0 1px var(--rule)}
+.h-a .hi{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:var(--l1)}
+body.light .h-a .hi{background:rgba(0,0,0,.07)}
+.h-a.flat .hi,body.light .h-a.flat .hi{background:color-mix(in srgb,var(--c) 20%,var(--bg3));color:var(--c)}
+.h-a .m-t{font-size:58px;letter-spacing:-2.400px;line-height:1}.h-a .m-s{font-size:16px;margin-top:8px}
+.wk{display:flex;align-items:center;gap:10px;font-size:12.500px;font-weight:650;color:var(--l2)}
+.wk div{display:flex;gap:4px}.wk i{width:18px;height:5px;border-radius:3px;background:var(--l3)}.wk i.d{background:var(--l1)}
+.h-b{padding:6px 24px 0;height:392px;display:flex;flex-direction:column}
+.h-b .bar{width:34px;height:5px;border-radius:3px;background:var(--c);margin-bottom:12px}
+.h-b .big{font-size:92px;font-weight:800;letter-spacing:-4px;line-height:.95;margin-top:10px}
+.h-b .st{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}
+.h-b .st small{display:block;font-size:10.500px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--l2)}
+.h-b .st b{display:block;font-size:24px;font-weight:750;letter-spacing:-.600px;margin-top:2px;font-variant-numeric:tabular-nums}.h-b .st b span{font-size:14px;color:var(--l2);font-weight:500}
+.slide{height:58px;border-radius:29px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--rule);display:flex;align-items:center;padding:5px;position:relative}
+.slide .kn{width:48px;height:48px;border-radius:50%;background:var(--cta);color:var(--on-cta);display:grid;place-items:center}
+.slide .lb{flex:1;text-align:center;font-size:15px;font-weight:650;color:var(--l2);padding-right:34px}
+.slide .kn{flex:none}
+.slide em{position:absolute;right:18px;color:var(--l3);display:flex}
+.skip{text-align:center;font-size:13px;font-weight:600;color:var(--l2);margin-top:12px}
+.nxt{margin:12px 20px 0;display:flex;align-items:center;gap:10px;font-size:13.500px;color:var(--l2);padding:0 4px}.nxt b{color:var(--l1);font-weight:650}
+/* Idee 4: Unterkante */
+.fade{height:74px;background:linear-gradient(180deg,transparent,var(--bg));position:relative}
+.ghost{margin:16px 20px 0;height:54px;border-radius:14px;background:var(--card);opacity:.55}
+.one{margin:0 16px 18px;border-radius:30px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rule),0 10px 28px rgba(0,0,0,.3);padding:12px 10px 6px}
+.one .ap{display:flex;gap:2px}.one .ap .m-app i{width:40px;height:40px;border-radius:11px}
+.one hr{border:0;border-top:1px solid var(--rule);margin:10px 6px 4px}
+.one .tb{display:flex}.one .tb span{flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;border-radius:18px}
+.one .tb span.on{background:var(--glass-on);color:var(--tabc)}
+.m-app.hot i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--orange)}.m-app.hot{color:var(--l1);font-weight:700}.m-app.dim{opacity:.5}
+.cap{margin:0 20px;height:52px;border-radius:26px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.cap i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:var(--a)}
+.rel{position:relative}
+</style>
+<script>
+const wk=n=>'<div class="wk"><div>'+[0,1,2,3,4,5].map(i=>'<i class="'+(i<n?'d':'')+'"></i>').join('')+'</div>'+n+' von 6 diese Woche</div>';
+function heroA(o){
+  o=o||{};
+  return '<div class="m-card h-a '+(o.flat?'flat':'')+'" style="--c:var(--orange)'+(o.h?';height:'+o.h+'px':'')+'">'+
+   '<div class="m-row" style="align-items:flex-start"><span class="m-kick" style="color:'+(o.kick||'var(--l1)')+';padding-top:6px">Kraft · Phase 1 · Woche 1 von 13</span><span class="m-sp"></span><span class="hi">'+ic('kraft',28,2)+'</span></div>'+
+   '<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px"><div class="m-t">Kraft</div><div class="m-s">Dein Ganzkörpertraining</div></div>'+
+   '<div style="margin-bottom:16px">'+wk(2)+'</div>'+
+   '<div class="m-row" style="gap:10px"><span class="m-cta w">'+ic('check',19,2.400)+'Training abschliessen</span><span class="m-x r">'+ic('x',18,2.200)+'</span></div></div>';
+}
+const heroB='<div class="h-b" style="--c:var(--orange)"><div class="bar"></div><span class="m-kick" style="color:var(--orange)">Heute dran</span><div class="big">Kraft</div><div class="m-s" style="font-size:16px;margin-top:10px">Dein Ganzkörpertraining</div>'+
+   '<div class="st"><div><small>Diese Woche</small><b>2 <span>von 6</span></b></div><div><small>Phase 1</small><b>Woche 1 <span>von 13</span></b></div></div><span class="m-sp"></span>'+
+   '<div class="m-row" style="gap:10px"><span class="m-cta w">'+ic('check',19,2.400)+'Training abschliessen</span><span class="m-x r">'+ic('x',18,2.200)+'</span></div></div>';
+const heroC='<div class="m-card" style="height:300px;display:flex;flex-direction:column"><div class="m-row"><span class="m-kick" style="color:var(--orange)">Dein nächstes Training</span><span class="m-sp"></span><span class="m-chip">Geplant</span></div>'+
+   '<div class="m-row" style="flex:1;gap:16px"><span class="m-sym" style="--c:var(--orange)">'+ic('kraft',30,2)+'</span><div><div class="m-t">Kraft</div><div class="m-s">Dein Ganzkörpertraining</div></div></div>'+
+   '<div class="slide"><span class="kn">'+ic('check',22,2.500)+'</span><span class="lb">Wischen zum Abschliessen</span><em>'+ic('chev',16,2.200)+'</em></div><div class="skip">Heute auslassen</div></div>';
+const nextLine='<div class="nxt">'+ic('chev',15,2.200)+'<span>Morgen <b>Yoga</b> · Samstag <b>Wahltag</b></span></div>';
+const oneBar=(on,hot)=>'<div class="one"><div class="ap">'+APPS.map((a,i)=>'<div class="m-app '+(hot===i?'hot':'')+'"><i style="--a:'+a[2]+'">'+a[1]+'</i>'+a[0]+'</div>').join('')+'</div><hr><div class="tb">'+
+   [['today','Heute'],['week','Woche'],['chart','Fortschritt'],['plus','Neu']].map(t=>'<span class="'+(t[0]===on?'on':'')+'">'+ic(t[0],22,2)+t[1]+'</span>').join('')+'</div></div>';
+const screenNachher=cls=>'<div class="phone '+(cls||'')+'">'+topBar('Heute')+strip('dots')+'<div style="height:16px"></div>'+heroA(cls==='c-lime'?{flat:true,kick:'var(--orange)',h:372}:{h:372})+nextLine+
+   '<div style="position:absolute;left:0;right:0;bottom:0">'+oneBar('today',1)+'</div></div>';
+</script>
+
+<style>
+.phone.c-area,body.light .phone.c-area{--cta:var(--orange);--tabc:var(--orange)}
+.phone.c-area{--on-cta:#1c1000}body.light .phone.c-area{--on-cta:#fff}
+.phone.c-white,body.light .phone.c-white{--tabc:var(--l1)}
+.phone.c-lime,body.light .phone.c-lime{--cta:var(--lime);--tabc:var(--lime)}
+.phone.c-lime{--on-cta:#141a00}body.light .phone.c-lime{--on-cta:#fff}
+/* Idee 5: Woche */
+.tl{padding:18px 20px 0;position:relative}
+.tl::before{content:"";position:absolute;left:39px;top:34px;bottom:22px;width:2px;background:var(--l3)}
+.tl .r{display:flex;align-items:center;gap:16px;height:60px;position:relative}
+.tl .nd{flex:none;width:40px;display:grid;place-items:center}
+.tl .nd i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--l3);color:var(--on)}
+.tl .done .nd i{background:var(--c);box-shadow:none}
+.tl .ask .nd i{box-shadow:none;border:2px dashed var(--orange)}
+.tl .r b{font-size:16px;font-weight:650}.tl .r small{display:block;font-size:12px;color:var(--l2)}
+.tl .r em{font-style:normal;margin-left:auto;font-size:12px;color:var(--l2);font-variant-numeric:tabular-nums}
+.tl .nowc{margin:6px 0 6px 56px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--orange) 40%,var(--rule));padding:14px}
+.tl .nowm{position:absolute;left:28px;width:24px;height:24px;border-radius:50%;background:var(--pill);box-shadow:0 0 0 5px var(--bg)}
+.bd{padding:18px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd .t{height:108px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bd .t::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.bd .t small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--l2)}
+.bd .t b{font-size:18px;font-weight:700;margin-top:auto;letter-spacing:-.300px}.bd .t span{font-size:12px;color:var(--l2)}
+.bd .t .ico{position:absolute;right:12px;top:12px;color:var(--c)}
+.bd .t.now{background:var(--pill);color:var(--on-pill);box-shadow:var(--pill-sh)}.bd .t.now small,.bd .t.now span{color:inherit;opacity:.7}
+.bd .t.sum{background:none;box-shadow:inset 0 0 0 1.500px var(--rule);justify-content:center;align-items:flex-start}.bd .t.sum::before{display:none}
+.bd .t.sum b{font-size:34px;margin:0;letter-spacing:-1px}
+.bd .t.ask{box-shadow:none;border:1.500px dashed var(--l3);background:none}.bd .t.ask::before{display:none}
+.wkh{margin:18px 20px 0;display:flex;align-items:flex-end;gap:14px}
+.wkh b{font-size:44px;font-weight:800;letter-spacing:-1.600px;line-height:1;font-variant-numeric:tabular-nums}.wkh b span{font-size:20px;color:var(--l2);font-weight:600}
+.wkh small{display:block;font-size:12.500px;color:var(--l2);padding-bottom:5px}
+.ls{margin:14px 20px 0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+.ls .r{display:flex;align-items:center;gap:12px;height:56px;padding:0 14px 0 0;position:relative}
+.ls .r+.r{border-top:1px solid var(--rule)}
+.ls .r::before{content:"";width:4px;align-self:stretch;background:var(--c)}
+.ls .r u{text-decoration:none;width:30px;font-size:12px;font-weight:700;color:var(--l2);text-align:center}
+.ls .r b{font-size:15.500px;font-weight:650}.ls .r em{font-style:normal;margin-left:auto}
+.ls .r.now{background:var(--pill);color:var(--on-pill)}.ls .r.now u{color:inherit;opacity:.7}
+.st-d{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--on)}
+.st-o{display:block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.500px var(--l3)}
+.st-a{display:block;width:24px;height:24px;border-radius:50%;border:1.500px dashed var(--orange)}
+</style>
+<script>
+const rowIcon={cardio:'cardio',flex:'flex',kraft:'kraft',ask:'ask'};
+const weekTimeline='<div class="tl">'+WEEK.map(([d,n,st,c,name,k])=>{
+  if(st==='now') return '<div class="rel"><span class="nowm" style="top:14px"></span><div class="nowc"><div class="m-row"><span class="m-kick" style="color:var(--orange)">Heute · Do 3</span></div><div class="m-row" style="margin:8px 0 12px"><div><b style="font-size:22px;font-weight:800;letter-spacing:-.500px">Kraft</b><small style="display:block;font-size:12.500px;color:var(--l2)">Dein Ganzkörpertraining</small></div><span class="m-sp"></span><span style="color:var(--orange)">'+ic('kraft',28,2)+'</span></div><span class="m-cta w" style="height:44px;font-size:14px">'+ic('check',17,2.400)+'Abschliessen</span></div></div>';
+  return '<div class="r '+st+'" style="--c:'+col(c)+'"><span class="nd"><i>'+(st==='done'?ic('check',13,3.200):'')+'</i></span><div><b>'+name+'</b><small>'+(st==='done'?'Erledigt':st==='ask'?'Noch bewerten':st==='plan'?'Geplant':'Training wählen')+'</small></div><em>'+d+' '+n+'</em></div>';
+}).join('')+'</div>';
+const weekBoard='<div class="bd">'+WEEK.map(([d,n,st,c,name,k])=>'<div class="t '+(st==='now'?'now':st==='open'||st==='ask'?'ask':'')+'" style="--c:'+col(c)+'"><small>'+d+' '+n+'</small><span class="ico">'+(st==='done'?ic('check',20,2.600):ic(rowIcon[k],22,1.900))+'</span><b>'+name+'</b><span>'+(st==='done'?'Erledigt':st==='now'?'Heute dran':st==='ask'?'Noch bewerten':st==='plan'?'Geplant':'Noch wählen')+'</span></div>').join('')+
+  '<div class="t sum"><small>Woche 49</small><b>2 <span style="font-size:18px">von 6</span></b></div></div>';
+const weekList='<div class="wkh"><b>2 <span>/ 6</span></b><small>Woche 49<br>30. November bis 6. Dezember</small></div><div class="m-line" style="padding:14px 20px 0"><div>'+WEEK.map(([d,n,st,c])=>'<i style="'+(st==='done'?'background:'+col(c):st==='now'?'background:var(--l1)':'')+'"></i>').join('')+'</div></div>'+
+  '<div class="ls">'+WEEK.map(([d,n,st,c,name,k])=>'<div class="r '+(st==='now'?'now':'')+'" style="--c:'+(st==='open'?'transparent':col(c))+'"><u>'+d+'<br>'+n+'</u><span style="color:'+(st==='now'?'inherit':col(c))+';display:flex">'+ic(rowIcon[k],22,1.900)+'</span><b>'+name+'</b><em>'+(st==='done'?'<span class="st-d" style="--c:'+col(c)+'">'+ic('check',14,3)+'</span>':st==='ask'?'<span class="st-a"></span>':st==='now'?'<span style="font-size:12px;font-weight:700">Heute</span>':'<span class="st-o"></span>')+'</em></div>').join('')+'</div>';
+</script>
+
+<style>
+/* Idee 6: Fortschritt */
+.sg{margin:16px 20px 0;height:44px;border-radius:12px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--rule);display:flex;padding:3px}
+.sg span{flex:1;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--l2);border-radius:9px}.sg span.on{background:var(--card);color:var(--l1)}
+.pc1{margin:10px 20px 0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:14px 16px}
+.bn{display:flex;align-items:center;gap:12px}.bn b{font-size:50px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.bn span{font-size:15px;line-height:1.25}.dl{margin-left:auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green);white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kp div{border-radius:12px;background:var(--bg3);padding:8px 10px}.kp b{display:block;font-size:20px;font-weight:750;letter-spacing:-.500px;font-variant-numeric:tabular-nums}.kp small{display:block;font-size:10.500px;color:var(--l2);margin-top:1px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:98px;margin-top:14px;padding:0 4px;border-bottom:1px solid var(--rule)}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bars .b em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.bars .b i{width:100%;border-radius:7px 7px 0 0;display:block}
+.bars .b u{position:absolute;left:-4px;right:-4px;border-top:2px dashed var(--l2);opacity:.7}
+.bars .b.empty i{height:26px;background:none;border:1.500px dashed var(--l3);border-bottom:0}
+.bl{display:flex;gap:14px;padding:6px 4px 0;font-size:11px;color:var(--l2)}.bl span{flex:1;text-align:center}
+.lg{display:flex;gap:14px;font-size:11.500px;color:var(--l2);margin-top:12px;flex-wrap:wrap}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.cal small{font-size:10.500px;color:var(--l2);text-align:center}
+.cal i{height:31px;border-radius:9px;background:var(--bg3);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--l2);font-variant-numeric:tabular-nums}
+.cal i.v{background:none}.cal i.d{background:var(--c);color:var(--on);font-weight:700}
+.cal i.t{box-shadow:0 0 0 2px var(--l1)}.cal i.f{background:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.cal i.d2{background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%);color:var(--on);font-weight:700}
+.share{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px;margin-top:12px}.share i{display:block}
+.sh{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}.sh b{display:block;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}.sh small{font-size:11.500px;color:var(--l2)}
+.rh{display:flex;align-items:flex-end;gap:10px;height:62px;margin-top:10px}
+.rh div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font-size:10.500px;color:var(--l2)}
+.rh i{width:100%;border-radius:6px;background:var(--l3);display:block}.rh .mx i{background:var(--l1)}.rh .mx{color:var(--l1);font-weight:700}
+.pt{font-size:16px;font-weight:700}.pn{font-size:12.500px;color:var(--l2);margin-top:3px}
+.emp{text-align:center;padding:18px 6px 6px}.emp b{display:block;font-size:17px;font-weight:700}.emp p{font-size:13.500px;color:var(--l2);margin:6px 0 16px;line-height:1.45}
+/* Idee 7 */
+.dn{height:318px;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(158deg,color-mix(in srgb,var(--green) 26%,var(--card)) 0%,var(--card) 62%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 38%,var(--rule))}
+.dn .ok{width:60px;height:60px;border-radius:50%;background:var(--green);color:var(--on);display:grid;place-items:center}
+.dn .m-t{font-size:34px;margin-top:16px}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tg span{display:inline-flex;align-items:center;gap:6px;font-size:12.500px;font-weight:650;padding:6px 11px;border-radius:999px;background:var(--bg3)}
+.jmp{margin-top:auto;align-self:stretch;height:50px;border-radius:14px;background:var(--bg3);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;font-weight:650}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:26px 26px 0 0;background:var(--card);box-shadow:0 -20px 60px rgba(0,0,0,.5);padding:12px 20px 34px}
+.sheet .gr{width:38px;height:5px;border-radius:3px;background:var(--l3);margin:0 auto 18px}
+.sheet h3{font-size:22px;font-weight:800;letter-spacing:-.500px}.sheet p{font-size:14px;color:var(--l2);margin-top:5px}
+.rt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.rt div{height:92px;border-radius:16px;box-shadow:inset 0 0 0 1.500px var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700}
+.rt div.on{background:var(--pill);color:var(--on-pill);box-shadow:none}
+.rt em{display:flex;gap:3px;font-style:normal}.rt em i{width:6px;border-radius:3px;background:currentColor;opacity:.25}.rt em i.a{opacity:1}
+.dimd{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.rv{margin:16px 20px 0;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:18px}
+.rv .big{font-size:60px;font-weight:800;letter-spacing:-2.400px;line-height:1;font-variant-numeric:tabular-nums}.rv .big span{font-size:24px;color:var(--l2);font-weight:600}
+/* Idee 8 */
+.ph8{margin:22px 20px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:14px}
+.pb{height:6px;border-radius:3px;background:var(--bg3);margin-top:12px;overflow:hidden}.pb i{display:block;height:100%;border-radius:3px;background:var(--orange)}
+.yb{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-top:12px;position:relative}
+.yb i{display:block;opacity:.38}.yb i.a{opacity:1}
+.ybw{position:relative}.ybw u{position:absolute;top:8px;width:2px;height:20px;background:var(--l1);border-radius:1px}
+.ybl{display:flex;justify-content:space-between;font-size:10.500px;color:var(--l2);margin-top:7px}
+</style>
+<script>
+const seg=on=>'<div class="sg">'+['Woche','Monat','Jahr'].map(t=>'<span class="'+(t===on?'on':'')+'">'+t+'</span>').join('')+'</div>';
+const BW=[[4,5,[2,1,1]],[5,6,[2,2,1]],[3,5,[1,1,1]],[5,5,[2,2,1]]];   /* je Woche: erledigt, geplant, [Cardio, Kraft, Beweglichkeit] */
+const CC=['var(--green)','var(--orange)','var(--blue)'];
+const barsHtml=empty=>'<div class="bars">'+BW.map(([d,p,parts])=>empty?'<div class="b empty"><i></i></div>':'<div class="b"><u style="bottom:'+(p*13)+'px"></u><em>'+d+'</em>'+parts.map((n,i)=>'<i style="height:'+(n*13)+'px;background:'+CC[i]+(i?';border-radius:0':'')+'"></i>').join('')+'</div>').join('')+'</div><div class="bl">'+['KW 45','KW 46','KW 47','KW 48'].map(t=>'<span>'+t+'</span>').join('')+'</div>';
+const areas='<div class="pc1"><div class="pt">Deine Trainingsbereiche</div>'+[['Cardio',7,9,0],['Kraft',6,7,1],['Beweglichkeit',4,5,2]].map(([n,d,p,i])=>'<div class="m-row" style="margin-top:9px;font-size:14px"><span style="width:104px">'+n+'</span><div class="pb" style="flex:1;margin:0"><i style="width:'+(d/p*100)+'%;background:'+CC[i]+'"></i></div><b style="font-variant-numeric:tabular-nums;font-size:14px">'+d+' <span style="color:var(--l2);font-weight:500">/ '+p+'</span></b></div>').join('')+'</div>';
+const statA='<div class="pc1"><span class="m-kick" style="color:var(--blue)">Im November</span><div class="bn" style="margin-top:8px"><b>17</b><span>Trainings<br>erledigt</span><span class="dl">+3 zum Oktober</span></div>'+
+  '<div class="kp"><div><b>81 %</b><small>vom Geplanten</small></div><div><b>15</b><small>aktive Tage</small></div><div><b>4</b><small>Wochen in Serie</small></div></div>'+barsHtml(false)+
+  '<div class="lg"><span><i style="background:var(--green)"></i>Cardio</span><span><i style="background:var(--orange)"></i>Kraft</span><span><i style="background:var(--blue)"></i>Beweglichkeit</span><span>- - geplant</span></div></div>';
+/* November 2026 beginnt an einem Sonntag */
+const CALD={2:0,4:1,5:2,6:0,9:0,10:1,12:[1,2],13:0,16:1,18:2,19:0,23:0,24:1,26:[1,2],27:0};
+let calHtml='<div class="cal">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>'<small>'+d+'</small>').join('')+'<i class="v"></i>'.repeat(6);
+for(let d=1;d<=30;d++){const v=CALD[d];calHtml+=v===undefined?'<i class="'+(d>27?'f':'')+'">'+d+'</i>':Array.isArray(v)?'<i class="d2" style="--c:'+CC[v[0]]+';--c2:'+CC[v[1]]+'">'+d+'</i>':'<i class="d'+(d===27?' t':'')+'" style="--c:'+CC[v]+'">'+d+'</i>';}
+calHtml+='</div>';
+const statB='<div class="pc1"><span class="m-kick" style="color:var(--blue)">Im November</span><div class="bn" style="margin-top:8px"><b>17</b><span>Trainings an<br>15 Tagen</span><span class="dl">+3 zum Oktober</span></div>'+calHtml+
+  '<div class="lg"><span><i style="background:var(--green)"></i>Cardio</span><span><i style="background:var(--orange)"></i>Kraft</span><span><i style="background:var(--blue)"></i>Beweglichkeit</span></div></div>'+
+  '<div class="pc1"><div class="pt">Dein stärkster Tag</div><div class="pn">Am Montag und Donnerstag trainierst du am häufigsten.</div></div>';
+const statC='<div class="pc1"><span class="m-kick" style="color:var(--blue)">Im November</span><div class="bn" style="margin-top:8px"><b>17</b><span>Trainings<br>erledigt</span><span class="dl">+3 zum Oktober</span></div>'+
+  '<div class="share"><i style="flex:7;background:var(--green)"></i><i style="flex:6;background:var(--orange)"></i><i style="flex:4;background:var(--blue)"></i></div>'+
+  '<div class="sh"><div><b>41 %</b><small>Cardio</small></div><div><b>35 %</b><small>Kraft</small></div><div><b>24 %</b><small>Beweglichkeit</small></div></div></div>'+
+  '<div class="pc1"><div class="pt">Dein Rhythmus</div><div class="pn">An welchen Wochentagen du trainierst</div><div class="rh">'+[['Mo',4],['Di',2],['Mi',3],['Do',4],['Fr',2],['Sa',1],['So',1]].map(([d,n])=>'<div class="'+(n===4?'mx':'')+'"><i style="height:'+(n*10)+'px"></i>'+d+'</div>').join('')+'</div></div>'+
+  '<div class="pc1"><div class="pt">Verlauf</div><svg viewBox="0 0 318 50" width="100%" height="50" style="display:block;margin-top:6px" aria-hidden="true"><path d="M8 22 L108 10 L208 34 L310 10 L310 50 L8 50Z" fill="var(--l1)" opacity=".08"/><path d="M8 22 L108 10 L208 34 L310 10" fill="none" stroke="var(--l1)" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310" cy="10" r="4.500" fill="var(--l1)"/></svg><div class="bl" style="padding:2px 0 0">'+['KW 45','KW 46','KW 47','KW 48'].map(t=>'<span>'+t+'</span>').join('')+'</div></div>';
+const statD='<div class="pc1"><span class="m-kick" style="color:var(--blue)">Im Dezember</span><div class="bn" style="margin-top:8px"><b style="color:var(--l2)">0</b><span>Trainings<br>erledigt</span></div>'+barsHtml(true)+
+  '<div class="emp"><b>Der Dezember ist noch leer</b><p>Heute steht Kraft an. Damit beginnt die erste Säule.</p><span class="m-cta w" style="height:46px;font-size:14px">Zum Training von heute</span></div></div>';
+const doneCard='<div class="m-card dn"><span class="ok">'+ic('check',30,2.800)+'</span><div class="m-t">Kraft erledigt</div><div class="m-s" style="font-size:15px">3 von 6 diese Woche, die Hälfte ist geschafft.</div>'+
+  '<div class="tg"><span><span style="color:var(--orange);display:flex">'+ic('flame',15,2)+'</span>4 Wochen in Serie</span><span>Tag 3 von Phase 1</span></div>'+
+  '<div class="jmp"><span style="color:var(--l2);display:flex">'+ic('book',19,1.900)+'</span>Im Journal festhalten<span class="m-sp"></span><span style="color:var(--l2);display:flex">'+ic('chev',15,2.200)+'</span></div></div>';
+const bars3=n=>'<em>'+[10,16,22].map((h,i)=>'<i class="'+(i<n?'a':'')+'" style="height:'+h+'px"></i>').join('')+'</em>';
+const rateSheet='<div class="dimd"></div><div class="sheet"><div class="gr"></div><h3>Wie war das Training?</h3><p>Ein Tipp genügt. Daraus entsteht später deine Belastung pro Woche.</p>'+
+  '<div class="rt"><div>'+bars3(1)+'Leicht</div><div class="on">'+bars3(2)+'Mittel</div><div>'+bars3(3)+'Hart</div></div><div class="skip" style="margin-top:18px">Ohne Angabe weiter</div></div>';
+const review='<div class="rv"><span class="m-kick" style="color:var(--l2)">Woche 49 · Rückblick</span><div class="m-row" style="margin-top:10px;align-items:flex-end"><div class="big">5 <span>von 6</span></div><span class="m-sp"></span><span class="dl" style="margin:0 0 8px">Serie: 5 Wochen</span></div>'+
+  '<div class="m-line" style="padding:16px 0 0"><div>'+['green','orange','blue','orange','green','',''].map((c,i)=>'<i style="'+(c?'background:var(--'+c+')':'')+'"></i>').join('')+'</div></div>'+
+  '<div class="sh" style="margin-top:14px"><div><b>2</b><small>Cardio</small></div><div><b>2</b><small>Kraft</small></div><div><b>1</b><small>Beweglichkeit</small></div></div>'+
+  '<div class="m-s" style="margin-top:14px;font-size:14px;line-height:1.45">Ein Wahltag blieb offen. Nächste Woche beginnt mit Joggen.</div>'+
+  '<div class="m-row" style="gap:10px;margin-top:16px"><span class="m-cta w" style="height:48px;font-size:14px">Nächste Woche ansehen</span></div></div>';
+const phaseA='<div class="ph8"><div class="m-row"><span class="m-phase" style="margin:0;padding:0;height:auto;background:none;box-shadow:none"><i>'+ic('flag',19,2)+'</i></span><div><strong style="display:block;font-size:15px;font-weight:650">Phase 1 · Kraft</strong><small style="font-size:12px;color:var(--l2)">Woche 1 von 13 · noch 87 Tage</small></div><span class="m-sp"></span><b style="font-size:13px;font-variant-numeric:tabular-nums">3 %</b></div><div class="pb"><i style="width:3.300%"></i></div></div>';
+const phaseB='<div class="ph8"><div class="m-row"><div><strong style="display:block;font-size:15px;font-weight:650">Phase 1 · Kraft</strong><small style="font-size:12px;color:var(--l2)">bis 28. Februar, danach Cardio</small></div><span class="m-sp"></span><span style="color:var(--l2);display:flex">'+ic('chev',16,2.200)+'</span></div>'+
+  '<div class="ybw"><div class="yb"><i style="flex:59;background:var(--orange)"></i><i style="flex:92;background:var(--green)"></i><i style="flex:92;background:var(--orange)"></i><i style="flex:91;background:var(--green)"></i><i class="a" style="flex:31;background:var(--orange)"></i></div><u style="left:92.200%;top:-4px"></u></div>'+
+  '<div class="ybl"><span>Jan</span><span>Apr</span><span>Jul</span><span>Okt</span><span>Dez</span></div></div>';
+
+/* ---------- Varianten: Kennung, Name, Bild, Text, meine Wahl ---------- */
+const phone=(inner,cls)=>'<div class="ph"><div class="phone '+(cls||'')+'">'+inner+'</div></div>';
+const piece=(inner,h)=>'<div class="pc" style="height:calc('+h+'px*var(--s))"><div class="piece" style="height:'+h+'px">'+inner+'</div></div>';
+const heute=(hero,stripMode)=>topBar('Heute')+strip(stripMode)+(stripMode?'<div style="height:18px"></div>':secHead)+hero;
+const V=[
+ {id:'1A',sec:1,nm:'Farbfläche',pick:1,html:phone(heute(heroA())+phaseRow+bottom('today')),
+  txt:'Die Bereichsfarbe füllt die Kachel, das Symbol wird zum grossen Hintergrund, der Name wächst auf fast das Doppelte. <b>Stark:</b> Man sieht aus zwei Metern, was heute dran ist. <b>Schwach:</b> Braucht für jeden Bereich einen sauberen Farbverlauf.'},
+ {id:'1B',sec:1,nm:'Plakat',html:phone(heute(heroB)+bottom('today')),
+  txt:'Keine Kachel mehr, nur sehr grosse Schrift auf Schwarz und zwei Zahlen. <b>Stark:</b> Am mutigsten und am ruhigsten zugleich. <b>Schwach:</b> Bricht mit den Kacheln auf Woche und Fortschritt.'},
+ {id:'1C',sec:1,nm:'Wischen zum Abschliessen',html:phone(heute(heroC)+phaseRow+bottom('today')),
+  txt:'Die Kachel bleibt, aber Abschliessen wird eine Wischbewegung. <b>Stark:</b> Fühlt sich nach etwas an und passiert nie aus Versehen. <b>Schwach:</b> Braucht daneben einen normalen Knopf für die Bedienhilfen.'},
+ {id:'2A',sec:2,nm:'Punkte',pick:1,html:piece(strip('dots')+'<div style="height:20px"></div>',112),
+  txt:'Ein Punkt unter jeder Zahl: gefüllt ist erledigt, blass ist geplant, Umriss ist offen, oranger Ring wartet auf deine Bewertung. <b>Stark:</b> Der Balken selbst bleibt unverändert.'},
+ {id:'2B',sec:2,nm:'Gefüllte Tage',html:piece(strip('fill')+'<div style="height:20px"></div>',108),
+  txt:'Erledigte Tage werden zu farbigen Kreisen. <b>Stark:</b> Die Woche füllt sich sichtbar wie eine Kette. <b>Schwach:</b> Konkurriert mit der weissen Pille um den Blick.'},
+ {id:'2C',sec:2,nm:'Linie darunter',html:piece(strip('line')+'<div style="height:22px"></div>',124),
+  txt:'Sieben Striche unter dem Balken und rechts die Zahl. <b>Stark:</b> Die Zahl «2 / 6» steht gleich dabei. <b>Schwach:</b> Eine Zeile mehr statt weniger.'},
+ {id:'3A',sec:3,nm:'Der Bereich färbt den Tag',html:'<div class="ph">'+screenNachher('c-area')+'</div>',
+  txt:'Am Kraft-Tag sind Knopf, Tab und Kachel orange, am Cardio-Tag grün. <b>Stark:</b> Jeder Tag hat eine eigene Stimmung. <b>Schwach:</b> Orange Knöpfe können nach Warnung aussehen.'},
+ {id:'3B',sec:3,nm:'Weiss führt',pick:1,html:'<div class="ph">'+screenNachher('c-white')+'</div>',
+  txt:'Weiss ist alles, was du antippst, Farbe zeigt nur den Bereich. <b>Stark:</b> Nimmt die Tagespille auf, die dir gefällt, und wirkt am edelsten. Im hellen Modus übernimmt Schwarz diese Rolle. <b>Schwach:</b> Sehr zurückhaltend.'},
+ {id:'3C',sec:3,nm:'Eine Markenfarbe',html:'<div class="ph">'+screenNachher('c-lime')+'</div>',
+  txt:'Ein Limettengrün für alle Handlungen, wie in deinem früheren Designsystem. <b>Stark:</b> Sofort wiedererkennbar. <b>Schwach:</b> Liegt nah am Cardio-Grün, das müsste dann weichen.'},
+ {id:'4A',sec:4,nm:'Eine Glasfläche',pick:1,html:piece('<div class="ghost"></div><div class="fade" style="height:26px"></div>'+oneBar('today',-1),246),
+  txt:'Apps und Tabs teilen sich ein Feld, der Plus-Knopf wird der vierte Tab. <b>Stark:</b> Aus drei Formen wird eine. <b>Schwach:</b> Die Tab-Bar verliert ihre Kapsel aus iOS 26.'},
+ {id:'4B',sec:4,nm:'Passende App vorn',html:piece('<div class="ghost"></div><div class="rel" style="height:176px">'+'<div class="m-dock">'+APPS.map((a,i)=>'<div class="m-app '+(i===1?'hot':'dim')+'"><i style="--a:'+a[2]+'">'+a[1]+'</i>'+a[0]+'</div>').join('')+'</div>'+tabs('today')+'</div>',246),
+  txt:'Die Leiste bleibt, aber die App zum heutigen Training tritt hervor: NTC bei Kraft, GOWOD bei Beweglichkeit. <b>Stark:</b> Die Leiste denkt mit. <b>Schwach:</b> Braucht eine Zuordnung in den Einstellungen.'},
+ {id:'4C',sec:4,nm:'Schmale Kapsel',html:piece('<div class="ghost"></div><div class="rel" style="height:176px"><div class="cap" style="position:absolute;left:20px;right:20px;bottom:91px;margin:0">'+APPS.map(a=>'<i style="--a:'+a[2]+'">'+a[1]+'</i>').join('')+'</div>'+tabs('today')+'</div>',246),
+  txt:'Symbole ohne Namen in einer schmalen Kapsel über der Tab-Bar. <b>Stark:</b> Spart gut 20 Punkte Höhe für den Inhalt. <b>Schwach:</b> Eigene Apps ohne bekanntes Symbol sind schwerer zu erkennen.'},
+ {id:'5A',sec:5,nm:'Zeitstrahl',pick:1,html:phone(topBar('Woche')+weekTimeline+bottom('week','week')),
+  txt:'Die Woche als Linie von oben nach unten, heute ist eine Karte mit Knopf. <b>Stark:</b> Man sieht, woher man kommt und was folgt. <b>Schwach:</b> Verschieben per Ziehen muss neu gedacht werden.'},
+ {id:'5B',sec:5,nm:'Wochenbrett',html:phone(topBar('Woche')+weekBoard+bottom('week','week')),
+  txt:'Sieben Kacheln und eine achte mit dem Stand. <b>Stark:</b> Die ganze Woche auf einen Blick, Wahltage als gestrichelte Felder. <b>Schwach:</b> Weniger Platz für lange Trainingsnamen.'},
+ {id:'5C',sec:5,nm:'Liste mit Kopfzahl',html:phone(topBar('Woche')+weekList+bottom('week','week')),
+  txt:'Die Liste bleibt, der Tagesbalken weicht einer grossen Zahl, jede Zeile bekommt eine Farbkante. <b>Stark:</b> Kleinster Umbau. <b>Schwach:</b> Bleibt eine Liste.'},
+ {id:'6A',sec:6,nm:'Kennzahlen',pick:1,html:phone(topBar('Fortschritt')+seg('Monat')+statA+areas+bottom('chart','chart')),
+  txt:'Vergleich zum Vormonat, drei Kennzahlen, Balken mit Zahl und gestrichelter Marke für das Geplante. <b>Stark:</b> Beantwortet «Bin ich dran?» in einer Sekunde.'},
+ {id:'6B',sec:6,nm:'Kalender',html:phone(topBar('Fortschritt')+seg('Monat')+statB+bottom('chart','chart')),
+  txt:'Ein Feld pro Tag in der Bereichsfarbe. <b>Stark:</b> Zeigt Regelmässigkeit und sieht schon mit zwei Trainings nach etwas aus. Im Jahr wird daraus ein Raster aus 53 Wochen.'},
+ {id:'6C',sec:6,nm:'Verteilung und Rhythmus',html:phone(topBar('Fortschritt')+seg('Monat')+statC+bottom('chart','chart')),
+  txt:'Anteile der drei Bereiche, deine Wochentage und der Verlauf als Linie. <b>Stark:</b> Zeigt Gewohnheiten statt nur Mengen. <b>Schwach:</b> Drei Kacheln, also etwas voller.'},
+ {id:'6D',sec:6,nm:'Leerer Monat',pick:1,html:phone(topBar('Fortschritt')+seg('Monat')+statD+bottom('chart','chart')),
+  txt:'Gestrichelte Säulen statt eines leeren Rasters, dazu ein Satz und der Weg zum heutigen Training. Passt zu jeder der drei Varianten.'},
+ {id:'7A',sec:7,nm:'Kachel feiert kurz',pick:1,html:phone(topBar('Heute')+strip('dots')+'<div style="height:18px"></div>'+doneCard+nextLine+bottom('today')),
+  txt:'Nach dem Abschliessen wird die Kachel grün und zeigt Wochenstand, Serie und den passenden nächsten Schritt. <b>Stark:</b> Belohnt ohne Konfetti und ohne Dauerschleife.'},
+ {id:'7B',sec:7,nm:'Wie war es?',html:phone(topBar('Heute')+strip('dots')+'<div style="height:18px"></div>'+doneCard+rateSheet),
+  txt:'Eine Frage mit drei Antworten direkt nach dem Abschliessen. <b>Stark:</b> Ein Tipp, und der Fortschritt kann später Belastung zeigen. <b>Schwach:</b> Ein Schritt mehr, deshalb überspringbar.'},
+ {id:'7C',sec:7,nm:'Wochenrückblick',html:phone(topBar('Heute')+strip('fill')+review+bottom('today')),
+  txt:'Am Sonntagabend ersetzt eine Rückblick-Karte die Trainingskachel. <b>Stark:</b> Ein fester Abschluss der Woche. <b>Schwach:</b> Erscheint nur einmal pro Woche.'},
+ {id:'8A',sec:8,nm:'Fortschritt in der Zeile',pick:1,html:piece(phaseA,116),
+  txt:'Woche, Resttage und ein schmaler Balken. <b>Stark:</b> Kleinster Eingriff. Im Gesamtvorschlag steht dieselbe Angabe direkt in der Kachel.'},
+ {id:'8B',sec:8,nm:'Jahresband',html:piece(phaseB,132),
+  txt:'Das Jahresband aus den Einstellungen, klein auf Heute. <b>Stark:</b> Zeigt auch, was als Nächstes kommt. <b>Schwach:</b> Für einen Blick am Morgen fast zu viel.'}
+];
+</script>
+
+<script>
+/* ---------- Aufbau, Auswahl merken, Auswahl kopieren ---------- */
+const KEY='forma_ideen_auswahl_2026_12_04';
+let chosen=new Set();
+try{chosen=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...chosen]));}catch(e){}};
+for(const box of document.querySelectorAll('.vars')){
+  box.innerHTML=V.filter(v=>String(v.sec)===box.dataset.sec).map(v=>
+    '<figure class="var" style="margin:0"><div class="lab"><span class="id">'+v.id+'</span><span class="nm">'+v.nm+'</span>'+
+    '<button class="like" type="button" data-id="'+v.id+'" aria-pressed="false" aria-label="'+v.id+' '+v.nm+' auswählen">'+ic('check',20,2.600)+'</button></div>'+
+    v.html+'<figcaption><p>'+v.txt+'</p>'+(v.pick?'<span class="mine">Meine Wahl</span>':'')+'</figcaption></figure>').join('');
+}
+document.getElementById('vorher').innerHTML='<div class="phone">'+topBar('Heute')+strip()+secHead+cardNow+phaseRow+remRow+bottom('today')+'</div>'+
+  [[3,262,226],[2,26,486],[1,4,566],[2,4,700],[4,330,752]].map(([n,x,y])=>'<span class="mk" style="left:calc('+x+'px*var(--s));top:calc('+y+'px*var(--s))">'+n+'</span>').join('');
+document.getElementById('nachher').innerHTML=screenNachher('c-white');
+function paint(){
+  for(const b of document.querySelectorAll('.like')) b.setAttribute('aria-pressed',String(chosen.has(b.dataset.id)));
+  const list=V.map(v=>v.id).filter(id=>chosen.has(id));
+  document.getElementById('selText').innerHTML=list.length?'Deine Auswahl: <b>'+list.join(', ')+'</b>':'Wähle Varianten mit dem Haken und schick mir die Liste.';
+  document.getElementById('copyBtn').disabled=!list.length;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.like'); if(!b) return;
+  chosen.has(b.dataset.id)?chosen.delete(b.dataset.id):chosen.add(b.dataset.id); save(); paint();
+});
+document.getElementById('mineBtn').onclick=()=>{V.filter(v=>v.pick).forEach(v=>chosen.add(v.id));save();paint();};
+document.getElementById('copyBtn').onclick=async()=>{
+  const byId=Object.fromEntries(V.map(v=>[v.id,v.nm]));
+  const text='Forma Design-Ideen, meine Auswahl: '+V.map(v=>v.id).filter(id=>chosen.has(id)).map(id=>id+' '+byId[id]).join(', ')+'.';
+  const btn=document.getElementById('copyBtn'),out=document.getElementById('copyOut');
+  try{await navigator.clipboard.writeText(text);btn.textContent='Kopiert';setTimeout(()=>{btn.textContent='Auswahl kopieren';},1800);}
+  catch(err){out.style.display='block';out.value=text;out.focus();out.select();}
+};
+const setMode=light=>{document.body.classList.toggle('light',light);document.getElementById('modeLight').setAttribute('aria-pressed',String(light));document.getElementById('modeDark').setAttribute('aria-pressed',String(!light));};
+document.getElementById('modeLight').onclick=()=>setMode(true);
+document.getElementById('modeDark').onclick=()=>setMode(false);
+paint();
+</script>
+</body>
+</html>

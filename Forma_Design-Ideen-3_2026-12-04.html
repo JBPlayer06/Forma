@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Design-Ideen Runde 3</title>
+<style>
+/* Plan: dieselbe dunkle Werkbank. Diese Runde zeigt keinen Variantenvergleich mehr, sondern den Stand zum
+   Einbauen. Das Hinzufuegen-Blatt und der Fortschritt sind antippbar, damit man die Ablaeufe spuert. */
+:root{--page:#0a0b0e;--panel:#13151a;--line:#262a33;--ink:#f3f4f7;--ink2:#a7abb6;--ink3:#737884;--hi:#ffb13d;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--s:.72;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--ui);padding:0 0 80px}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance;letter-spacing:-.02em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hi)}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin-top:12px;max-width:17em}
+.hero p{color:var(--ink2);max-width:64ch;margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:24px}
+.switch{display:inline-flex;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.switch button{min-height:40px;padding:0 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink2)}
+.switch button[aria-pressed=true]{background:#2a2e38;color:var(--ink)}
+.bar small{color:var(--ink3);font-size:13px}
+
+/* ---------- Handy-Mockup: 390 x 844, verkleinert ueber --s ---------- */
+.ph{width:calc(390px*var(--s));height:calc(844px*var(--s));flex:none;position:relative}
+.pc{width:calc(390px*var(--s));flex:none;position:relative}
+.phone,.piece{--bg:#07080b;--card:#1c1e24;--bg3:#282b33;--l1:#f6f7f9;--l2:#a6aab4;--l3:#474a54;--rule:rgba(166,170,180,.24);
+  --green:#3ddc6f;--orange:#ffa426;--blue:#5aa8ff;--on:#0b0d10;
+  --pill:#f6f7f9;--on-pill:#0b0d10;--pill-sh:none;--cta:#f6f7f9;--on-cta:#0b0d10;
+  --glass:rgba(42,44,52,.86);--glass-on:rgba(255,255,255,.13);
+  width:390px;transform:scale(var(--s));transform-origin:0 0;position:absolute;left:0;top:0;overflow:hidden;
+  background:var(--bg);color:var(--l1);font:16px/1.3 var(--ui)}
+.phone{height:844px;border-radius:46px;box-shadow:0 0 0 1px #30333d,0 0 0 7px #101216,0 0 0 8px #2a2d36}
+.piece{border-radius:22px;box-shadow:0 0 0 1px #30333d}
+body.light .phone,body.light .piece{--bg:#f2f2f7;--card:#fff;--bg3:#e9eaf0;--l1:#111318;--l2:#666a75;--l3:#c8cbd3;--rule:rgba(60,64,75,.17);
+  --green:#1fa650;--orange:#dd7a00;--blue:#1a6fe0;--on:#fff;
+  --pill:#fff;--on-pill:#111318;--pill-sh:0 4px 14px rgba(0,0,0,.14);--cta:#15171c;--on-cta:#fff;
+  --glass:rgba(255,255,255,.88);--glass-on:rgba(0,0,0,.07)}
+.phone *,.piece *{box-sizing:border-box}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding:76px 20px 0}
+.m-top h1{font-size:34px;font-weight:800;letter-spacing:-.9px;line-height:1.1}
+.m-av{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);display:grid;place-items:center;color:var(--l2)}
+.m-card{margin:0 20px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:18px;position:relative;overflow:hidden}
+.m-row{display:flex;align-items:center;gap:12px}.m-sp{flex:1}
+.m-kick{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.m-t{font-size:31px;font-weight:800;letter-spacing:-.8px;line-height:1.05}.m-s{font-size:14px;color:var(--l2);margin-top:5px}
+.m-cta{flex:1;height:50px;border-radius:12px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px}
+.m-cta.w{background:var(--cta);color:var(--on-cta);border-radius:999px;height:54px}
+.m-x{flex:none;width:50px;height:50px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--rule);display:grid;place-items:center;color:var(--l2)}
+.m-x.rd{border-radius:50%;width:54px;height:54px}
+.m-app{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--l2)}
+.m-app i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#fff;background:var(--a)}
+.m-app.hot i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--orange)}.m-app.hot{color:var(--l1);font-weight:700}
+
+/* ---------- Tagesleiste: unveraendert, ohne Farben ---------- */
+.m-strip{display:grid;grid-template-columns:repeat(7,1fr);padding:16px 20px 0;text-align:center}
+.m-day{height:64px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.m-day small{font-size:11px;color:var(--l2)}.m-day b{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.m-day.now{background:var(--pill);color:var(--on-pill);box-shadow:var(--pill-sh)}.m-day.now small{color:inherit;opacity:.72}
+
+/* ---------- Trainingskachel und Zeile fuer ein weiteres Training ---------- */
+.h-a{height:318px;display:flex;flex-direction:column;background:linear-gradient(158deg,color-mix(in srgb,var(--c) 34%,var(--card)) 0%,var(--card) 64%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,var(--rule))}
+.h-a .hi{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:var(--l1)}
+body.light .h-a .hi{background:rgba(0,0,0,.07)}
+.h-a .m-t{font-size:58px;letter-spacing:-2.4px;line-height:1}.h-a .m-s{font-size:16px;margin-top:8px}
+.wk{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:650;color:var(--l2)}
+.wk div{display:flex;gap:4px}.wk i{width:18px;height:5px;border-radius:3px;background:var(--l3)}.wk i.d{background:var(--l1)}
+.nxt{margin:12px 20px 0;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--l2);padding:0 4px}.nxt b{color:var(--l1);font-weight:650}
+.more{margin:10px 20px 0;height:58px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);display:flex;align-items:center;gap:12px;padding:0 12px}
+.more .sy{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,var(--bg3));color:var(--c)}
+.more b{display:block;font-size:16px;font-weight:650}.more small{display:block;font-size:12px;color:var(--l2)}
+.ck{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--l1)}
+
+/* ---------- Leiste unten ---------- */
+.one{margin:0 16px 18px;border-radius:30px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rule),0 10px 28px rgba(0,0,0,.3);padding:12px 10px 6px}
+.one .ap{display:flex;gap:2px}
+.one hr{border:0;border-top:1px solid var(--rule);margin:10px 6px 4px}
+.one .tb{display:flex;align-items:center}
+.one .tb span{flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;border-radius:18px}
+.one .tb span.on{background:var(--glass-on)}
+.one .tb .actc{flex:none;width:48px;height:48px;border-radius:50%;background:var(--glass-on);box-shadow:inset 0 0 0 1px var(--rule);margin:0 2px 0 8px}
+
+/* ---------- Woche: Zeitstrahl ---------- */
+.wkl{display:flex;align-items:center;gap:6px;padding:8px 20px 0;font-size:14px;color:var(--l2)}
+.wkl b{margin-left:auto;color:var(--l1);font-weight:700;font-variant-numeric:tabular-nums}
+.tl2{padding:10px 20px 0;position:relative}
+.tl2::before{content:"";position:absolute;left:43px;top:32px;bottom:28px;width:2px;background:var(--l3)}
+.tl2 .tr{display:flex;align-items:center;gap:12px;height:56px;position:relative}
+.tl2 .nd{flex:none;width:48px;display:grid;place-items:center;position:relative}
+.tl2 .nd i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--l3);color:var(--on)}
+.tl2 .done .nd i{background:var(--c);box-shadow:none}
+.tl2 .open .nd i{box-shadow:none;border:2px dashed var(--l3)}
+.tl2 .none .nd i{background:var(--cta);box-shadow:none}   /* Wahltag ohne Training: weiss wie bei Kraft, ohne Zeichen */
+.tl2 .none b{color:var(--l2)}.tl2 .none small,.tl2 .none em{opacity:.7}
+.tl2 .tr b{display:block;font-size:16px;font-weight:650}.tl2 .tr small{display:block;font-size:12px;color:var(--l2)}
+.tl2 .tr em{font-style:normal;margin-left:auto;font-size:12px;color:var(--l2);font-variant-numeric:tabular-nums}
+.tl2 .tr.grp{height:46px}.tl2 .tr.g1 em{transform:translateY(23px)}
+.tl2 .m-kick{display:block}
+.tn{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;margin-top:3px}.ts{display:block;font-size:12.5px;color:var(--l2)}
+.tl2 .tc{margin:6px 0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--orange) 40%,var(--rule));padding:14px 14px 14px 0;position:relative}
+.tl2 .tc .hd{display:flex;align-items:center;gap:12px}
+.tl2 .tc .nd i{width:28px;height:28px;background:var(--cta);color:var(--on-cta);box-shadow:none}
+.tl2 .tc .bt{display:flex;gap:10px;margin:12px 0 0 60px}
+.tl2 .tc .t2{margin-top:14px;height:40px}
+.tl2 .tc .t2 .nd i{width:22px;height:22px;background:var(--card);box-shadow:inset 0 0 0 2px var(--l3)}
+.tl2 .tc .t2 b{display:block;font-size:16px;font-weight:650}.tl2 .tc .t2 small{display:block;font-size:12px;color:var(--l2)}
+.tl2 .tc.two::after{content:"";position:absolute;left:23px;top:60px;height:96px;width:2px;background:var(--l3)}
+
+/* ---------- Hinzufuegen in zwei Schritten ---------- */
+.dimd{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:540px;border-radius:26px 26px 0 0;background:var(--card);box-shadow:0 -20px 60px rgba(0,0,0,.5);padding:12px 20px 26px;display:flex;flex-direction:column}
+.sheet .gr{flex:none;width:38px;height:5px;border-radius:3px;background:var(--l3);margin:0 auto 16px}
+.sheet h3{font-size:22px;font-weight:800;letter-spacing:-.5px}.sheet p{font-size:14px;color:var(--l2);margin-top:4px}
+.sheet .st{display:none;flex:1;flex-direction:column;min-height:0;animation:flip .25s ease-out}
+.sheet[data-step="1"] .st1,.sheet[data-step="2"] .st2{display:flex}
+@keyframes flip{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dlist{margin-top:10px}
+.dr{display:flex;align-items:center;gap:12px;width:100%;height:51px;text-align:left;border-top:1px solid var(--rule);color:inherit}
+.dr:first-child{border-top:0}
+.dr .dd{flex:none;width:40px;height:42px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.dr .dd small{font-size:10px;color:var(--l2)}.dr .dd b{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.dr.now .dd{background:var(--cta);color:var(--on-cta)}.dr.now .dd small{color:inherit;opacity:.72}
+.dr .tx{flex:1;min-width:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.dr .tx small{font-size:12.5px;color:var(--l2);font-weight:500}
+.dr .tx i{display:flex;color:var(--c)}
+.dr.mute .tx{color:var(--l2);font-weight:500}
+.dr>svg{color:var(--l2);flex:none}
+.backb{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--rule);background:var(--bg3);color:var(--l1)}
+.backb svg{transform:scaleX(-1)}
+.scap{font-size:13px;color:var(--l2);margin-top:14px}.scap b{color:var(--l1);font-weight:650}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cg span{height:48px;border-radius:14px;background:var(--bg3);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:15px;font-weight:600;cursor:pointer}
+.cg span.on{box-shadow:inset 0 0 0 2px var(--l1)}
+.cg i{display:flex;color:var(--c)}
+.skip{text-align:center;font-size:14px;font-weight:600;color:var(--l2);margin-top:auto;padding-top:12px}
+
+/* ---------- Fortschritt: eine Kachel, immer gleich hoch ---------- */
+.sg{margin:16px 20px 0;height:44px;border-radius:12px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--rule);display:flex;padding:3px}
+.sg span{flex:1;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--l2);border-radius:9px;cursor:pointer}.sg span.on{background:var(--card);color:var(--l1)}
+.pc1{margin:10px 20px 0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);padding:14px 16px}
+.bn{display:flex;align-items:center;gap:12px}.bn b{font-size:50px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.bn span{font-size:15px;line-height:1.25}
+.kwb{margin-left:auto;flex:none;height:36px;min-width:72px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 var(--ui);color:var(--l1);background:var(--bg3);box-shadow:inset 0 0 0 1px var(--rule);font-variant-numeric:tabular-nums}
+.cmp{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--l2);margin-top:8px;height:18px;white-space:nowrap}.cmp b{color:var(--l1);font-weight:650;font-variant-numeric:tabular-nums}
+.fb{height:240px;margin-top:12px;animation:flip .25s ease-out}
+.calw{height:100%;display:flex;flex-direction:column;gap:5px}
+.calh{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calh small{font-size:10.5px;color:var(--l2);text-align:center;line-height:14px}
+.cal{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:5px;min-height:0}
+.cal.one-row{flex:none;grid-auto-rows:34px}
+.cal i{border-radius:9px;background:var(--bg3);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--l2);font-variant-numeric:tabular-nums}
+.cal i.v{background:none}.cal i.d{background:var(--c);color:var(--on);font-weight:700}
+.cal i.f{background:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.cal i.t0{background:none;box-shadow:inset 0 0 0 2px var(--l1);color:var(--l1);font-weight:700}
+.cal i.d2{background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%);color:var(--on);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:12px;height:214px;padding:0 4px;border-bottom:1px solid var(--rule)}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bars .b em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.bars .b i{width:100%;display:block}.bars .b i.top{border-radius:7px 7px 0 0}
+.bars .b u{position:absolute;left:-4px;right:-4px;border-top:2px dashed var(--l2);opacity:.7}
+.bars .b.empty i{background:none;border:1.5px dashed var(--l3);border-bottom:0;border-radius:7px 7px 0 0}
+.bl{display:flex;gap:12px;padding:6px 4px 0;font-size:11px;color:var(--l2);line-height:14px}.bl span{flex:1;text-align:center;white-space:nowrap}.bl .cur{color:var(--l1);font-weight:700}
+.ybars{display:flex;align-items:flex-end;gap:2px;height:214px;border-bottom:1px solid var(--rule)}
+.ybars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.ybars .b i{display:block;width:100%}.ybars .b i.top{border-radius:2px 2px 0 0}
+.ybars .b.f i{height:4px;background:var(--bg3);border-radius:2px 2px 0 0}
+.yl{display:flex;justify-content:space-between;padding-top:6px;font-size:10px;color:var(--l2);line-height:14px}.yl .cur{color:var(--l1);font-weight:700}
+.ym{display:grid;grid-template-columns:repeat(4,68px);justify-content:space-between;row-gap:9px;height:100%}
+.ym small{display:block;font-size:10.5px;font-weight:600;color:var(--l2);height:16px;line-height:14px}.ym .cur small{color:var(--l1)}
+.ym .g{display:grid;grid-template-columns:repeat(7,8px);grid-auto-rows:8px;gap:2px}
+.ym .g i{border-radius:2.5px;background:var(--bg3)}
+.ym .g i.v{background:none}.ym .g i.d{background:var(--c)}.ym .g i.d2{background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%)}
+.ym .g i.f{background:none;box-shadow:inset 0 0 0 1px var(--rule)}.ym .g i.t0{background:none;box-shadow:inset 0 0 0 1.5px var(--l1)}
+.wcs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:100%}
+.wc{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:0}
+.wc small{font-size:10.5px;color:var(--l2);line-height:14px}
+.wc u{text-decoration:none;font-size:11px;color:var(--l2);line-height:14px;font-variant-numeric:tabular-nums}
+.wc.now small,.wc.now u{color:var(--l1);font-weight:700}
+.wc .sl{flex:1;width:100%;border-radius:11px;background:var(--bg3);display:flex;flex-direction:column-reverse;gap:4px;padding:4px;min-height:0}
+.wc.now .sl{box-shadow:inset 0 0 0 2px var(--l1);background:none}
+.wc .sl i{flex:0 1 92px;border-radius:8px;display:grid;place-items:center;min-height:0}
+.wc .sl i.d{background:var(--c);color:var(--on)}
+.wc .sl i.p{box-shadow:inset 0 0 0 1.5px var(--c);color:var(--c)}
+.wc .sl i.o{border:1.5px dashed var(--l3)}
+.lg{display:flex;gap:14px;font-size:11.5px;color:var(--l2);margin-top:12px;height:16px;line-height:16px;white-space:nowrap}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.go{margin:12px 20px 0;height:50px;font-size:15px}
+
+/* ---------- Seite ---------- */
+.diag{padding:44px 0 10px}
+.diag h2,.idea h2{font-size:26px;line-height:1.15}
+ul.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0 0;padding:0}
+ul.why.w3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.why li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.why b{display:block;font-size:16px;margin-bottom:6px}.why span{color:var(--ink2);font-size:14.5px;line-height:1.5}
+.ba{display:flex;flex-wrap:wrap;gap:34px 44px;align-items:flex-start;margin-top:28px;--s:.8}
+.ba figure{margin:0}.ba figcaption{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
+.idea{padding:54px 0 0}
+.idea .head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;border-top:1px solid var(--line);padding-top:26px}
+.idea .num{font-size:44px;font-weight:800;line-height:1;color:var(--ink3);font-variant-numeric:tabular-nums}
+.idea .head p{grid-column:2;color:var(--ink2);max-width:68ch;font-size:15.5px}
+.sub{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:30px}
+.sub+.vars{margin-top:8px}
+.vars{display:flex;gap:30px;margin-top:28px;overflow-x:auto;padding:10px 4px 22px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.var{flex:none;scroll-snap-align:start;width:calc(390px*var(--s));margin:0}
+.var .nm{font-weight:700;font-size:15px;line-height:1.2;margin-bottom:14px}
+.var p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin-top:14px}
+.var p b{color:var(--ink)}
+.end{margin-top:26px;color:var(--ink2);max-width:70ch}.end b{color:var(--ink)}
+@media (max-width:700px){:root{--s:.78}.ba{--s:.84}.idea .num{font-size:34px}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Forma · Entwurf · Runde 3 · 4. Dezember 2026</div>
+  <h1>Runde 3: der Stand zum Einbauen</h1>
+  <p>Eingesetzt ist alles, womit du einverstanden warst. Neu in dieser Runde: die Tagesleiste wieder ohne Farben, der weisse Punkt beim Wahltag ohne Training, das Hinzufügen in zwei Schritten, ein Vorschlag für mehrere Trainings am selben Tag und der Fortschritt mit einer Kachel, die immer gleich gross ist. Alles sind Mockups mit Beispieldaten.</p>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Darstellung der Mockups">
+      <button id="modeDark" aria-pressed="true">Dunkel</button><button id="modeLight" aria-pressed="false">Hell</button>
+    </div>
+    <small>App-Symbole und Sportsymbole sind hier Platzhalter. In der App bleiben deine.</small>
+  </div>
+</div></header>
+
+<section class="diag"><div class="wrap">
+  <h2>Der Stand</h2>
+  <div class="ba">
+    <figure><figcaption>Heute</figcaption><div class="ph" id="st-heute"></div></figure>
+    <figure><figcaption>Woche</figcaption><div class="ph" id="st-woche"></div></figure>
+    <figure><figcaption>Fortschritt, antippbar</figcaption><div class="ph" id="st-fort"></div></figure>
+  </div>
+  <ul class="why">
+    <li><b>Tagesleiste</b><span>Wie in der App heute: die weisse Pille, sonst keine Farben. Den Wochenstand zeigt die Zeile «2 von 6 diese Woche» in der Kachel.</span></li>
+    <li><b>Wahltag ohne Training</b><span>Der Punkt ist gefüllt wie bei Kraft, ohne Zeichen. Kommende Wahltage behalten den gestrichelten Ring, weil dort noch etwas zu wählen ist.</span></li>
+    <li><b>Fortschritt zum Antippen</b><span>Im rechten Handy kannst du oben zwischen Woche, Monat und Jahr wechseln und in der Kachel zwischen «KW 49» und «Tage». Die Kachel und der Knopf darunter bleiben an ihrem Platz.</span></li>
+  </ul>
+</div></section>
+
+<section class="idea" id="idee-1"><div class="wrap">
+  <div class="head"><div class="num">1</div><h2>Training hinzufügen in zwei Schritten</h2>
+  <p>Zuerst der Tag, dann das Training. Im zweiten Schritt führt der Pfeil oben links zurück zur Tageswahl. Beide Mockups sind antippbar: Wähle links einen Tag, rechts geht es mit dem Pfeil zurück.</p></div>
+  <div class="vars" data-sec="1"></div>
+</div></section>
+
+<section class="idea" id="idee-2"><div class="wrap">
+  <div class="head"><div class="num">2</div><h2>Mehrere Trainings an einem Tag</h2>
+  <p>Ja, das habe ich mir überlegt, weil «Neu» genau dazu führt. Die Regel ist überall dieselbe: Jedes Training bleibt ein eigenes Element mit eigenem Zustand, und Trainings am selben Tag rücken zusammen. Im Beispiel kommt heute Joggen zu Kraft dazu, am Montag liegen Joggen und Pilates.</p></div>
+  <div class="vars" data-sec="2"></div>
+</div></section>
+
+<section class="idea" id="idee-3"><div class="wrap">
+  <div class="head"><div class="num">3</div><h2>Fortschritt: sechs Zustände, eine Grösse</h2>
+  <p>Die Kachel ist immer gleich hoch, egal ob oben Woche, Monat oder Jahr gewählt ist und ob sie Tage oder Kalenderwochen zeigt. Der Knopf heisst «KW 49» und in der anderen Ansicht «Tage». Weil nichts mehr springt, bleibt auch «Zum Training von heute» immer an derselben Stelle.</p></div>
+  <div class="sub">Tagesansicht</div>
+  <div class="vars" data-sec="3a"></div>
+  <div class="sub">KW-Ansicht</div>
+  <div class="vars" data-sec="3b"></div>
+</div></section>
+
+<section class="idea" id="idee-4"><div class="wrap">
+  <div class="head"><div class="num">4</div><h2>Das steht jetzt fest</h2>
+  <p>Die Liste, nach der ich einbauen würde.</p></div>
+  <ul class="why w3">
+    <li><b>Heute</b><span>Trainingskachel mit Farbfläche, grossem Namen und weissem Hauptknopf. Tagesleiste unverändert. Weitere Trainings von heute als Zeile unter der Kachel.</span></li>
+    <li><b>Leiste unten</b><span>Apps und Tabs in einer Glasfläche. Die Handlung sitzt als eigener Kreis am Ende: «Neu» auf Heute und in der Woche, die Uhr für «Zeitraum» im Fortschritt.</span></li>
+    <li><b>Woche</b><span>Zeitstrahl, heute als Karte hinter der Zeile. Wahltag ohne Training mit gefülltem Punkt und «Kein Training». Der Kalender öffnet sich über die Zeile «KW 49 · 30. Nov. bis 6. Dez.».</span></li>
+    <li><b>Hinzufügen</b><span>Zwei Schritte mit Pfeil zurück. In der Woche beginnt es beim Tag, auf Heute direkt beim Training.</span></li>
+    <li><b>Fortschritt</b><span>Eine gleich hohe Kachel für Woche, Monat und Jahr. Knopf «KW 49» und «Tage». Vergleich als Satz, abschaltbar in den Einstellungen. «Zum Training von heute» unter der Kachel.</span></li>
+    <li><b>Mehrere Trainings</b><span>Ein Knoten je Training in der Woche, gestapelte Felder im Fortschritt, geteiltes Feld im Monatskalender.</span></li>
+  </ul>
+  <p class="end">Wenn das so passt, baue ich es in den Entwurf <b>Forma 2.1</b> ein. Forma 2.0 bleibt unberührt.</p>
+</div></section>
+
+<script>
+'use strict';
+/* ---------- Symbole: eigene, einfache Strich-Platzhalter im 24er-Raster ---------- */
+const I={
+ kraft:'<path d="M3.5 9.5v5M6.5 7v10M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+ cardio:'<path d="M3 12.8h3.7l2.3-5.6 3.5 10 2.7-6.6 1.3 2.2H21"/>',
+ flex:'<circle cx="15.2" cy="4.9" r="1.9"/><path d="M5 20.2c2.6-1.3 4.5-3.5 5.4-6.6l1.2-4 4.8 2.4M10.6 13.4l4 2.6.8 4.2"/>',
+ swim:'<path d="M3 16.4c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M3 20c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"/><circle cx="17" cy="8" r="1.9"/><path d="M6.4 12.6l4.3-3.5 3.3 2.7"/>',
+ bike:'<circle cx="6" cy="16.5" r="3.4"/><circle cx="18" cy="16.5" r="3.4"/><path d="M6 16.5l3.6-7.5h5.2l3.2 7.5M9.6 9l3 7.5M8.4 6.5h2.6M14.8 9l-.8-2.5h2"/>',
+ bolt:'<path d="M13 3.5L5.5 13.5H11l-1 7 7.5-10H12z"/>',
+ mat:'<circle cx="12" cy="8.5" r="4.2"/><path d="M4 19.5h16"/>',
+ check:'<path d="M5 12.6l4.3 4.3L19 7"/>',x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ chev:'<path d="M9 5.5l6.5 6.5L9 18.5"/>',up:'<path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/>',down:'<path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/>',eq:'<path d="M6 9.5h12M6 14.5h12"/>',
+ person:'<circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9.7" r="3.2"/><path d="M5.5 18.5C7.2 16.3 9.5 15.1 12 15.1s4.8 1.2 6.5 3.4"/>',
+ today:'<rect x="4" y="5.5" width="13" height="10.5" rx="2.4"/><path d="M8 19.5h9.5A2.5 2.5 0 0 0 20 17V9.5"/>',
+ week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/>',
+ chart:'<path d="M6 20v-8M12 20V5M18 20v-5"/>',
+ clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/>'
+};
+const ic=(n,s=24,w=1.9)=>'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';
+
+/* ---------- Beispielwoche: Mo erledigt, Di Wahltag ohne Training, Mi erledigt, Do heute ---------- */
+const W=[
+ {d:'Mo',n:30,st:'done',c:'green',name:'Joggen',icon:'cardio',full:'Montag',date:'30. November',sum:'erledigt',has:'Schon an diesem Tag: <b>Joggen</b>, erledigt'},
+ {d:'Di',n:1,st:'none',c:'',name:'Wahltag',icon:'',full:'Dienstag',date:'1. Dezember',sum:'Kein Training',has:'An diesem Tag liegt noch nichts'},
+ {d:'Mi',n:2,st:'done',c:'blue',name:'Yoga',icon:'flex',full:'Mittwoch',date:'2. Dezember',sum:'erledigt',has:'Schon an diesem Tag: <b>Yoga</b>, erledigt'},
+ {d:'Do',n:3,st:'now',c:'orange',name:'Kraft',icon:'kraft',full:'Donnerstag',date:'3. Dezember',sum:'heute geplant',has:'Schon an diesem Tag: <b>Kraft</b>'},
+ {d:'Fr',n:4,st:'plan',c:'blue',name:'Yoga',icon:'flex',full:'Freitag',date:'4. Dezember',sum:'geplant',has:'Schon an diesem Tag: <b>Yoga</b>'},
+ {d:'Sa',n:5,st:'open',c:'',name:'Wahltag',icon:'',full:'Samstag',date:'5. Dezember',sum:'noch frei',has:'Wahltag, noch frei'},
+ {d:'So',n:6,st:'open',c:'',name:'Wahltag',icon:'',full:'Sonntag',date:'6. Dezember',sum:'noch frei',has:'Wahltag, noch frei'}];
+const col=c=>c?'var(--'+c+')':'var(--l3)';
+const topBar=t=>'<div class="m-top"><h1>'+t+'</h1><span class="m-av">'+ic('person',27,1.7)+'</span></div>';
+const strip=()=>'<div class="m-strip">'+W.map(x=>'<div class="m-day'+(x.st==='now'?' now':'')+'"><small>'+x.d+'</small><b>'+x.n+'</b></div>').join('')+'</div>';
+const wkSeg=(n,t)=>'<div class="wk"><div>'+Array.from({length:t},(_,i)=>'<i class="'+(i<n?'d':'')+'"></i>').join('')+'</div>'+n+' von '+t+' diese Woche</div>';
+function heroA(h,done,total){
+  return '<div class="m-card h-a" style="--c:var(--orange);height:'+h+'px">'+
+   '<div class="m-row" style="align-items:flex-start"><span class="m-kick" style="padding-top:6px">Kraft · Phase 1 · Woche 1 von 13</span><span class="m-sp"></span><span class="hi">'+ic('kraft',28,2)+'</span></div>'+
+   '<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px"><div class="m-t">Kraft</div><div class="m-s">Dein Ganzkörpertraining</div></div>'+
+   '<div style="margin-bottom:16px">'+wkSeg(done,total)+'</div>'+
+   '<div class="m-row" style="gap:10px"><span class="m-cta w">'+ic('check',19,2.4)+'Training abschliessen</span><span class="m-x rd">'+ic('x',18,2.2)+'</span></div></div>';
+}
+const nextLine='<div class="nxt">'+ic('chev',15,2.2)+'<span>Morgen <b>Yoga</b> · Samstag <b>Wahltag</b></span></div>';
+const moreRow='<div class="more" style="--c:var(--green)"><span class="sy">'+ic('cardio',20,2)+'</span><div><b>Joggen</b><small>Danach heute · zusätzlich</small></div><span class="ck">'+ic('check',17,2.4)+'</span></div>';
+
+/* ---------- Leiste unten ---------- */
+const APPS=[['GOWOD','G','#2b6de0'],['NTC','N','#1d1e22'],['Journal','J','#7a56e8'],['Health','H','#e2475e'],['Fitness','F','#2fb56a'],['Bevel','B','#8b8f99']];
+const TABS=[['today','Heute'],['week','Woche'],['chart','Fortschritt']];
+const bar=(on,icon)=>'<div class="one"><div class="ap">'+APPS.map((a,i)=>'<div class="m-app '+(i===1?'hot':'')+'"><i style="--a:'+a[2]+'">'+a[1]+'</i>'+a[0]+'</div>').join('')+'</div><hr><div class="tb">'+
+  TABS.map(t=>'<span class="'+(t[0]===on?'on':'')+'">'+ic(t[0],22,2)+t[1]+'</span>').join('')+'<span class="actc">'+ic(icon||'plus',24,2.2)+'</span></div></div>';
+const foot=(on,icon)=>'<div style="position:absolute;left:0;right:0;bottom:0">'+bar(on,icon)+'</div>';
+
+/* ---------- Woche ---------- */
+const wkl='<div class="wkl">KW 49 · 30. Nov. bis 6. Dez.'+ic('chev',14,2.4)+'<b>2 von 6</b></div>';
+const STXT={done:'Erledigt',none:'Kein Training',plan:'Geplant',open:'Training wählen'};
+const tr=(cls,c,name,sub,date)=>'<div class="tr '+cls+'" style="--c:'+col(c)+'"><span class="nd"><i>'+(cls.indexOf('done')>=0?ic('check',13,3.2):'')+'</i></span><div><b>'+name+'</b><small>'+sub+'</small></div>'+(date?'<em>'+date+'</em>':'')+'</div>';
+function todayCard(multi){
+  return '<div class="tc'+(multi?' two':'')+'"><div class="hd"><span class="nd"><i>'+ic('kraft',16,2.4)+'</i></span><div><span class="m-kick" style="color:var(--orange)">Heute · Do 3</span><b class="tn">Kraft</b><small class="ts">Dein Ganzkörpertraining</small></div></div>'+
+    '<div class="bt"><span class="m-cta w" style="height:44px;font-size:14px">'+ic('check',17,2.4)+'Abschliessen</span><span class="m-x rd" style="width:44px;height:44px">'+ic('x',16,2.2)+'</span></div>'+
+    (multi?'<div class="hd t2"><span class="nd"><i></i></span><div><b>Joggen</b><small>Zusätzlich</small></div><span class="ck">'+ic('check',17,2.4)+'</span></div>':'')+'</div>';
+}
+function timeline(multi,count){
+  let h='<div class="tl2">';
+  for(const x of W.slice(0,count||7)){
+    if(x.st==='now') h+=todayCard(multi);
+    else if(multi&&x.d==='Mo') h+=tr('done grp g1','green','Joggen','Erledigt','Mo 30')+tr('done grp','orange','Pilates','Erledigt','');
+    else h+=tr(x.st,x.c,x.name,STXT[x.st],x.d+' '+x.n);
+  }
+  return h+'</div>';
+}
+const weekScreen=()=>topBar('Woche')+wkl+timeline(false)+foot('week');
+
+/* ---------- Hinzufuegen: Schritt 1 Tag, Schritt 2 Training ---------- */
+const TRAIN=[['Joggen','cardio','green'],['Indoorbike','bike','green'],['Schwimmen','swim','green'],['Kraft','kraft','orange'],['HIIT','bolt','orange'],['Pilates','mat','orange'],['Yoga','flex','blue']];
+function addSheet(step){
+  const rows=W.map((x,i)=>'<button type="button" class="dr'+(x.st==='now'?' now':'')+(x.icon?'':' mute')+'" data-i="'+i+'" aria-label="'+x.full+', '+x.date+' wählen"><span class="dd"><small>'+x.d+'</small><b>'+x.n+'</b></span>'+
+    '<span class="tx">'+(x.icon?'<i style="--c:'+col(x.c)+'">'+ic(x.icon,20,2)+'</i>'+x.name+' <small>'+x.sum+'</small>':(x.st==='none'?x.sum:x.name+' <small>'+x.sum+'</small>'))+'</span>'+ic('chev',16,2.2)+'</button>').join('');
+  const d=W[3];
+  return '<div class="dimd"></div><div class="sheet" data-step="'+step+'"><div class="gr"></div>'+
+   '<div class="st st1"><h3>Training hinzufügen</h3><p>Schritt 1 von 2 · An welchem Tag?</p><div class="dlist">'+rows+'</div><div class="skip">Abbrechen</div></div>'+
+   '<div class="st st2"><div class="m-row"><button type="button" class="backb" aria-label="Zurück zur Tageswahl">'+ic('chev',20,2.4)+'</button><div><h3 class="dn">'+d.full+'</h3><p class="dt">'+d.date+' · Schritt 2 von 2</p></div></div>'+
+   '<div class="scap has">'+d.has+'</div><div class="cg">'+TRAIN.map((t,i)=>'<span class="'+(i===0?'on':'')+'"><i style="--c:var(--'+t[2]+')">'+ic(t[1],22,1.9)+'</i>'+t[0]+'</span>').join('')+'</div>'+
+   '<div class="m-row" style="margin-top:16px"><span class="m-cta w cta2" style="height:52px">Am '+d.full+' hinzufügen</span></div><div class="skip">Abbrechen</div></div></div>';
+}
+
+/* ---------- Fortschritt ---------- */
+const CC=['var(--green)','var(--orange)','var(--blue)'];
+const ML=[31,28,31,30,31,30,31,31,30,31,30,31],MS=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const M0=ML.map((x,i)=>ML.slice(0,i).reduce((a,b)=>a+b,0));   /* Tage vor dem Monat */
+const TODAY=337;                                              /* 3. Dezember 2026 als Tag im Jahr */
+/* Beispieljahr: fester Zufall bis Ende Oktober, November und Dezember wie in den frueheren Runden */
+const YD={};
+(()=>{let s=20261204;const r=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
+  const P=[[0,.85],[-1,.45],[2,.8],[1,.85],[2,.6],[-1,.5],[0,.12]];
+  for(let d=1;d<=304;d++){const p=P[(d+2)%7];if(r()<p[1]){const a=p[0]<0?Math.floor(r()*3):p[0];YD[d]=[a];if(r()<.06)YD[d].push((a+1)%3);}}
+  const N={2:0,4:1,5:2,6:0,9:0,10:1,12:[1,2],13:0,16:1,18:2,19:0,23:0,24:1,26:[1,2],27:0,30:0};
+  for(const k in N)YD[304+ +k]=[].concat(N[k]);
+  YD[336]=[2];
+})();
+let YN=0,YDAYS=0;for(const k in YD){if(+k<=TODAY){YN+=YD[k].length;YDAYS++;}}
+const cell=d=>{const v=YD[d];if(v&&d<=TODAY)return v.length>1?['d2','--c:'+CC[v[0]]+';--c2:'+CC[v[1]]]:['d','--c:'+CC[v[0]]];return [d===TODAY?'t0':d>TODAY?'f':'',''];};
+const DN=['Mo','Di','Mi','Do','Fr','Sa','So'];
+function calBig(m){
+  let h='<div class="calw"><div class="calh">'+DN.map(d=>'<small>'+d+'</small>').join('')+'</div><div class="cal">'+'<i class="v"></i>'.repeat((M0[m]+3)%7);
+  for(let d=1;d<=ML[m];d++){const c=cell(M0[m]+d);h+='<i class="'+c[0]+'"'+(c[1]?' style="'+c[1]+'"':'')+'>'+d+'</i>';}
+  return h+'</div></div>';
+}
+function yearMini(){
+  return '<div class="ym">'+ML.map((len,m)=>{let g='<i class="v"></i>'.repeat((M0[m]+3)%7);
+    for(let d=1;d<=len;d++){const c=cell(M0[m]+d);g+='<i class="'+c[0]+'"'+(c[1]?' style="'+c[1]+'"':'')+'></i>';}
+    return '<div'+(m===11?' class="cur"':'')+'><small>'+MS[m]+'</small><div class="g">'+g+'</div></div>';}).join('')+'</div>';
+}
+function yearBars(){
+  const wk=Array.from({length:53},()=>[0,0,0]);
+  for(const k in YD){const d=+k;if(d<=TODAY)for(const a of YD[k])wk[Math.floor((d+2)/7)][a]++;}
+  const u=Math.floor(200/Math.max.apply(null,wk.map(w=>w[0]+w[1]+w[2])));
+  return '<div class="ybars">'+wk.map((w,i)=>{
+    if(i>=49) return '<div class="b f"><i></i></div>';
+    let first=true;
+    return '<div class="b">'+[0,1,2].map(a=>{if(!w[a])return '';const c=first?' class="top"':'';first=false;return '<i'+c+' style="height:'+(w[a]*u)+'px;background:'+CC[a]+'"></i>';}).join('')+'</div>';
+  }).join('')+'</div><div class="yl">'+MS.map((t,i)=>'<span'+(i===11?' class="cur"':'')+'>'+t+'</span>').join('')+'</div>';
+}
+/* je Woche: Nummer, erledigt, geplant, [Cardio, Kraft, Beweglichkeit], laufende Woche */
+function kwBars(list){
+  const u=30;
+  return '<div class="bars">'+list.map(w=>{
+    const d=w[1],p=w[2];
+    if(!d) return '<div class="b empty"><i style="height:'+Math.max(p*u,8)+'px"></i></div>';
+    let first=true;
+    return '<div class="b">'+(p>d?'<u style="bottom:'+(p*u)+'px"></u>':'')+'<em style="bottom:'+(Math.max(d,p)*u+6)+'px">'+d+'</em>'+w[3].map((n,i)=>{if(!n)return '';const c=first?' class="top"':'';first=false;return '<i'+c+' style="height:'+(n*u)+'px;background:'+CC[i]+'"></i>';}).join('')+'</div>';
+  }).join('')+'</div><div class="bl">'+list.map(w=>'<span'+(w[4]?' class="cur"':'')+'>KW '+w[0]+'</span>').join('')+'</div>';
+}
+const WK6=[['44',5,6,[2,2,1]],['45',4,5,[2,1,1]],['46',5,6,[2,2,1]],['47',3,5,[1,1,1]],['48',5,5,[2,2,1]],['49',2,6,[1,0,1],1]];
+const NOVKW=[['44',0,0],['45',4,5,[2,1,1]],['46',5,6,[2,2,1]],['47',3,5,[1,1,1]],['48',5,5,[2,2,1]],['49',1,1,[1,0,0],1]];
+const DECKW=[['49',1,5,[0,0,1],1],['50',0,6],['51',0,6],['52',0,6],['53',0,4]];
+/* Woche als sieben Spalten: d erledigt, p geplant, o offener Wahltag */
+function weekCols(multi){
+  const blocks=x=>{
+    if(multi&&x.d==='Mo') return '<i class="d" style="--c:var(--green)">'+ic('cardio',20,2)+'</i><i class="d" style="--c:var(--orange)">'+ic('mat',20,2)+'</i>';
+    if(multi&&x.d==='Do') return '<i class="p" style="--c:var(--orange)">'+ic('kraft',20,2)+'</i><i class="p" style="--c:var(--green)">'+ic('cardio',20,2)+'</i>';
+    if(x.st==='done') return '<i class="d" style="--c:'+col(x.c)+'">'+ic(x.icon,20,2)+'</i>';
+    if(x.st==='now'||x.st==='plan') return '<i class="p" style="--c:'+col(x.c)+'">'+ic(x.icon,20,2)+'</i>';
+    return x.st==='open'?'<i class="o"></i>':'';
+  };
+  return '<div class="wcs">'+W.map(x=>'<div class="wc'+(x.st==='now'?' now':'')+'"><small>'+x.d+'</small><div class="sl">'+blocks(x)+'</div><u>'+x.n+'</u></div>').join('')+'</div>';
+}
+const cmp=(d,t)=>'<div class="cmp">'+ic(d>0?'up':d<0?'down':'eq',14,2.4)+'<span>'+(d>0?'<b>'+d+' mehr</b> als '+t:d<0?'<b>'+(-d)+' weniger</b> als '+t:'<b>Gleich viele</b> wie '+t)+'</span></div>';
+const leg=plan=>'<div class="lg"><span><i style="background:var(--green)"></i>Cardio</span><span><i style="background:var(--orange)"></i>Kraft</span><span><i style="background:var(--blue)"></i>Beweglichkeit</span>'+(plan?'<span>- - geplant</span>':'')+'</div>';
+function fortState(sg,mk){
+  if(sg==='Woche') return {kick:'In dieser Woche',n:2,sub:'Trainings an<br>2 Tagen',cmp:cmp(-1,'letzte Woche bis Donnerstag'),tage:weekCols(false),kw:kwBars(WK6),plan:1};
+  if(sg==='Jahr') return {kick:'Im Jahr 2026',n:YN,sub:'Trainings an<br>'+YDAYS+' Tagen',cmp:cmp(12,'2025 bis zum 3. Dezember'),tage:yearMini(),kw:yearBars(),plan:0};
+  return mk==='nov'?{kick:'Im November',n:18,sub:'Trainings an<br>16 Tagen',cmp:cmp(3,'im Oktober'),tage:calBig(10),kw:kwBars(NOVKW),plan:1}
+                   :{kick:'Im Dezember',n:1,sub:'Training an<br>1 Tag',cmp:cmp(0,'im November bis zum 3.'),tage:calBig(11),kw:kwBars(DECKW),plan:1};
+}
+const go='<span class="m-cta w go">Zum Training von heute'+ic('chev',16,2.4)+'</span>';
+function fortInner(sg,view,mk){
+  const S=fortState(sg,mk),kw=view==='kw';
+  return '<div class="sg" role="group" aria-label="Zeitraum">'+['Woche','Monat','Jahr'].map(t=>'<span class="'+(t===sg?'on':'')+'">'+t+'</span>').join('')+'</div>'+
+   '<div class="pc1 mt"><span class="m-kick" style="color:var(--l2)">'+S.kick+'</span><div class="bn" style="margin-top:8px"><b>'+S.n+'</b><span>'+S.sub+'</span>'+
+   '<button type="button" class="kwb" aria-label="'+(kw?'Zur Tagesansicht wechseln':'Zur Ansicht nach Kalenderwochen wechseln')+'">'+(kw?'Tage':'KW 49')+'</button></div>'+S.cmp+
+   '<div class="fb">'+(kw?S.kw:S.tage)+'</div>'+leg(kw&&S.plan)+'</div>'+go;
+}
+const fx=(sg,view,mk)=>'<div class="fx" data-seg="'+sg+'" data-view="'+view+'" data-m="'+mk+'">'+fortInner(sg,view,mk)+'</div>';
+const fortScreen=(sg,view,mk)=>topBar('Fortschritt')+fx(sg,view,mk)+foot('chart','clock');
+
+/* ---------- Bausteine und Abschnitte ---------- */
+const phone=inner=>'<div class="ph"><div class="phone">'+inner+'</div></div>';
+const piece=(inner,h)=>'<div class="pc" style="height:calc('+h+'px*var(--s))"><div class="piece" style="height:'+h+'px">'+inner+'</div></div>';
+const sp16='<div style="height:16px"></div>';
+const calRow='<div class="cal one-row">'+[[9,0],[10,1],[11],[12,1,2],[13,0],[14],[15]].map(c=>c.length===3?'<i class="d2" style="--c:'+CC[c[1]]+';--c2:'+CC[c[2]]+'">'+c[0]+'</i>':c.length===2?'<i class="d" style="--c:'+CC[c[1]]+'">'+c[0]+'</i>':'<i>'+c[0]+'</i>').join('')+'</div>';
+const V=[
+ {sec:'1',nm:'Schritt 1: der Tag',html:phone(weekScreen()+addSheet(1)),
+  txt:'Sieben Zeilen, je mit dem, was an diesem Tag schon liegt. Ein Tipp auf die Zeile führt weiter, es braucht keinen zusätzlichen Knopf. Heute ist markiert.'},
+ {sec:'1',nm:'Schritt 2: das Training',html:phone(weekScreen()+addSheet(2)),
+  txt:'Oben stehen der gewählte Tag und der Pfeil zurück. Darunter die Trainings und der Knopf mit dem Tag im Namen. Das Blatt bleibt in beiden Schritten gleich hoch. Auf Heute öffnet «Neu» direkt diesen Schritt mit dem heutigen Tag, der Pfeil führt auch dort zur Tageswahl.'},
+
+ {sec:'2',nm:'Heute',html:phone(topBar('Heute')+strip()+sp16+heroA(316,2,7)+moreRow+nextLine+foot('today')),
+  txt:'Die Kachel gehört immer dem nächsten offenen Training. Weitere Trainings von heute stehen als Zeile darunter, mit eigenem Haken. Ist das erste abgeschlossen, rückt das nächste in die Kachel. Der Wochenstand zählt das zusätzliche Training mit.'},
+ {sec:'2',nm:'Woche',html:piece('<div style="height:8px"></div>'+timeline(true,5),508),
+  txt:'Jedes Training ist ein eigener Knoten auf der Linie. Am selben Tag stehen die Knoten enger, und das Datum steht nur einmal. In der Karte von heute liegt das zweite Training als schmale Zeile unter dem ersten.'},
+ {sec:'2',nm:'Fortschritt',html:piece('<div style="padding:20px"><span class="m-kick" style="color:var(--l2)">In der Woche</span><div style="height:206px;margin-top:10px">'+weekCols(true)+'</div><span class="m-kick" style="color:var(--l2);display:block;margin-top:20px">Im Monat</span><div style="margin-top:10px">'+calRow+'</div></div>',350),
+  txt:'In der Wochenansicht stapeln sich zwei Trainings in der Spalte des Tages. Im Monat teilt sich das Feld des Tages in zwei Farben.'},
+
+ {sec:'3a',nm:'Woche',html:phone(fortScreen('Woche','tage','nov')),
+  txt:'Sieben Spalten. Erledigtes ist gefüllt, Geplantes ein Umriss in der Bereichsfarbe, der offene Wahltag gestrichelt.'},
+ {sec:'3a',nm:'Monat (Beispiel November)',html:phone(fortScreen('Monat','tage','nov')),
+  txt:'Der Kalender. Monate mit fünf Wochen bekommen etwas höhere Felder, damit die Kachel gleich hoch bleibt.'},
+ {sec:'3a',nm:'Jahr',html:phone(fortScreen('Jahr','tage','nov')),
+  txt:'Zwölf kleine Monate. Man sieht auf einen Blick, wann es regelmässig lief.'},
+ {sec:'3b',nm:'Woche',html:phone(fortScreen('Woche','kw','nov')),
+  txt:'Die letzten sechs Wochen als Säulen, die laufende ist angeschrieben. Die gestrichelte Marke zeigt das Geplante.'},
+ {sec:'3b',nm:'Monat (Beispiel November)',html:phone(fortScreen('Monat','kw','nov')),
+  txt:'Die Wochen des Monats. Wochen am Monatsrand zählen nur mit ihren Tagen im Monat.'},
+ {sec:'3b',nm:'Jahr',html:phone(fortScreen('Jahr','kw','nov')),
+  txt:'Eine schmale Säule je Kalenderwoche über das ganze Jahr.'}
+];
+for(const box of document.querySelectorAll('.vars')){
+  box.innerHTML=V.filter(v=>v.sec===box.dataset.sec).map(v=>'<figure class="var"><div class="nm">'+v.nm+'</div>'+v.html+'<figcaption><p>'+v.txt+'</p></figcaption></figure>').join('');
+}
+document.getElementById('st-heute').innerHTML='<div class="phone">'+topBar('Heute')+strip()+sp16+heroA(372,2,6)+nextLine+foot('today')+'</div>';
+document.getElementById('st-woche').innerHTML='<div class="phone">'+weekScreen()+'</div>';
+document.getElementById('st-fort').innerHTML='<div class="phone">'+fortScreen('Monat','tage','dec')+'</div>';
+
+/* ---------- Antippen: Fortschritt umschalten, Blatt in zwei Schritten ---------- */
+document.addEventListener('click',e=>{
+  const sgb=e.target.closest('.sg span'),kb=e.target.closest('.kwb');
+  if(sgb||kb){
+    const f=(sgb||kb).closest('.fx'); if(!f) return;
+    if(sgb) f.dataset.seg=sgb.textContent; else f.dataset.view=f.dataset.view==='kw'?'tage':'kw';
+    f.innerHTML=fortInner(f.dataset.seg,f.dataset.view,f.dataset.m); return;
+  }
+  const dr=e.target.closest('.dr');
+  if(dr){
+    const sh=dr.closest('.sheet'),d=W[+dr.dataset.i];
+    sh.querySelector('.dn').textContent=d.full; sh.querySelector('.dt').textContent=d.date+' · Schritt 2 von 2';
+    sh.querySelector('.has').innerHTML=d.has; sh.querySelector('.cta2').textContent='Am '+d.full+' hinzufügen';
+    sh.dataset.step='2'; return;
+  }
+  const bk=e.target.closest('.backb');
+  if(bk){bk.closest('.sheet').dataset.step='1';return;}
+  const tile=e.target.closest('.cg span');
+  if(tile){for(const s of tile.parentElement.children)s.classList.toggle('on',s===tile);}
+});
+const setMode=light=>{document.body.classList.toggle('light',light);document.getElementById('modeLight').setAttribute('aria-pressed',String(light));document.getElementById('modeDark').setAttribute('aria-pressed',String(!light));};
+document.getElementById('modeLight').onclick=()=>setMode(true);
+document.getElementById('modeDark').onclick=()=>setMode(false);
+</script>
+</body>
+</html>
